@@ -209,6 +209,12 @@ STAGE_CONFIGS = {
         "has_puddles": True,
         "shrine_x": 1180,
         "hint": "Vung tay nhanh (>1.8) tung Trọng Trảm hất tung quái! Chém đèn lồng đốt sàn & dùng cổng Torii giữa màn!",
+        "story_lines": [
+            "Đêm Huyết Nguyệt phủ kín rừng trúc cổ, nơi gia tộc cuối cùng từng ngã xuống trong biển máu.",
+            "Sau bảy năm lưu vong, nhẫn giả Kage trở về cùng thanh Katana Huyết Ảnh trên lưng.",
+            "Những vong hồn xương trắng và yêu ma Ma Giới đã tràn ra từ khe nứt địa ngục.",
+            "Hành trình báo thù bắt đầu — hãy chém tan màn mưa đêm và thức tỉnh sức mạnh cổ xưa.",
+        ],
         "walls": [
             {"x": 420, "y": 175, "w": 22, "h": 129},
             {"x": 960, "y": 155, "w": 24, "h": 149},
@@ -240,6 +246,12 @@ STAGE_CONFIGS = {
         "has_puddles": True,
         "shrine_x": 1180,
         "hint": "Đổi Song Đao [Thumbs Up / Q] để phá giáp Oni! Xòe 5 ngón đẩy thẳng vào camera tung Force Push!",
+        "story_lines": [
+            "Sương mù dày đặc nuốt chửng ngôi làng cổ vốn từng yên bình dưới chân núi.",
+            "Bọn Pháp Sư Hắc Ám đang dệt tà thuật, biến tro tàn dân làng thành binh đoàn quỷ dữ.",
+            "Những chiếc đèn lồng đỏ vẫn đung đưa trong gió — hãy dùng chính ngọn lửa ấy thiêu rụi chúng.",
+            "Vượt qua màn sương chết chóc này, ngươi sẽ chạm tới bậc thềm của Ngôi Đền Đỏ.",
+        ],
         "walls": [
             {"x": 390, "y": 162, "w": 24, "h": 142},
             {"x": 910, "y": 150, "w": 24, "h": 154},
@@ -271,6 +283,12 @@ STAGE_CONFIGS = {
         "has_puddles": False,
         "shrine_x": 1180,
         "hint": "Chém trên không trúng Quỷ Bay để Guillotine Boost! Dùng Trọng Kiếm Lôi Thần giáng sét làm choáng!",
+        "story_lines": [
+            "Ngọn lửa Ma Giới đã bùng cháy dữ dội trên những mái ngói cong ngàn năm tuổi.",
+            "Từ bầu trời đỏ rực, bầy Quỷ Bay Tengu lao xuống như những mũi tên tử thần.",
+            "Hãy bật tường, tung kỹ thuật Guillotine Boost giữa không trung và làm chủ bầu trời.",
+            "Đằng sau biển lửa kia chính là cánh cổng dẫn thẳng xuống vực sâu Địa Ngục.",
+        ],
         "walls": [
             {"x": 420, "y": 170, "w": 24, "h": 134},
             {"x": 960, "y": 150, "w": 24, "h": 154},
@@ -302,6 +320,12 @@ STAGE_CONFIGS = {
         "has_puddles": False,
         "shrine_x": 1180,
         "hint": "Dùng Bám Tường bật qua đầu Võ Sĩ Oni! Chém phản cầu tím của Pháp Sư Hắc Ám!",
+        "story_lines": [
+            "Không khí đặc quánh mùi lưu huỳnh trước cánh Cổng Địa Ngục khổng lồ.",
+            "Đội cận vệ Võ Sĩ Quỷ Giáp Sắt (Armored Oni) giơ chùy thép chặn đứng mọi kẻ xâm nhập.",
+            "Kiếm thường khó lòng xuyên giáp — hãy kết hợp Song Đao, Trọng Kiếm và kết ấn nhẫn thuật.",
+            "Chỉ còn một bước nữa là tới Đại Sảnh nơi kẻ chủ mưu diệt tộc đang chờ đợi.",
+        ],
         "walls": [
             {"x": 380, "y": 160, "w": 24, "h": 144},
             {"x": 890, "y": 145, "w": 24, "h": 159},
@@ -333,6 +357,12 @@ STAGE_CONFIGS = {
         "has_puddles": False,
         "shrine_x": 1160,
         "hint": "ĐẠI CHIẾN GIANT DEMON LORD! Né cú đấm rung đất, Guillotine Boost qua thiên thạch & tung Kết Liễu 3.5s!",
+        "story_lines": [
+            "Huyết Thành rung chuyển. Trên ngai vàng xương trắng, Ma Vương Khổng Lồ Kurogane đang thức giấc.",
+            "Chính hắn đã ra lệnh tàn sát gia tộc năm xưa, để lại Kage là bóng ma duy nhất còn sống sót.",
+            "Hãy dồn toàn bộ Nộ Khí, hợp thể cùng Kumori và tung đòn Kết Liễu Hoàn Mỹ!",
+            "Đêm nay, hoặc Huyết Nguyệt sẽ lặn vĩnh viễn... hoặc truyền thuyết cuối cùng sẽ khép lại.",
+        ],
         "walls": [
             {"x": 460, "y": 160, "w": 24, "h": 144},
             {"x": 1020, "y": 155, "w": 24, "h": 149},
@@ -1602,40 +1632,44 @@ class HandGestureController:
 
 
 # ==============================================================================
-# 3. HỆ THỐNG ÂM THANH 16-BIT FM SYNTH / CHIPTUNE ROCK 150 BPM (NUMPY + WAVE)
+# 3. HỆ THỐNG ÂM THANH ĐA LỚP (4-LAYER JAPANESE DARK SYNTH, TAIKO & SHAMISEN)
 # ==============================================================================
 class SoundManager:
     """
-    Bộ tổng hợp âm thanh DSP 16-bit FM Synth / Chiptune Rock chuẩn Ninja Gaiden:
-    - Nhạc nền 150 BPM (bgm_ragebound.wav): FM Slap Bass kiểu Mega Drive YM2612 + Trống Rock dồn dập
-      + Giai điệu Guitar Chiptune thang âm Phrygian Nhật Bản tốc độ cao!
-    - Hiệu ứng âm thanh Retro-Modern sắc lẹm: chém kiếm, Guillotine Boost, Hypercharge,
-      Hyper Slash xuyên giáp, nổ pixel 16-bit giòn tan, Deflect, Wall Jump, Kumori & Boss Slam.
+    Bộ tổng hợp âm thanh DSP đa lớp chuẩn Ninja Gaiden (NumPy + Wave):
+    - Nhạc nền Chiến Đấu 145 BPM (bgm_ragebound.wav): 4 lớp hòa âm trên thang ngũ cung
+      Hirajoshi / In-sen (Trống Taiko 55-90Hz + Hyoshigi, FM Synth Bass móc đơn,
+      Shamisen Karplus-Strong gảy sắc bén, Dark Synth Pad).
+    - Nhạc Boss riêng biệt 165 BPM (bgm_boss.wav): hợp âm thứ căng thẳng & trống Taiko dồn liên hồi.
+    - Hỗ trợ chèn nhạc ngoài tùy chọn: ưu tiên phát assets/sounds/custom_bgm.mp3 (.ogg) nếu có.
+    - Hiệu ứng va chạm uy lực (Punchy SFX): Katana rít kim loại + gió, Parry leng keng vang 0.6s,
+      và Nổ chưởng Sub-drop trầm sâu.
     """
 
+    AUDIO_DSP_VERSION = "v2_4layer_taiko_shamisen_b"
     SAMPLE_RATE = 44100
     SFX_VOLUMES = {
-        "slash": 0.68,
-        "shuriken": 0.56,
-        "guard": 0.72,
-        "deflect": 0.85,
-        "dodge": 0.60,
+        "slash": 0.76,
+        "shuriken": 0.58,
+        "guard": 0.80,
+        "deflect": 0.90,
+        "dodge": 0.62,
         "boost": 0.84,
         "walljump": 0.58,
         "hypercharge": 0.88,
         "hyperslash": 0.94,
         "kumori": 0.88,
-        "boss_slam": 0.94,
-        "explosion": 0.82,
-        "ultimate": 0.88,
-        "hit": 0.72,
+        "boss_slam": 0.96,
+        "explosion": 0.92,
+        "ultimate": 0.90,
+        "hit": 0.74,
         "jump": 0.50,
         "step": 0.30,
         "victory": 0.80,
         "gameover": 0.80,
         "cutin_flash": 0.90,
         "finisher_riser": 0.86,
-        "finisher_whoosh": 0.78,
+        "finisher_whoosh": 0.80,
         "finisher_sheathe": 0.92,
         "finisher_boom": 0.96,
         "force_push": 0.92,
@@ -1652,20 +1686,27 @@ class SoundManager:
         self.sounds = {}
         self.bgm_path = os.path.join(self.sound_dir, "bgm_ragebound.wav")
         self.bgm_calm_path = os.path.join(self.sound_dir, "bgm_calm.wav")
+        self.bgm_boss_path = os.path.join(self.sound_dir, "bgm_boss.wav")
+        self.custom_bgm_path = self._find_custom_bgm()
+        self.using_custom_bgm = False
         self.bgm_calm_snd = None
         self.bgm_battle_snd = None
+        self.bgm_boss_snd = None
         self.ch_calm = None
         self.ch_battle = None
-        self.combat_blend = 0.0   # 0.0 = sáo trúc/mưa tĩnh lặng -> 1.0 = trống trận Taiko & FM Rock
+        self.ch_boss = None
+        self.combat_blend = 0.0   # 0.0 = sáo trúc/mưa -> 1.0 = trống Taiko 145 BPM
+        self.boss_blend = 0.0     # 0.0 = thường -> 1.0 = Boss Theme 165 BPM
         self.bgm_active = False
         self._ensure_all_wavs()
         try:
             if not pygame.mixer.get_init():
                 pygame.mixer.init(frequency=self.SAMPLE_RATE, size=-16, channels=1, buffer=512)
             pygame.mixer.set_num_channels(24)
-            pygame.mixer.set_reserved(2)  # Dành riêng Channel 0 & 1 cho 2 lớp nhạc nền thích ứng
+            pygame.mixer.set_reserved(3)  # Dành riêng Channel 0, 1, 2 cho 3 lớp nhạc nền (Calm / Battle / Boss)
             self.ch_calm = pygame.mixer.Channel(0)
             self.ch_battle = pygame.mixer.Channel(1)
+            self.ch_boss = pygame.mixer.Channel(2)
             self.mixer_ready = True
         except Exception:
             self.mixer_ready = False
@@ -1683,8 +1724,18 @@ class SoundManager:
                 self.bgm_calm_snd = pygame.mixer.Sound(self.bgm_calm_path)
             if os.path.exists(self.bgm_path):
                 self.bgm_battle_snd = pygame.mixer.Sound(self.bgm_path)
+            if os.path.exists(self.bgm_boss_path):
+                self.bgm_boss_snd = pygame.mixer.Sound(self.bgm_boss_path)
         except Exception:
             pass
+
+    def _find_custom_bgm(self):
+        """Ưu tiên tìm nhạc ngoài custom_bgm.mp3 hoặc custom_bgm.ogg trong assets/sounds/."""
+        for fname in ("custom_bgm.mp3", "custom_bgm.ogg"):
+            p = os.path.join(self.sound_dir, fname)
+            if os.path.exists(p) and os.path.getsize(p) > 256:
+                return p
+        return None
 
     @classmethod
     def _write_wav(cls, path: str, samples: np.ndarray):
@@ -1717,95 +1768,217 @@ class SoundManager:
         raw = rng.choice([-1.0, 1.0], size=max(1, n // hold + 1))
         return np.repeat(raw, hold)[:n]
 
-    def _ensure_all_wavs(self):
-        os.makedirs(self.sound_dir, exist_ok=True)
+    @staticmethod
+    def _karplus_strong(freq: float, dur: float, sr: int, rng, decay: float = 0.992, bright: float = 0.58) -> np.ndarray:
+        """Tổng hợp tiếng đàn Shamisen Nhật Bản sắc gọn bằng thuật toán Karplus-Strong Plucked String."""
+        n = max(16, int(sr * dur))
+        period = max(2, int(round(sr / max(40.0, freq))))
+        # Xung gảy miếng gảy Bachi giòn sắc đầu nốt
+        buf = rng.uniform(-1.0, 1.0, period).astype(np.float64)
+        buf -= np.mean(buf)
+        out = np.zeros(n, dtype=np.float64)
+        pos = 0
+        b1 = bright
+        b2 = 1.0 - bright
+        for i in range(n):
+            nxt = (pos + 1) % period
+            val = buf[pos]
+            out[i] = val
+            buf[pos] = decay * (b1 * val + b2 * buf[nxt])
+            pos = nxt
+        # Thêm cú đập nhẹ vào mặt da đàn Shamisen ở 8ms đầu cho độ gắt chân thực
+        t = np.linspace(0.0, dur, n, endpoint=False)
+        bachi = np.sin(2.0 * np.pi * min(1800.0, freq * 2.5) * t) * np.exp(-t * 140.0) * 0.25
+        fade_out = np.minimum(1.0, (dur - t) / 0.015)
+        return (out + bachi) * fade_out
+
+    @classmethod
+    def _taiko_hit(cls, dur: float, sr: int, rng, f_hi: float = 90.0, f_lo: float = 55.0) -> np.ndarray:
+        """Trống cái Taiko trầm uy lực (Sub-bass 90Hz -> 55Hz có độ ngân) + tiếng đập mặt da."""
+        n = max(16, int(sr * dur))
+        t = np.linspace(0.0, dur, n, endpoint=False)
+        ph = cls._sweep(dur, f_hi, f_lo, sr)
+        body = np.sin(ph) * np.exp(-t * 6.2) * 0.82
+        overtone = np.sin(ph * 1.58) * np.exp(-t * 15.0) * 0.24
+        slap = rng.normal(0.0, 0.35, n) * np.exp(-t * 58.0)
+        return (body + overtone + slap) * np.minimum(1.0, t / 0.0025)
+
+    @staticmethod
+    def _hyoshigi_clack(dur: float, sr: int, rng) -> np.ndarray:
+        """Tiếng gõ phách gỗ Hyoshigi Nhật Bản sắc gọn ở phách nghịch."""
+        n = max(16, int(sr * dur))
+        t = np.linspace(0.0, dur, n, endpoint=False)
+        wood = (np.sin(2.0 * np.pi * 2260.0 * t) * 0.45
+                + np.sin(2.0 * np.pi * 3490.0 * t) * 0.38
+                + np.sin(2.0 * np.pi * 4980.0 * t) * 0.22)
+        click = rng.normal(0.0, 0.30, n) * np.exp(-t * 120.0)
+        return (wood * np.exp(-t * 46.0) + click) * np.minimum(1.0, t / 0.001)
+
+    def _synthesize_4layer_track(self, bpm: float, is_boss: bool, rng) -> np.ndarray:
+        """
+        Tổng hợp nhạc nền 4 lớp Japanese Dark Synth & Taiko trên thang âm ngũ cung Hirajoshi / In-sen:
+        - Lớp 1: Trống Taiko trầm (55-90Hz) + Phách gỗ Hyoshigi ở phách nghịch (+ dồn trống Boss).
+        - Lớp 2: Driving FM Synth Bassline chạy nốt móc đơn liên tục (145 BPM / 165 BPM).
+        - Lớp 3: Shamisen Riff gảy sắc bén bằng thuật toán Karplus-Strong.
+        - Lớp 4: Dark Synth Pad & Hợp âm thứ căng thẳng.
+        """
         sr = self.SAMPLE_RATE
-        rng = np.random.default_rng(1337)
+        step = 60.0 / bpm / 4.0  # 16th-note
+        total_steps = 128        # 8 ô nhịp 4/4 liền mạch
+        dur = total_steps * step
+        n = int(sr * dur)
+        out = np.zeros(n, dtype=np.float64)
 
-        def need(fname: str):
-            p = os.path.join(self.sound_dir, fname)
-            return None if (os.path.exists(p) and os.path.getsize(p) > 44) else p
+        # Thang âm ngũ cung Nhật Bản In-sen / Hirajoshi (E, F, A, B, C, D)
+        N = {
+            "E1": 41.20, "F1": 43.65, "A1": 55.00, "Bb1": 58.27, "B1": 61.74, "C2": 65.41, "D2": 73.42,
+            "E2": 82.41, "F2": 87.31, "A2": 110.00, "Bb2": 116.54, "B2": 123.47, "C3": 130.81, "D3": 146.83,
+            "E3": 164.81, "F3": 174.61, "A3": 220.00, "Bb3": 233.08, "B3": 246.94, "C4": 261.63, "D4": 293.66,
+            "E4": 329.63, "F4": 349.23, "A4": 440.00, "Bb4": 466.16, "B4": 493.88, "C5": 523.25, "D5": 587.33,
+            "E5": 659.25, "F5": 698.46, "A5": 880.00,
+        }
 
-        # 1. bgm_ragebound.wav — 150 BPM 16-bit FM Synth Rock (12.8s seamless loop = 8 bars of 4 beats)
-        if (p := need("bgm_ragebound.wav")):
-            bpm = 150.0
-            step = 60.0 / bpm / 4.0  # 16th-note = 0.10s (128 steps = 12.8s)
-            total_steps = 128
-            dur = total_steps * step
-            n = int(sr * dur)
-            out = np.zeros(n, dtype=np.float64)
+        # LỚP 4 (Nền hòa âm Dark Synth Pad / Hợp âm thứ căng thẳng)
+        chords = (
+            [("E3", "B3", "F4"), ("F3", "C4", "Bb4"), ("A3", "E4", "F4"), ("B3", "F4", "E5")] * 2
+            if is_boss else
+            [("E3", "B3", "E4"), ("F3", "C4", "E4"), ("A3", "E4", "B4"), ("B3", "F4", "D5")] * 2
+        )
+        bar_len = 16 * step
+        for b_i, ch in enumerate(chords):
+            i0 = int(b_i * bar_len * sr)
+            m = min(n - i0, int(bar_len * sr))
+            if m <= 0:
+                continue
+            lt = np.linspace(0.0, m / sr, m, endpoint=False)
+            pad = np.zeros(m, dtype=np.float64)
+            for note in ch:
+                f = N[note]
+                pad += (np.sin(2.0 * np.pi * f * lt) * 0.55 + np.sin(2.0 * np.pi * f * 1.004 * lt) * 0.45)
+            trem = (0.78 + 0.22 * np.sin(2.0 * np.pi * (8.0 if is_boss else 4.0) * lt))
+            env = np.minimum(1.0, lt / 0.04) * np.minimum(1.0, (m / sr - lt) / 0.04)
+            out[i0 : i0 + m] += pad * trem * env * (0.13 if is_boss else 0.10)
 
-            # Thang âm E Phrygian Dominant / Japanese Rock (E, F, G, A, B, C, D)
-            N = {
-                "E2": 82.41, "F2": 87.31, "G2": 98.00, "A2": 110.00, "B2": 123.47, "C3": 130.81, "D3": 146.83,
-                "E3": 164.81, "F3": 174.61, "G3": 196.00, "A3": 220.00, "B3": 246.94, "C4": 261.63, "D4": 293.66,
-                "E4": 329.63, "F4": 349.23, "G4": 392.00, "A4": 440.00, "B4": 493.88, "C5": 523.25, "D5": 587.33,
-                "E5": 659.25, "F5": 698.46, "G5": 783.99,
-            }
-            # Bass FM 16th-note dồn dập (8 ô nhịp)
-            bass_bars = [
-                ["E2","E2","E3","E2","E2","E2","G2","E2","E2","E2","E3","E2","F2","E2","D3","B2"],
-                ["E2","E2","E3","E2","E2","E2","G2","E2","C3","C3","B2","B2","A2","A2","G2","F2"],
-                ["A2","A2","A3","A2","A2","A2","C3","A2","B2","B2","B3","B2","C3","B2","A2","G2"],
-                ["F2","F2","F3","F2","G2","G2","G3","G2","B2","B2","B3","B2","E2","G2","B2","E3"],
+        # LỚP 2 (Driving FM Synth Bassline chạy nốt móc đơn liên tục 145/165 BPM)
+        bass_bars = (
+            [
+                ["E2", "E2", "F2", "E2", "Bb2", "E2", "F2", "B2"],
+                ["E2", "E3", "F2", "E2", "C3", "B2", "A2", "F2"],
+                ["A2", "A2", "Bb2", "A2", "C3", "B2", "F2", "E2"],
+                ["B2", "F2", "B2", "C3", "B2", "A2", "F2", "E2"],
             ] * 2
-            for bar_i, bar in enumerate(bass_bars):
-                for s_i, note in enumerate(bar):
-                    i0 = int((bar_i * 16 + s_i) * step * sr)
-                    m = min(n - i0, int(0.11 * sr))
-                    if m <= 0:
-                        continue
-                    lt = np.linspace(0.0, m / sr, m, endpoint=False)
-                    out[i0 : i0 + m] += self._fm_note(lt, N[note], mod_ratio=1.0, mod_idx=4.2, decay=14.0) * 0.42
-
-            # Giai điệu Lead Guitar FM / Pulse 16-bit rực lửa kiểu Ninja Gaiden
-            lead_seq = [
-                (0,"E5",3),(3,"B4",1),(4,"C5",2),(6,"B4",2),(8,"A4",2),(10,"G4",2),(12,"F4",2),(14,"E4",2),
-                (16,"E5",2),(18,"F5",2),(20,"E5",2),(22,"D5",2),(24,"C5",2),(26,"B4",2),(28,"A4",2),(30,"B4",2),
-                (32,"C5",3),(35,"A4",1),(36,"E5",2),(38,"D5",2),(40,"B4",3),(43,"G4",1),(44,"D5",2),(46,"C5",2),
-                (48,"F5",2),(50,"E5",2),(52,"D5",2),(54,"C5",2),(56,"B4",4),(60,"E5",4),
-                (64,"G5",2),(66,"F5",2),(68,"E5",2),(70,"D5",2),(72,"E5",2),(74,"B4",2),(76,"C5",2),(78,"B4",2),
-                (80,"A4",2),(82,"B4",2),(84,"C5",2),(86,"D5",2),(88,"E5",4),(92,"F5",2),(94,"E5",2),
-                (96,"D5",2),(98,"C5",2),(100,"B4",2),(102,"A4",2),(104,"G4",2),(106,"A4",2),(108,"B4",2),(110,"C5",2),
-                (112,"B4",2),(114,"F4",2),(116,"G4",2),(118,"B4",2),(120,"E5",6),(126,"B4",2),
-            ]
-            for st_idx, note, slen in lead_seq:
-                i0 = int(st_idx * step * sr)
-                ndur = slen * step * 0.94
+            if is_boss else
+            [
+                ["E2", "E2", "E3", "E2", "F2", "E2", "D2", "E2"],
+                ["E2", "E2", "A2", "E2", "B2", "A2", "F2", "E2"],
+                ["A2", "A2", "A3", "A2", "B2", "A2", "F2", "E2"],
+                ["F2", "F2", "B2", "B2", "D3", "B2", "A2", "F2"],
+            ] * 2
+        )
+        eighth = step * 2.0
+        for b_i, bar in enumerate(bass_bars):
+            for e_i, note in enumerate(bar):
+                i0 = int((b_i * 8 + e_i) * eighth * sr)
+                ndur = eighth * 0.94
                 m = min(n - i0, int(ndur * sr))
                 if m <= 0:
                     continue
                 lt = np.linspace(0.0, m / sr, m, endpoint=False)
-                vib = 1.0 + 0.008 * np.sin(2.0 * np.pi * 6.5 * lt)
-                f = N[note] * vib
-                ph = 2.0 * np.pi * np.cumsum(f) / sr
-                sq = np.sign(np.sin(ph)) * 0.24 + self._fm_note(lt, N[note], mod_ratio=2.0, mod_idx=3.0, decay=4.5) * 0.36
-                env = np.minimum(1.0, lt / 0.006) * np.minimum(1.0, (ndur - lt) / 0.015)
-                out[i0 : i0 + m] += sq * env * 0.65
+                out[i0 : i0 + m] += self._fm_note(lt, N[note], mod_ratio=1.0, mod_idx=4.8 if is_boss else 4.2, decay=11.0) * 0.44
 
-            # Trống Rock 16-bit (Kick + Gated Snare + Crisp Hi-Hat) ở 150 BPM
-            for s_idx in range(total_steps):
-                i0 = int(s_idx * step * sr)
-                pos = s_idx % 16
-                if pos in (0, 6, 8, 10):  # Kick
-                    m = min(n - i0, int(0.11 * sr))
-                    lt = np.linspace(0.0, m / sr, m, endpoint=False)
-                    kph = self._sweep(m / sr, 145.0, 42.0, sr)
-                    out[i0 : i0 + m] += np.sin(kph) * np.exp(-lt * 24.0) * 0.56
-                if pos in (4, 12) or (s_idx % 32 == 30):  # Snare
-                    m = min(n - i0, int(0.13 * sr))
-                    lt = np.linspace(0.0, m / sr, m, endpoint=False)
-                    sn = self._bitcrush_noise(rng, m, 3) * 0.44 + np.sin(2.0 * np.pi * 195.0 * lt) * 0.25
-                    out[i0 : i0 + m] += sn * np.exp(-lt * 22.0) * 0.52
-                if pos % 2 == 0:  # Hi-hat
-                    m = min(n - i0, int(0.035 * sr))
-                    lt = np.linspace(0.0, m / sr, m, endpoint=False)
-                    out[i0 : i0 + m] += self._bitcrush_noise(rng, m, 2) * np.exp(-lt * 85.0) * 0.14
+        # LỚP 3 (Shamisen Riff gảy nhanh, sắc bằng Karplus-Strong)
+        if is_boss:
+            shamisen_seq = [
+                (0,"E5",2),(2,"F5",2),(4,"E5",2),(6,"B4",2),(8,"C5",2),(10,"B4",2),(12,"F4",2),(14,"E4",2),
+                (16,"E5",1),(17,"E5",1),(18,"F5",2),(20,"E5",2),(22,"Bb4",2),(24,"B4",2),(26,"C5",2),(28,"F5",2),(30,"E5",2),
+                (32,"A5",2),(34,"F5",2),(36,"E5",2),(38,"C5",2),(40,"B4",2),(42,"Bb4",2),(44,"A4",2),(46,"F4",2),
+                (48,"B4",1),(49,"C5",1),(50,"D5",2),(52,"F5",2),(54,"E5",2),(56,"B4",2),(58,"F5",2),(60,"E5",4),
+                (64,"E5",1),(65,"F5",1),(66,"E5",1),(67,"F5",1),(68,"A5",2),(70,"F5",2),(72,"E5",2),(74,"B4",2),(76,"F5",2),(78,"E5",2),
+                (80,"C5",2),(82,"B4",2),(84,"A4",2),(86,"F4",2),(88,"E4",2),(90,"F4",2),(92,"B4",2),(94,"E5",2),
+                (96,"F5",2),(98,"E5",2),(100,"D5",2),(102,"B4",2),(104,"C5",2),(106,"B4",2),(108,"A4",2),(110,"F4",2),
+                (112,"B4",1),(113,"B4",1),(114,"E5",2),(116,"F5",2),(118,"A5",2),(120,"F5",2),(122,"E5",2),(124,"B4",4),
+            ]
+        else:
+            shamisen_seq = [
+                (0,"E5",3),(3,"B4",1),(4,"D5",2),(6,"B4",2),(8,"A4",2),(10,"F4",2),(12,"E4",2),(14,"B4",2),
+                (16,"E5",2),(18,"F5",2),(20,"E5",2),(22,"D5",2),(24,"B4",2),(26,"A4",2),(28,"F4",2),(30,"A4",2),
+                (32,"A4",2),(34,"B4",2),(36,"E5",3),(39,"D5",1),(40,"B4",2),(42,"A4",2),(44,"F4",2),(46,"E4",2),
+                (48,"F4",2),(50,"A4",2),(52,"B4",2),(54,"D5",2),(56,"E5",4),(60,"B4",4),
+                (64,"E5",2),(66,"D5",2),(68,"B4",2),(70,"A4",2),(72,"B4",2),(74,"D5",2),(76,"E5",2),(78,"F5",2),
+                (80,"E5",2),(82,"B4",2),(84,"A4",2),(86,"F4",2),(88,"E4",4),(92,"B4",2),(94,"D5",2),
+                (96,"E5",2),(98,"F5",2),(100,"E5",2),(102,"B4",2),(104,"A4",2),(106,"B4",2),(108,"D5",2),(110,"B4",2),
+                (112,"F4",2),(114,"A4",2),(116,"B4",2),(118,"D5",2),(120,"E5",6),(126,"B4",2),
+            ]
+        for st_i, note, slen in shamisen_seq:
+            i0 = int(st_i * step * sr)
+            ndur = max(0.11, slen * step * 1.08)
+            m = min(n - i0, int(ndur * sr))
+            if m <= 0:
+                continue
+            ks = self._karplus_strong(N[note], m / sr, sr, rng, decay=0.994, bright=0.60)
+            out[i0 : i0 + m] += ks * (0.58 if is_boss else 0.54)
 
-            fade_n = int(0.02 * sr)
-            out[:fade_n] *= np.linspace(0.0, 1.0, fade_n)
-            out[-fade_n:] *= np.linspace(1.0, 0.0, fade_n)
-            self._write_wav(p, np.tanh(out * 0.92) * 0.85)
+        # LỚP 1 (Trống Taiko trầm 55-90Hz + Phách gỗ Hyoshigi sắc gọn ở phách nghịch)
+        taiko_heavy = self._taiko_hit(0.32, sr, rng, f_hi=90.0, f_lo=55.0)
+        taiko_mid = self._taiko_hit(0.20, sr, rng, f_hi=96.0, f_lo=62.0)
+        hyoshigi = self._hyoshigi_clack(0.085, sr, rng)
+        for s_idx in range(total_steps):
+            i0 = int(s_idx * step * sr)
+            pos = s_idx % 16
+            bar_n = s_idx // 16
+            # Trống cái Taiko dồn dập (Boss dồn thêm 16th-note cuối mỗi 2 ô nhịp!)
+            if pos in (0, 6, 8, 10) or (is_boss and pos in (3, 14)):
+                hit = taiko_heavy if pos in (0, 8) else taiko_mid
+                m = min(n - i0, len(hit))
+                out[i0 : i0 + m] += hit[:m] * (0.64 if pos in (0, 8) else 0.46)
+            if is_boss and (bar_n % 2 == 1) and pos >= 12:
+                # Dồn trống Taiko liên hồi kịch tính cuối ô nhịp Boss
+                m = min(n - i0, len(taiko_mid))
+                out[i0 : i0 + m] += taiko_mid[:m] * 0.44
+            # Phách gỗ Hyoshigi sắc gọn ở phách nghịch
+            if pos in (4, 12) or (pos == 14 and bar_n % 2 == 0):
+                m = min(n - i0, len(hyoshigi))
+                out[i0 : i0 + m] += hyoshigi[:m] * 0.48
+            # Snare/rim phụ giữ nhịp tốc độ cao
+            if pos in (4, 12):
+                m = min(n - i0, int(0.095 * sr))
+                lt = np.linspace(0.0, m / sr, m, endpoint=False)
+                sn = self._bitcrush_noise(rng, m, 3) * 0.28 * np.exp(-lt * 26.0)
+                out[i0 : i0 + m] += sn
+
+        fade_n = int(0.025 * sr)
+        out[:fade_n] *= np.linspace(0.0, 1.0, fade_n)
+        out[-fade_n:] *= np.linspace(1.0, 0.0, fade_n)
+        return np.tanh(out * 0.94) * 0.88
+
+    def _ensure_all_wavs(self):
+        os.makedirs(self.sound_dir, exist_ok=True)
+        sr = self.SAMPLE_RATE
+        rng = np.random.default_rng(1337)
+        ver_path = os.path.join(self.sound_dir, ".audio_ver")
+        force_upgrade = True
+        if os.path.exists(ver_path):
+            try:
+                with open(ver_path, "r", encoding="utf-8") as vf:
+                    force_upgrade = (vf.read().strip() != self.AUDIO_DSP_VERSION)
+            except Exception:
+                force_upgrade = True
+
+        upgraded_files = {"bgm_ragebound.wav", "bgm_boss.wav", "slash.wav", "guard.wav", "deflect.wav", "explosion.wav"}
+
+        def need(fname: str):
+            p = os.path.join(self.sound_dir, fname)
+            if force_upgrade and fname in upgraded_files:
+                return p
+            return None if (os.path.exists(p) and os.path.getsize(p) > 44) else p
+
+        # 1A. bgm_ragebound.wav — 145 BPM 4-Layer Japanese Dark Synth, Taiko & Karplus-Strong Shamisen
+        if (p := need("bgm_ragebound.wav")):
+            self._write_wav(p, self._synthesize_4layer_track(bpm=145.0, is_boss=False, rng=rng))
+
+        # 1B. bgm_boss.wav — 165 BPM Boss Theme riêng biệt (hợp âm thứ căng thẳng & Taiko dồn liên hồi)
+        if (p := need("bgm_boss.wav")):
+            self._write_wav(p, self._synthesize_4layer_track(bpm=165.0, is_boss=True, rng=rng))
 
         # 2. SFX Retro-Modern 16-bit (bổ sung mới cho cơ chế Ragebound)
         if (p := need("boost.wav")):  # Guillotine Boost ping + bật cao
@@ -1836,20 +2009,47 @@ class SoundManager:
             sub = np.sin(self._sweep(dur, 140.0, 38.0, sr)) * 0.75
             self._write_wav(p, np.tanh((np.sin(ph) * 0.5 + nz + sub) * np.exp(-t * 5.2) * 1.8) * 0.95)
 
-        if (p := need("explosion.wav")):  # Tiếng nổ pixel 16-bit giòn tan
-            dur = 0.42
-            n = int(sr * dur)
-            t = np.linspace(0.0, dur, n, endpoint=False)
-            nz = self._bitcrush_noise(rng, n, 6) * 0.85
-            sub = np.sin(self._sweep(dur, 160.0, 34.0, sr)) * 0.75
-            self._write_wav(p, np.tanh((nz + sub) * np.exp(-t * 6.5) * 1.7) * 0.92)
-
-        if (p := need("deflect.wav")):  # Chém phản cầu năng lượng (Deflect!)
+        if (p := need("slash.wav")):  # Chém Katana uy lực: kim loại rít cao tần + gió rít sắc lẹm!
             dur = 0.22
             n = int(sr * dur)
             t = np.linspace(0.0, dur, n, endpoint=False)
-            sig = self._fm_note(t, 1480.0, 1.41, 4.2, 14.0) + self._fm_note(t, 2240.0, 1.5, 2.5, 18.0) * 0.6
-            self._write_wav(p, np.tanh(sig * 1.5) * 0.92)
+            metal_zing = (self._fm_note(t, 4400.0, 1.41, 3.6, 22.0) * 0.46
+                          + np.sin(self._sweep(dur, 6200.0, 1550.0, sr)) * np.exp(-t * 16.0) * 0.36)
+            raw_w = rng.normal(0.0, 0.75, n)
+            wind_whoosh = np.convolve(raw_w, np.ones(5) / 5.0, mode="same") * np.sin(np.pi * (t / dur) ** 0.75) * np.exp(-t * 9.5)
+            snap = np.sin(self._sweep(dur, 980.0, 180.0, sr)) * np.exp(-t * 30.0) * 0.45
+            self._write_wav(p, np.tanh((metal_zing + wind_whoosh * 0.72 + snap) * 1.55) * 0.94)
+
+        if (p := need("explosion.wav")):  # Tiếng nổ chưởng Sub-drop trầm sâu rung uy lực!
+            dur = 0.62
+            n = int(sr * dur)
+            t = np.linspace(0.0, dur, n, endpoint=False)
+            sub_drop = np.sin(self._sweep(dur, 120.0, 24.0, sr)) * np.exp(-t * 3.8) * 0.98
+            punch = np.sin(self._sweep(dur, 260.0, 48.0, sr)) * np.exp(-t * 18.0) * 0.60
+            crackle = self._bitcrush_noise(rng, n, 5) * np.exp(-t * 6.8) * 0.72
+            self._write_wav(p, np.tanh((sub_drop + punch + crackle) * 1.65) * 0.96)
+
+        if (p := need("guard.wav")):  # Đỡ đòn Parry: leng keng kim loại vang ngân 0.6s!
+            dur = 0.60
+            n = int(sr * dur)
+            t = np.linspace(0.0, dur, n, endpoint=False)
+            clang = (np.sin(2.0 * np.pi * 1140.0 * t) * np.exp(-t * 4.6) * 0.42
+                     + np.sin(2.0 * np.pi * 1910.0 * t) * np.exp(-t * 5.2) * 0.36
+                     + np.sin(2.0 * np.pi * 2840.0 * t) * np.exp(-t * 6.5) * 0.28
+                     + self._fm_note(t, 3960.0, 1.41, 3.2, 8.5) * 0.34)
+            impact = self._bitcrush_noise(rng, n, 2) * np.exp(-t * 90.0) * 0.55
+            self._write_wav(p, np.tanh((clang + impact) * 1.45) * 0.93)
+
+        if (p := need("deflect.wav")):  # Perfect Parry / Deflect: leng keng thép vang ngân 0.62s sắc bén!
+            dur = 0.62
+            n = int(sr * dur)
+            t = np.linspace(0.0, dur, n, endpoint=False)
+            clang = (np.sin(2.0 * np.pi * 1380.0 * t) * np.exp(-t * 4.2) * 0.44
+                     + np.sin(2.0 * np.pi * 2280.0 * t) * np.exp(-t * 4.8) * 0.38
+                     + np.sin(2.0 * np.pi * 3420.0 * t) * np.exp(-t * 6.0) * 0.30
+                     + self._fm_note(t, 4850.0, 1.41, 3.8, 7.5) * 0.36)
+            spark = self._bitcrush_noise(rng, n, 2) * np.exp(-t * 85.0) * 0.58
+            self._write_wav(p, np.tanh((clang + spark) * 1.55) * 0.95)
 
         if (p := need("walljump.wav")):  # Bật tường sắc gọn
             dur = 0.12
@@ -1951,11 +2151,9 @@ class SoundManager:
             zap = np.sign(np.sin(self._sweep(dur, 2400.0, 260.0, sr))) * np.exp(-t * 14.0) * 0.40
             self._write_wav(p, np.tanh((crack + rumble + zap) * 1.7) * 0.95)
 
-        # Giữ đầy đủ fallback cho các SFX nền tảng nếu thư mục sounds bị xóa
+        # Giữ đầy đủ fallback cho các SFX nền tảng còn lại nếu thư mục sounds bị xóa
         basic_defs = {
-            "slash.wav": (0.16, 3100.0, 460.0, 12.0),
             "shuriken.wav": (0.11, 3600.0, 1550.0, 18.0),
-            "guard.wav": (0.20, 920.0, 520.0, 12.0),
             "dodge.wav": (0.18, 420.0, 120.0, 10.0),
             "ultimate.wav": (0.72, 160.0, 44.0, 3.0),
             "hit.wav": (0.14, 240.0, 48.0, 18.0),
@@ -1977,42 +2175,73 @@ class SoundManager:
                 nz = self._bitcrush_noise(rng, n, 4) * 0.35
                 self._write_wav(p, np.tanh((np.sin(ph) * 0.65 + nz) * np.exp(-t * dec) * 1.5) * 0.90)
 
+        try:
+            with open(ver_path, "w", encoding="utf-8") as vf:
+                vf.write(self.AUDIO_DSP_VERSION)
+        except Exception:
+            pass
+
     def _apply_adaptive_volumes(self):
         if not self.mixer_ready or not self.bgm_active:
             return
+        if self.using_custom_bgm:
+            try:
+                pygame.mixer.music.set_volume(0.0 if self.muted else BGM_VOLUME)
+            except Exception:
+                pass
+            return
         if self.muted:
-            if self.ch_calm:
-                self.ch_calm.set_volume(0.0)
-            if self.ch_battle:
-                self.ch_battle.set_volume(0.0)
+            for ch in (self.ch_calm, self.ch_battle, self.ch_boss):
+                if ch:
+                    ch.set_volume(0.0)
             return
         b = max(0.0, min(1.0, self.combat_blend))
+        bs = max(0.0, min(1.0, self.boss_blend))
         if self.ch_calm:
-            self.ch_calm.set_volume(BGM_VOLUME * (1.0 - b * 0.88))
+            self.ch_calm.set_volume(BGM_VOLUME * (1.0 - max(b, bs) * 0.90))
         if self.ch_battle:
-            self.ch_battle.set_volume(BGM_VOLUME * (0.08 + b * 0.92) if b > 0.02 else 0.0)
+            self.ch_battle.set_volume(BGM_VOLUME * b * (1.0 - bs) if (b * (1.0 - bs)) > 0.02 else 0.0)
+        if self.ch_boss:
+            self.ch_boss.set_volume(BGM_VOLUME * bs if bs > 0.02 else 0.0)
 
     def start_bgm(self):
         if not self.mixer_ready:
             return
         try:
+            # Ưu tiên phát nhạc ngoài custom_bgm.mp3 / custom_bgm.ogg nếu người dùng đã đặt vào assets/sounds/
+            self.custom_bgm_path = self._find_custom_bgm()
+            if self.custom_bgm_path:
+                for ch in (self.ch_calm, self.ch_battle, self.ch_boss):
+                    if ch:
+                        ch.stop()
+                pygame.mixer.music.load(self.custom_bgm_path)
+                pygame.mixer.music.set_volume(0.0 if self.muted else BGM_VOLUME)
+                pygame.mixer.music.play(-1)
+                self.using_custom_bgm = True
+                self.bgm_active = True
+                return
+
+            self.using_custom_bgm = False
             pygame.mixer.music.stop()
             if self.ch_calm and self.bgm_calm_snd and not self.ch_calm.get_busy():
                 self.ch_calm.play(self.bgm_calm_snd, loops=-1)
             if self.ch_battle and self.bgm_battle_snd and not self.ch_battle.get_busy():
                 self.ch_battle.play(self.bgm_battle_snd, loops=-1)
+            if self.ch_boss and self.bgm_boss_snd and not self.ch_boss.get_busy():
+                self.ch_boss.play(self.bgm_boss_snd, loops=-1)
             self.bgm_active = True
             self._apply_adaptive_volumes()
         except Exception:
             pass
 
-    def update_adaptive_bgm(self, dt: float, in_combat: bool):
-        """Chuyển đổi mượt mà giữa nhạc sáo trúc/tiếng mưa tĩnh lặng và trống trận Taiko/FM Rock."""
-        if not self.mixer_ready or not self.bgm_active:
+    def update_adaptive_bgm(self, dt: float, in_combat: bool, is_boss: bool = False):
+        """Chuyển đổi mượt mà giữa 3 lớp nhạc nền: Sáo trúc tĩnh lặng <-> Taiko 145 BPM <-> Boss Theme 165 BPM."""
+        if not self.mixer_ready or not self.bgm_active or self.using_custom_bgm:
             return
-        target = 1.0 if in_combat else 0.0
-        rate = 2.6 if in_combat else 0.85
-        self.combat_blend += (target - self.combat_blend) * min(1.0, rate * dt)
+        tgt_c = 1.0 if (in_combat or is_boss) else 0.0
+        tgt_b = 1.0 if is_boss else 0.0
+        self.combat_blend += (tgt_c - self.combat_blend) * min(1.0, (2.8 if tgt_c > self.combat_blend else 0.85) * dt)
+        self.boss_blend += (tgt_b - self.boss_blend) * min(1.0, (3.2 if tgt_b > self.boss_blend else 1.1) * dt)
         self._apply_adaptive_volumes()
 
     def start_intro_bgm(self) -> bool:
@@ -4021,7 +4250,7 @@ class ShadowOfTheLastClanGame:
         self.dark_overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
         self.cv_panel = self._build_panel(224, 124, COL_BRASS, 185)
         self.dojo_panel = self._build_panel(276, 232, COL_BRASS, 185)
-        self.showcase_panel = self._build_panel(346, 250, COL_BRASS, 198)
+        self.showcase_panel = self._build_panel(346, 276, COL_BRASS, 198)
         self.lb_panel = self._build_panel(370, 224, COL_BRASS, 180)
         self.pause_panel = self._build_panel(460, 340, COL_BRASS, 205)
         self.cam_oct_mask = self._build_rounded_mask(WEBCAM_BOX_W, WEBCAM_BOX_H, 14)
@@ -4029,6 +4258,14 @@ class ShadowOfTheLastClanGame:
         self.show_cv_telemetry = False
         self.showcase_mode = False
         self.god_mode = False
+        self.ai_autoplay = False
+        self.ai_move_in = 0.0
+        self.ai_action_cd = 0.0
+        self.ai_jutsu_cd = 0.0
+        self.ai_jump_cd = 0.0
+        self.ai_dash_cd = 0.0
+        self.ai_status_txt = "SẴN SÀNG"
+        self.ai_jutsu_flip = 0
         self.btn_hover_anim = {}
         self.btn_sweep_t = {}
         self.screen_enter_t = 0.0
@@ -4475,6 +4712,9 @@ class ShadowOfTheLastClanGame:
         self.stage_act = "ACT 1-1"
         self.stage_title = "MÁI ĐỀN RỰC LỬA"
         self.stage_hint = ""
+        self.stage_story_lines = []
+        self.stage_story_elapsed = 0.0
+        self.stage_story_dur = 7.6
         self.intro_banner_t = 0.0
         self.clear_timer = 0.0
         self.dojo_done = set()
@@ -4592,6 +4832,9 @@ class ShadowOfTheLastClanGame:
         self.stage_act = cfg["act_code"]
         self.stage_title = cfg["title"]
         self.stage_hint = cfg["hint"]
+        self.stage_story_lines = list(cfg.get("story_lines", []))
+        self.stage_story_elapsed = 0.0
+        self.stage_story_dur = 7.6 if self.stage_story_lines else 1.8
         self.walls = [WallPillar(w["x"], w["y"], w["w"], w["h"]) for w in cfg["walls"]]
         self.platforms = [RoofPlatform(p["x"], p["y"], p["w"]) for p in cfg["platforms"]]
         self.hanging_props = [HangingProp(px, py, pk) for px, py, pk in cfg.get("props", [])]
@@ -4602,7 +4845,7 @@ class ShadowOfTheLastClanGame:
         self.wave_idx = 0
         self._spawn_wave(0)
         self.game_state = "STAGE_INTRO"
-        self.intro_banner_t = 1.45
+        self.intro_banner_t = self.stage_story_dur
 
     def _jump_to_boss_room(self):
         """Phím tắt Demo [B]: Nhảy thẳng tới Phòng Boss Cuối (Giant Demon Lord) để thuyết trình!"""
@@ -4642,6 +4885,12 @@ class ShadowOfTheLastClanGame:
         self.stage_act = f"WAVE {wave_num:02d}"
         self.stage_title = "VÔ TẬN MA GIỚI"
         self.stage_hint = "Diệt quái nạp Hypercharge, chuỗi Guillotine Boost & hợp thể Kumori!"
+        self.stage_story_lines = [
+            f"Làn sóng thứ {wave_num} từ vực sâu Ma Giới đang tràn vào huyết điện...",
+            "Hãy sống sót, tích lũy Hypercharge và khẳng định bản lĩnh Master Ninja!",
+        ]
+        self.stage_story_elapsed = 0.0
+        self.stage_story_dur = 2.8
         self.walls = [WallPillar(64, 155, 22, 149), WallPillar(556, 155, 22, 149)]
         self.platforms = [RoofPlatform(255, 226, 130)]
         self.hanging_props = [HangingProp(290, 232, "LANTERN"), HangingProp(360, 232, "BANNER")]
@@ -4656,7 +4905,7 @@ class ShadowOfTheLastClanGame:
         if wave_num % 3 == 0:
             self.enemies.append(DemonEnemy("DEMON_LORD", 520.0, self.difficulty, False, scale))
         self.game_state = "STAGE_INTRO"
-        self.intro_banner_t = 1.2
+        self.intro_banner_t = self.stage_story_dur
 
     def start_dojo_mode(self):
         self.reset_campaign()
@@ -4665,6 +4914,12 @@ class ShadowOfTheLastClanGame:
         self.stage_act = "DOJO"
         self.stage_title = "VÕ ĐƯỜNG RAGEBOUND (DEMO 2 TAY CV)"
         self.stage_hint = "Bất tử | Đầy đủ Tường Bám, Đèn Lồng, Vũng Nước, Cổng Torii, 3 Vũ Khí & Ma Vương!"
+        self.stage_story_lines = [
+            "Võ Đường Huấn Luyện — nơi rèn giũa thân pháp hai tay, Vẽ Chưởng trên không và 3 Vũ Khí.",
+            "Thử nghiệm mọi tuyệt kỹ hoặc bật [F4] để xem AI Tự Chơi như hack!",
+        ]
+        self.stage_story_elapsed = 0.0
+        self.stage_story_dur = 3.2
         self.walls = [WallPillar(140, 150, 22, 154), WallPillar(585, 150, 22, 154)]
         self.platforms = [RoofPlatform(255, 228, 120)]
         self.hanging_props = [HangingProp(295, 234, "LANTERN"), HangingProp(355, 234, "BANNER"), HangingProp(470, 212, "LANTERN")]
@@ -4674,7 +4929,7 @@ class ShadowOfTheLastClanGame:
         self.chakra = 100.0
         self._spawn_dojo_pack()
         self.game_state = "STAGE_INTRO"
-        self.intro_banner_t = 1.25
+        self.intro_banner_t = self.stage_story_dur
 
     def _spawn_dojo_pack(self):
         self.enemies = [
@@ -5438,8 +5693,9 @@ class ShadowOfTheLastClanGame:
             "start_btn": pygame.Rect(74, 244, 370, 56),
             "stage_select_btn": pygame.Rect(74, 312, 370, 52),
             "mode_dojo": pygame.Rect(74, 376, 370, 52),
-            "mode_story": pygame.Rect(74, 464, 152, 38),
-            "mode_survival": pygame.Rect(236, 464, 158, 38),
+            "mode_story": pygame.Rect(74, 464, 122, 38),
+            "mode_survival": pygame.Rect(204, 464, 118, 38),
+            "mode_ai": pygame.Rect(330, 464, 144, 38),
             "diff_EASY": pygame.Rect(74, 534, 114, 36),
             "diff_NORMAL": pygame.Rect(198, 534, 124, 36),
             "diff_HARD": pygame.Rect(332, 534, 128, 36),
@@ -5477,8 +5733,18 @@ class ShadowOfTheLastClanGame:
         self._pinch_cd = 0.40
         if key == "mode_story":
             self.game_mode = "STORY"
+            self.ai_autoplay = False
         elif key == "mode_survival":
             self.game_mode = "SURVIVAL"
+            self.ai_autoplay = False
+        elif key == "mode_ai":
+            def _go_ai():
+                self.game_mode = "STORY"
+                self.ai_autoplay = True
+                self.start_selected_game()
+                self.toast_txt = "AI TỰ CHƠI (GODLIKE BOT) ĐÃ KÍCH HOẠT! [F4] ĐỂ TẮT"
+                self.toast_t = 2.6
+            self._begin_transition(_go_ai, "BLADE_WIPE", 0.38)
         elif key == "mode_dojo":
             self._begin_transition(self.start_dojo_mode, "BLADE_WIPE", 0.36)
         elif key.startswith("diff_"):
@@ -5598,6 +5864,196 @@ class ShadowOfTheLastClanGame:
             if k in self.btn_sweep_t:
                 self.btn_sweep_t[k] = min(1.3, self.btn_sweep_t[k] + dt * 2.4)
 
+    def _toggle_ai_autoplay(self):
+        self.ai_autoplay = not self.ai_autoplay
+        self.ai_move_in = 0.0
+        self.ai_status_txt = "KHỞI ĐỘNG BOT" if self.ai_autoplay else "TẮT"
+        self.sound.play("hypercharge" if self.ai_autoplay else "step", 0.85)
+        self.toast_txt = "AI TỰ CHƠI NHƯ HACK [F4]: BẬT (GODLIKE BOT)" if self.ai_autoplay else "AI TỰ CHƠI NHƯ HACK [F4]: TẮT (TRẢ LẠI QUYỀN ĐIỀU KHIỂN)"
+        self.toast_t = 2.4
+        if self.ai_autoplay and self.game_state == "PLAYING":
+            self._add_callout("⚡ AI GODLIKE BOT ⚡", "AUTO-PLAY NHƯ HACK • PERFECT PARRY & COMBO TỐI THƯỢNG", COL_CYAN, dur=1.6)
+
+    def _update_ai_autoplay(self, dt: float):
+        """Bộ não AI Tự Chơi Như Hack (TAS / Godlike Bot): Perfect Parry, Deflect, Guillotine Chain, Auto-Jutsu & Finisher."""
+        self.ai_action_cd = max(0.0, self.ai_action_cd - dt)
+        self.ai_jutsu_cd = max(0.0, self.ai_jutsu_cd - dt)
+        self.ai_jump_cd = max(0.0, self.ai_jump_cd - dt)
+        self.ai_dash_cd = max(0.0, self.ai_dash_cd - dt)
+        self.ai_move_in = 0.0
+
+        living = [e for e in self.enemies if e.hp > 0]
+
+        # 1. Ưu tiên tuyệt đối: Tung Cắt Cảnh Kết Liễu TFT 3.5s ngay khi Boss/Oni Vỡ Thế!
+        for e in living:
+            if e.is_finisher_ready() and abs(e.x - self.px) <= 230.0:
+                self.facing = 1 if e.x >= self.px else -1
+                self.ai_status_txt = "KẾT LIỄU TFT 3.5s!"
+                self.activate_skill("EXECUTION_PINCH")
+                return
+
+        # 2. Hợp thể Kumori ngay khi đầy 100% Nộ & tung Ragebound Obliteration khi đông quái / Boss
+        if self.rage >= 100.0 and self.kumori_timer <= 0.0:
+            self.ai_status_txt = "HỢP THỂ KUMORI!"
+            self.activate_skill("AWAKENING")
+            return
+        if (time.time() - self.last_ult_t) >= ULTIMATE_COOLDOWN and (
+            any(e.kind == "DEMON_LORD" for e in living) or len(living) >= 3
+        ):
+            self.ai_status_txt = "RAGEBOUND OBLITERATION!"
+            self.activate_skill("ULTIMATE_STORM")
+            return
+
+        # 3. Quét đạn địch (Frame-Perfect Deflect / Bát Quái Thần Khiên / Nhảy né sóng đất)
+        enemy_projs = [
+            pr for pr in self.projectiles
+            if pr.alive and pr.kind in ("DEMON_ORB", "BOSS_METEOR", "BOSS_BLADE", "BOSS_SHOCKWAVE")
+        ]
+        near_projs = [pr for pr in enemy_projs if math.hypot(pr.x - self.px, pr.y - (self.py - 22)) <= 125.0]
+        if (len(near_projs) >= 3 or (self.player_hp < self.player_max_hp * 0.62 and near_projs)) and self.vortex_barrier_timer <= 0.0 and self.ai_jutsu_cd <= 0.0:
+            self.ai_status_txt = "○ BÁT QUÁI PHẢN 100% ĐẠN!"
+            self.ai_jutsu_cd = 3.0
+            self.activate_skill("JUTSU_CIRCLE")
+            return
+
+        for pr in sorted(near_projs, key=lambda p: math.hypot(p.x - self.px, p.y - (self.py - 22))):
+            dist_p = math.hypot(pr.x - self.px, pr.y - (self.py - 22))
+            if pr.kind == "DEMON_ORB" and dist_p <= 74.0 and self.slash_cd_timer <= 0.0:
+                self.facing = 1 if pr.x >= self.px else -1
+                self.ai_status_txt = "DEFLECT CẦU HẮC ÁM!"
+                self.ai_action_cd = 0.12
+                self.activate_skill("NORMAL_SLASH", 0.0)
+                return
+            if pr.kind == "BOSS_SHOCKWAVE" and abs(pr.x - self.px) <= 88.0 and self.on_ground and self.ai_jump_cd <= 0.0:
+                self.ai_status_txt = "NHẢY NÉ SÓNG CHẤN!"
+                self.ai_jump_cd = 0.36
+                self.activate_skill("JUMP")
+                return
+            if pr.kind in ("BOSS_METEOR", "BOSS_BLADE") and dist_p <= 78.0 and self.vortex_barrier_timer <= 0.0:
+                if not self.shield_active:
+                    self.facing = 1 if pr.x >= self.px else -1
+                    self.ai_status_txt = "PERFECT PARRY ĐẠN BOSS!"
+                    self.ai_action_cd = 0.15
+                    self.activate_skill("GUARD")
+                    return
+
+        # 4. Frame-Perfect Melee Parry (chặn đòn đúng khung 0.24s Perfect Parry Window!)
+        for e in living:
+            if e.state == "TELEGRAPH" and e.state_timer <= 0.20 and abs(e.x - self.px) <= (e.engage_dist + 48.0):
+                if self.vortex_barrier_timer <= 0.0 and not self.shield_active:
+                    self.facing = 1 if e.x >= self.px else -1
+                    self.ai_status_txt = "PERFECT PARRY!"
+                    self.ai_action_cd = 0.14
+                    self.activate_skill("GUARD")
+                    return
+
+        # 5. Ghé Cổng Đền Torii hồi máu nếu HP < 78% và không bị áp sát
+        if self.torii_shrine and not self.torii_shrine.activated and self.player_hp < self.player_max_hp * 0.78:
+            d_shrine = self.torii_shrine.x - self.px
+            safe_now = not any(abs(e.x - self.px) <= 85.0 for e in living)
+            if safe_now and abs(d_shrine) <= 220.0:
+                self.ai_status_txt = "HỒI PHỤC CỔNG TORII"
+                if abs(d_shrine) > 14.0:
+                    self.ai_move_in = 1.0 if d_shrine > 0 else -1.0
+                return
+
+        # 6. Hết quái trên màn -> Tự động tiến tới đợt quái kế tiếp
+        if not living:
+            self.ai_move_in = 1.0
+            self.ai_status_txt = "TIẾN QUÂN TỐC ĐỘ CAO"
+            return
+
+        # 7. Chọn mục tiêu tối ưu (ưu tiên quái Hypercharge để lấy Hyper Slash, sau đó quái gần nhất)
+        hyp_near = [e for e in living if e.hypercharged and abs(e.x - self.px) <= 280.0]
+        tgt = min(hyp_near, key=lambda e: abs(e.x - self.px)) if hyp_near else min(living, key=lambda e: abs(e.x - self.px))
+        dx = tgt.x - self.px
+        adx = abs(dx)
+        self.facing = 1 if dx >= 0 else -1
+        close_enemies = [e for e in living if abs(e.x - self.px) <= 130.0]
+        left_near = any(e.x < self.px and (self.px - e.x) <= 74.0 for e in living)
+        right_near = any(e.x > self.px and (e.x - self.px) <= 74.0 for e in living)
+
+        # 8. Đổi vũ khí chiến thuật tự động (Song Đao phá giáp Oni / Trọng Kiếm khi đông quái / Katana linh hoạt)
+        desired_wep = 1 if (tgt.kind == "ARMORED_ONI" and tgt.armor_intact and not self.hypercharged) else (
+            2 if (len(close_enemies) >= 2 and adx <= 95.0) else 0
+        )
+        if self.weapon_idx != desired_wep and self.ai_action_cd <= 0.0:
+            self.ai_action_cd = 0.28
+            self.ai_status_txt = f"ĐỔI {WEAPONS[desired_wep]['short']}!"
+            self.activate_skill("WEAPON_SWITCH")
+            return
+
+        # 9. Bị kẹp 2 phía -> Tung Z-Depth Force Push đẩy văng toàn bộ!
+        if left_near and right_near and self.ai_action_cd <= 0.0:
+            self.ai_action_cd = 0.36
+            self.ai_status_txt = "Z-DEPTH FORCE PUSH!"
+            self.activate_skill("FORCE_PUSH", 1.55)
+            return
+
+        # 10. Tự động Vẽ Chưởng Kết Ấn (5 Ấn Chú Hình Học) theo tình huống chiến thuật
+        if self.ai_jutsu_cd <= 0.0:
+            if self.player_hp < self.player_max_hp * 0.65 and self.vortex_barrier_timer <= 0.0:
+                self.ai_jutsu_cd = 2.8
+                self.ai_status_txt = "○ BÁT QUÁI THẦN KHIÊN"
+                self.activate_skill("JUTSU_CIRCLE")
+                return
+            if len(close_enemies) >= 2 and adx <= 185.0:
+                self.ai_jutsu_cd = 2.2
+                self.ai_status_txt = "∨ LÔI THẦN GIÁNG THẾ"
+                self.activate_skill("JUTSU_V_SHAPE")
+                return
+            if 145.0 <= adx <= 300.0 and tgt.kind != "TENGU":
+                self.ai_jutsu_cd = 2.0
+                self.ai_status_txt = "― THUẤN BỘ PHONG TRẢM"
+                self.activate_skill("JUTSU_LINE")
+                return
+            if tgt.kind in ("DEMON_LORD", "ARMORED_ONI") or len(living) >= 2:
+                self.ai_jutsu_cd = 1.95
+                self.ai_jutsu_flip = (self.ai_jutsu_flip + 1) % 2
+                if self.ai_jutsu_flip == 0:
+                    self.ai_status_txt = "★ NGŨ TINH BỘC PHÁ"
+                    self.activate_skill("JUTSU_STAR")
+                else:
+                    self.ai_status_txt = "✕ SONG ĐAO TUYỆT SÁT"
+                    self.activate_skill("JUTSU_CROSS")
+                return
+
+        # 11. Săn Quỷ Bay Tengu trên không bằng chuỗi Guillotine Boost!
+        if tgt.kind == "TENGU" and adx <= 120.0:
+            if adx > 16.0:
+                self.ai_move_in = 1.0 if dx > 0 else -1.0
+            if self.on_ground and self.ai_jump_cd <= 0.0:
+                self.ai_jump_cd = 0.30
+                self.ai_status_txt = "NHẢY SĂN TENGU!"
+                self.activate_skill("JUMP")
+                return
+            if (not self.on_ground) and adx <= 66.0 and self.slash_cd_timer <= 0.0:
+                self.ai_action_cd = 0.10
+                self.ai_status_txt = "GUILLOTINE BOOST!"
+                self.activate_skill("NORMAL_SLASH", 2.35)
+                return
+
+        # 12. Cận chiến Trọng Trảm Hỏa Diễm (speed=2.35 -> 180% DMG + Hất tung) hoặc áp sát nhanh
+        reach = 86.0 if tgt.kind == "DEMON_LORD" else 56.0
+        if adx <= reach:
+            if self.slash_cd_timer <= 0.0 and self.ai_action_cd <= 0.0:
+                spd_val = 2.35 if self.weapon_idx != 1 else 0.0
+                self.ai_action_cd = 0.09
+                self.ai_status_txt = "TRỌNG TRẢM HỎA DIỄM!" if spd_val > 1.8 else "SONG ĐAO LIÊN TRẢM!"
+                self.activate_skill("NORMAL_SLASH", spd_val)
+            elif adx > reach * 0.65:
+                self.ai_move_in = 1.0 if dx > 0 else -1.0
+        else:
+            self.ai_move_in = 1.0 if dx > 0 else -1.0
+            if adx > 135.0 and self.ai_dash_cd <= 0.0:
+                self.ai_dash_cd = 0.72
+                self.ai_status_txt = "LƯỚT BÓNG ÁP SÁT!"
+                self.activate_skill("SHADOW_DASH", self.facing * 1.5)
+            elif adx > 105.0 and self.ai_action_cd <= 0.0 and self.chakra >= 25.0:
+                self.ai_action_cd = 0.38
+                self.ai_status_txt = "PHI TIÊU RỈA MÁU!"
+                self.activate_skill("SHURIKEN")
+
     def update(self, dt: float):
         real_dt = min(0.05, dt)
         self.anim_time += real_dt
@@ -5657,7 +6113,10 @@ class ShadowOfTheLastClanGame:
             self._update_cursor(real_dt)
             return
         if self.game_state == "STAGE_INTRO":
-            self.intro_banner_t -= real_dt
+            self.stage_story_elapsed += real_dt
+            self.intro_banner_t = max(0.0, self.stage_story_dur - self.stage_story_elapsed)
+            if self.stage_story_elapsed >= 0.45 and self.hand_ctrl.get_open_palm_active():
+                self.intro_banner_t = 0.0
             if self.intro_banner_t <= 0:
                 self.game_state = "PLAYING"
             return
@@ -5703,9 +6162,10 @@ class ShadowOfTheLastClanGame:
                 self.rage = min(100.0, self.rage + 16.0 * real_dt)
             self.player_hp = min(self.player_max_hp, self.player_hp + 15.0 * real_dt)
 
-        # Âm thanh Thích Ứng (Adaptive Audio): chuyển mượt sáo trúc/mưa <-> trống trận Taiko/FM Rock
-        in_combat = any((e.hp > 0 and (e.kind == "DEMON_LORD" or abs(e.x - self.px) <= 460.0)) for e in self.enemies)
-        self.sound.update_adaptive_bgm(real_dt, in_combat=in_combat)
+        # Âm thanh Thích Ứng 3 tầng: Sáo trúc/mưa tĩnh lặng <-> Taiko 145 BPM <-> Boss Theme 165 BPM
+        is_boss = any((e.hp > 0 and e.kind == "DEMON_LORD") for e in self.enemies)
+        in_combat = is_boss or any((e.hp > 0 and abs(e.x - self.px) <= 460.0) for e in self.enemies)
+        self.sound.update_adaptive_bgm(real_dt, in_combat=in_combat, is_boss=is_boss)
 
         self.chakra = min(self.max_chakra, self.chakra + 5.5 * sim_dt)
         if self.kumori_timer > 0:
@@ -5739,9 +6199,18 @@ class ShadowOfTheLastClanGame:
             if self.game_state != "PLAYING" or self.cutscene.finisher_active or self.cutscene.cutin_timer > 0:
                 return
 
+        # Chế độ AI Tự Chơi Như Hack (Godlike Bot [F4])
+        if self.ai_autoplay:
+            self._update_ai_autoplay(sim_dt)
+            if self.game_state != "PLAYING" or self.cutscene.finisher_active or self.cutscene.cutin_timer > 0:
+                return
+
         # Di chuyển đầm chắc (~55% tốc độ, gia tốc mượt & ma sát cao dừng gọn trong 3-4 frame)
         keys = pygame.key.get_pressed()
-        move_in = 1.0 if keys[pygame.K_RIGHT] else (-1.0 if keys[pygame.K_LEFT] else max(-1.0, min(1.0, self.analog_move)))
+        if self.ai_autoplay:
+            move_in = max(-1.0, min(1.0, self.ai_move_in))
+        else:
+            move_in = 1.0 if keys[pygame.K_RIGHT] else (-1.0 if keys[pygame.K_LEFT] else max(-1.0, min(1.0, self.analog_move)))
         prev_x, prev_y = self.px, self.py
 
         if self.pstate == "DASH":
@@ -6136,10 +6605,25 @@ class ShadowOfTheLastClanGame:
             extra_tags.append("TORII")
         if self.god_mode:
             extra_tags.append("GOD MODE")
+        if self.ai_autoplay:
+            extra_tags.append("AI HACK [F4]")
         if self.showcase_mode:
             extra_tags.append("DEMO")
         if extra_tags:
-            _draw_text_shadow(self.screen, " • ".join(extra_tags), self.font_label, COL_GOLD, 26, 96)
+            _draw_text_shadow(self.screen, " • ".join(extra_tags), self.font_label, COL_CYAN if self.ai_autoplay else COL_GOLD, 26, 96)
+
+        # Huy hiệu nổi bật khi AI Tự Chơi Như Hack đang hoạt động
+        if self.ai_autoplay:
+            pulse_ai = 0.72 + 0.28 * math.sin(self.anim_time * 7.5)
+            ai_txt = f"⚡ AI AUTO-PLAY [F4]  •  {self.ai_status_txt}"
+            tw_ai = max(290, self.font_label.size(ai_txt)[0] + 34)
+            ax_ai = (SCREEN_WIDTH - tw_ai) // 2
+            ay_ai = 136 if self.combo_count >= 2 else 66
+            pill_ai = pygame.Surface((tw_ai, 26), pygame.SRCALPHA)
+            pygame.draw.rect(pill_ai, (8, 18, 28, 212), (0, 0, tw_ai, 26), border_radius=13)
+            pygame.draw.rect(pill_ai, (0, int(245 * pulse_ai), int(212 * pulse_ai), 235), (0, 0, tw_ai, 26), 1, border_radius=13)
+            self.screen.blit(pill_ai, (ax_ai, ay_ai))
+            _draw_text_shadow(self.screen, ai_txt, self.font_label, COL_CYAN, ax_ai + tw_ai // 2, ay_ai + 5, center=True)
 
         # 2. BỘ ĐẾM ĐIỂM, CHƯƠNG & COMBO (Góc trên chính giữa)
         cx = SCREEN_WIDTH // 2
@@ -6218,6 +6702,7 @@ class ShadowOfTheLastClanGame:
                 ("[R]", "Nạp đầy 100% Nộ (Kumori)", COL_RAGE_PURPLE),
                 ("[F]", "Đưa Boss Vỡ Thế -> Demo Kết Liễu", COL_GOLD),
                 ("[H]", f"Bất Tử God Mode: {'BẬT' if self.god_mode else 'TẮT'}", COL_TEAL_CHAKRA if self.god_mode else COL_GRAY),
+                ("[F4]", f"AI Tự Chơi (Hack): {'BẬT' if self.ai_autoplay else 'TẮT'}", COL_CYAN if self.ai_autoplay else COL_GRAY),
                 ("[Q] / Út", f"Đổi 3 Vũ Khí ({self._current_weapon()['short']})", COL_IVORY),
                 ("[Shift+F]", "Thử Trọng Trảm (Vận tốc > 1.8)", COL_ORANGE),
                 ("[G]", "Thử Z-Depth Force Push (+35% Z)", COL_CYAN),
@@ -6252,7 +6737,7 @@ class ShadowOfTheLastClanGame:
             self._draw_gesture_icon(self.screen, ikind, lx, ly, icol)
             _draw_text_shadow(self.screen, itxt, self.font_label, (218, 214, 206), lx + 14, ly - 8)
             lx += self.font_label.size(itxt)[0] + 42
-        _draw_text_shadow(self.screen, "[L] Khóa tay  •  [Q] Vũ khí  •  [T] CV  •  [F1] Demo", self.font_label, COL_BRASS, SCREEN_WIDTH - 22, ly - 8, right=True)
+        _draw_text_shadow(self.screen, "[F4] AI Hack  •  [L] Khóa  •  [Q] Vũ khí  •  [T] CV  •  [F1] Demo", self.font_label, COL_BRASS, SCREEN_WIDTH - 22, ly - 8, right=True)
 
         # Thông báo thư pháp động giữa trận (WAVE / HYPERCHARGE / BOSS)
         self._draw_callouts()
@@ -6618,8 +7103,9 @@ class ShadowOfTheLastClanGame:
         self._draw_katana_button(rects["mode_dojo"], "mode_dojo", "VÕ ĐƯỜNG HUẤN LUYỆN (DOJO)", "Thử cử chỉ 2 tay, 3 vũ khí & kết liễu Boss bất tử", active=(self.game_mode == "DOJO"), accent=COL_TEAL_CHAKRA, cut=18, order_idx=2)
 
         _draw_spaced_text(self.screen, "CHẾ ĐỘ CHƠI", self.font_label, COL_BRASS, tx, 442 + ty_off, spacing=2)
-        self._draw_katana_button(rects["mode_story"], "mode_story", "STORY (5 ACT)", active=(self.game_mode == "STORY"), accent=COL_TEAL_CHAKRA, cut=12, order_idx=3)
-        self._draw_katana_button(rects["mode_survival"], "mode_survival", "SURVIVAL", active=(self.game_mode == "SURVIVAL"), accent=COL_RAGE_PURPLE, cut=12, order_idx=4)
+        self._draw_katana_button(rects["mode_story"], "mode_story", "STORY", active=(self.game_mode == "STORY" and not self.ai_autoplay), accent=COL_TEAL_CHAKRA, cut=12, order_idx=3)
+        self._draw_katana_button(rects["mode_survival"], "mode_survival", "SURVIVAL", active=(self.game_mode == "SURVIVAL" and not self.ai_autoplay), accent=COL_RAGE_PURPLE, cut=12, order_idx=4)
+        self._draw_katana_button(rects["mode_ai"], "mode_ai", "AI TỰ CHƠI", active=self.ai_autoplay, accent=COL_CYAN, cut=12, order_idx=5)
 
         _draw_spaced_text(self.screen, "ĐỘ KHÓ", self.font_label, COL_BRASS, tx, 512 + ty_off, spacing=2)
         for i_d, dk in enumerate(DIFFICULTY_ORDER):
@@ -6637,6 +7123,90 @@ class ShadowOfTheLastClanGame:
 
         self.draw_webcam_overlay()
         self._draw_cursor()
+
+    def _draw_stage_story_intro(self):
+        """Màn cốt truyện chạy chữ điện ảnh (Scrolling + Typewriter) khi bắt đầu vào từng màn chơi."""
+        t = self.stage_story_elapsed
+        dur = max(1.0, self.stage_story_dur)
+        fade_in = min(1.0, t / 0.42)
+        fade_out = min(1.0, max(0.0, (dur - t) / 0.45))
+        alpha_k = ease_out_cubic(min(fade_in, fade_out))
+
+        # Nền tối điện ảnh + viền letterbox trên/dưới
+        ov = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        ov.fill((7, 6, 11, int(218 * alpha_k)))
+        bar_h = 56
+        pygame.draw.rect(ov, (4, 4, 7, int(245 * alpha_k)), (0, 0, SCREEN_WIDTH, bar_h))
+        pygame.draw.rect(ov, (4, 4, 7, int(245 * alpha_k)), (0, SCREEN_HEIGHT - bar_h, SCREEN_WIDTH, bar_h))
+        pygame.draw.line(ov, (*COL_BRASS, int(210 * alpha_k)), (0, bar_h), (SCREEN_WIDTH, bar_h), 1)
+        pygame.draw.line(ov, (*COL_BRASS, int(210 * alpha_k)), (0, SCREEN_HEIGHT - bar_h), (SCREEN_WIDTH, SCREEN_HEIGHT - bar_h), 1)
+
+        # Tàn lửa & cánh hoa anh đào trôi chậm trên nền cốt truyện
+        for i in range(22):
+            px_e = int((i * 73 + t * (28 + (i % 5) * 9)) % (SCREEN_WIDTH + 60)) - 30
+            py_e = int((i * 47 + t * (16 + (i % 4) * 7) + math.sin(t * 1.8 + i) * 14) % (SCREEN_HEIGHT - 120)) + 60
+            col_e = COL_CRIMSON_HP if (i % 3 == 0) else (COL_GOLD if i % 3 == 1 else (238, 162, 180))
+            pygame.draw.circle(ov, (*col_e, int(135 * alpha_k)), (px_e, py_e), 2 if i % 2 == 0 else 3)
+
+        self.screen.blit(ov, (0, 0))
+
+        # Tiêu đề chương (ACT 1-X + Tên Màn)
+        cx = SCREEN_WIDTH // 2
+        hdr_y = 104 - int((1.0 - fade_in) * 18)
+        _draw_spaced_text(self.screen, f"{self.stage_act}   •   CỐT TRUYỆN CHƯƠNG", self.font_label, COL_BRASS, cx, hdr_y, spacing=4, center=True)
+        _draw_text_shadow(self.screen, self.stage_title, self.font_title, COL_IVORY, cx, hdr_y + 26, center=True)
+        div_w = int(260 * ease_out_cubic(min(1.0, t / 0.55)))
+        pygame.draw.line(self.screen, COL_BRASS, (cx - div_w, hdr_y + 84), (cx + div_w, hdr_y + 84), 1)
+        if div_w > 20:
+            pygame.draw.polygon(self.screen, COL_GOLD, [(cx, hdr_y + 80), (cx + 5, hdr_y + 84), (cx, hdr_y + 88), (cx - 5, hdr_y + 84)])
+
+        # Khung chạy chữ cốt truyện (Cuộn nhẹ từ dưới lên + Gõ từng ký tự Typewriter mượt mà)
+        lines = self.stage_story_lines or [self.stage_hint]
+        box_y, box_h = 224, 290
+        box_surf = pygame.Surface((SCREEN_WIDTH - 160, box_h), pygame.SRCALPHA)
+        bw = box_surf.get_width()
+
+        # Tốc độ gõ chữ & cuộn nhẹ
+        chars_per_sec = 46.0 if len(lines) >= 3 else 56.0
+        total_chars = sum(len(ln) for ln in lines)
+        shown_budget = int(max(0.0, t - 0.30) * chars_per_sec)
+        scroll_shift = max(0.0, (t - 0.30) * (10.5 if len(lines) >= 3 else 5.0))
+        line_gap = 56
+        base_y = 48.0 - scroll_shift
+
+        rem = shown_budget
+        for idx_l, ln in enumerate(lines):
+            if rem <= 0:
+                break
+            take = min(len(ln), rem)
+            rem -= len(ln)
+            sub_txt = ln[:take]
+            is_typing = (take < len(ln))
+            ly = int(base_y + idx_l * line_gap)
+            if -36 <= ly <= box_h + 10:
+                col_txt = COL_GOLD if (idx_l == len(lines) - 1 and not is_typing) else COL_IVORY
+                surf_t = self.font_ui.render(sub_txt, True, col_txt)
+                surf_sh = self.font_ui.render(sub_txt, True, (6, 5, 10))
+                tx = (bw - surf_t.get_width()) // 2
+                box_surf.blit(surf_sh, (tx + 2, ly + 2))
+                box_surf.blit(surf_t, (tx, ly))
+                if is_typing and int(self.anim_time * 10.0) % 2 == 0:
+                    pygame.draw.rect(box_surf, COL_GOLD, (tx + surf_t.get_width() + 4, ly + 3, 3, surf_t.get_height() - 6))
+            if is_typing:
+                break
+
+        self.screen.blit(box_surf, (80, box_y))
+
+        # Gợi ý chiến thuật của màn + Hướng dẫn bỏ qua
+        _draw_text_shadow(self.screen, self.stage_hint, self.font_sm, COL_TEAL_CHAKRA, cx, SCREEN_HEIGHT - 122, center=True)
+        pulse = 0.55 + 0.45 * math.sin(self.anim_time * 4.5)
+        skip_col = (int(197 * pulse), int(160 * pulse), int(89 * pulse))
+        _draw_spaced_text(self.screen, "NHẤN [SPACE] / CLICK / GIƠ 5 NGÓN TAY ĐỂ BỎ QUA", self.font_label, skip_col, cx, SCREEN_HEIGHT - 84, spacing=2, center=True)
+
+        # Thanh tiến trình chạy chữ ở mép dưới
+        prog = max(0.0, min(1.0, t / dur))
+        pygame.draw.rect(self.screen, (28, 24, 34), (160, SCREEN_HEIGHT - 30, SCREEN_WIDTH - 320, 4))
+        pygame.draw.rect(self.screen, COL_GOLD, (160, SCREEN_HEIGHT - 30, int((SCREEN_WIDTH - 320) * prog), 4))
 
     def draw(self):
         if self.game_state == STATE_INTRO:
@@ -6731,14 +7301,7 @@ class ShadowOfTheLastClanGame:
             self.cutscene.draw_cutin(self.screen)
 
         if self.game_state == "STAGE_INTRO":
-            band = pygame.Surface((SCREEN_WIDTH, 152), pygame.SRCALPHA)
-            band.fill((10, 9, 14, 215))
-            pygame.draw.line(band, COL_BRASS, (0, 0), (SCREEN_WIDTH, 0), 1)
-            pygame.draw.line(band, COL_BRASS, (0, 151), (SCREEN_WIDTH, 151), 1)
-            self.screen.blit(band, (0, 276))
-            _draw_spaced_text(self.screen, self.stage_act, self.font_label, COL_BRASS, SCREEN_WIDTH // 2, 290, spacing=5, center=True)
-            _draw_text_shadow(self.screen, self.stage_title, self.font_title, COL_IVORY, SCREEN_WIDTH // 2, 314, center=True)
-            _draw_text_shadow(self.screen, self.stage_hint, self.font_ui, COL_TEAL_CHAKRA, SCREEN_WIDTH // 2, 378, center=True)
+            self._draw_stage_story_intro()
         elif self.game_state == "STAGE_CLEAR":
             band = pygame.Surface((SCREEN_WIDTH, 250), pygame.SRCALPHA)
             band.fill((10, 9, 14, 222))
@@ -6819,6 +7382,10 @@ class ShadowOfTheLastClanGame:
                     if self.game_state == STATE_INTRO:
                         self.intro_player.request_skip(self.sound)
                         continue
+                    if self.game_state == "STAGE_INTRO":
+                        self.intro_banner_t = 0.0
+                        self.sound.play("step", 0.7)
+                        continue
                     mx, my = event.pos
                     self.pointer_x, self.pointer_y = float(mx), float(my)
                     self._spawn_cursor_ripple(mx, my, COL_CYAN)
@@ -6853,6 +7420,8 @@ class ShadowOfTheLastClanGame:
                         self.hand_ctrl.request_reconnect()
                         self.toast_txt = "ĐANG KẾT NỐI LẠI WEBCAM..."
                         self.toast_t = 2.0
+                    elif event.key == pygame.K_F4:
+                        self._toggle_ai_autoplay()
                     elif event.key == pygame.K_F12:
                         self.capture_screenshot()
                     elif event.key == pygame.K_p and self.game_state in ("PLAYING", "PAUSE"):
@@ -6867,6 +7436,9 @@ class ShadowOfTheLastClanGame:
                             self.screen_enter_t = 0.0
                         else:
                             running = False
+                    elif self.game_state == "STAGE_INTRO" and event.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_ESCAPE):
+                        self.intro_banner_t = 0.0
+                        self.sound.play("step", 0.7)
                     elif self.game_state == "STAGE_CLEAR" and event.key in (pygame.K_SPACE, pygame.K_RETURN):
                         self.clear_timer = 0.0
                     elif self.game_state == "START":
