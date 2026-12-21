@@ -43,19 +43,19 @@ INTRO_FADE_OUT_DURATION = 0.40
 TFT_CUTIN_DURATION = 0.45
 TFT_FINISHER_DURATION = 3.50
 
-DWELL_CLICK_SECONDS = 0.75
-MENU_HITBOX_EXPAND = 0.20
-PINCH_DIST_THRESHOLD = 0.045
+DWELL_CLICK_SECONDS = 1.50
+MENU_HITBOX_EXPAND = 0.22
+PINCH_DIST_THRESHOLD = 0.062
 STAGE_TIME_LIMIT = 180.0
 SLOWMO_DURATION = 0.22
 SLOWMO_SCALE = 0.28
 PERFECT_PARRY_WINDOW = 0.24
 
-# Khung hình Webcam "Gương Thần Nhẫn Thuật" góc trên phải (gọn 220x135 vát bát giác)
-WEBCAM_BOX_W = 220
-WEBCAM_BOX_H = 135
-WEBCAM_BOX_X = SCREEN_WIDTH - WEBCAM_BOX_W - 22
-WEBCAM_BOX_Y = 18
+# Khung hình Webcam "Gương Thần Nhẫn Thuật" góc trên phải (rộng rãi 16:9 350x198 cho 2 tay cử động cực thoải mái)
+WEBCAM_BOX_W = 350
+WEBCAM_BOX_H = 198
+WEBCAM_BOX_X = SCREEN_WIDTH - WEBCAM_BOX_W - 18
+WEBCAM_BOX_Y = 16
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "hand_landmarker.task")
@@ -65,31 +65,31 @@ SCREENSHOT_DIR = os.path.join(BASE_DIR, "screenshots")
 HIGH_SCORES_PATH = os.path.join(BASE_DIR, "high_scores.json")
 BGM_VOLUME = 0.34
 
-# Tham số cử chỉ 2 bàn tay toàn khung hình song song (không chia đôi webcam)
-MOVE_STABLE_FRAMES = 1
+# Tham số cử chỉ 2 nửa Webcam linh hoạt, dễ dùng, vừa tay
+MOVE_STABLE_FRAMES = 2
 JUMP_STABLE_FRAMES = 2
-STABLE_FRAMES_REQUIRED = 2
-NORMAL_SLASH_COOLDOWN = 0.24
-SKILL_COOLDOWN = 0.38
+STABLE_FRAMES_REQUIRED = 3
+NORMAL_SLASH_COOLDOWN = 0.32
+SKILL_COOLDOWN = 0.45
 ULTIMATE_COOLDOWN = 7.0
-SHADOW_DASH_VELOCITY_MIN = 0.85
+SHADOW_DASH_VELOCITY_MIN = 0.78
 INDEX_MOVE_DX = 0.08
 INDEX_JUMP_DY = 0.17
 INDEX_JUMP_VY = -0.82
-HAND_EMA_PREV = 0.70
-HAND_EMA_RAW = 0.30
+HAND_EMA_PREV = 0.62
+HAND_EMA_RAW = 0.38
 DEADZONE_1H_MIN = 0.38
 DEADZONE_1H_MAX = 0.62
-DEADZONE_2H_MIN = 0.15
-DEADZONE_2H_MAX = 0.35
-HAND_JUMP_Y_MAX = 0.28
+DEADZONE_2H_MIN = 0.17
+DEADZONE_2H_MAX = 0.33
+HAND_JUMP_Y_MAX = 0.36
 FINGER_CURL_MARGIN = 0.02
 WRIST_HISTORY_MAXLEN = 6
-HEAVY_SLASH_SPEED = 1.80
-Z_PUSH_GROWTH_RATIO = 1.35
-Z_PUSH_WINDOW_SEC = 0.25
+HEAVY_SLASH_SPEED = 1.65
+Z_PUSH_GROWTH_RATIO = 1.30
+Z_PUSH_WINDOW_SEC = 0.26
 Z_PUSH_COOLDOWN = 1.35
-WEAPON_SWITCH_COOLDOWN = 0.85
+WEAPON_SWITCH_COOLDOWN = 0.95
 ULTIMATE_JOIN_DIST = 0.22
 HAND_TRACK_MATCH_DIST = 0.35
 HAND_TRACK_TIMEOUT = 0.60
@@ -101,8 +101,8 @@ KENJI_ACCEL = 840.0           # Gia tốc nới lỏng mượt mà khi bắt đ�
 KENJI_GROUND_FRICTION = 2150.0 # Ma sát mặt đất cao -> dừng gọn trong 3-4 frame khi đưa tay về vùng giữa
 KENJI_AIR_FRICTION = 680.0
 KENJI_DASH_SPEED = 315.0      # Lướt né vừa phải (~10.5 px/frame ở 1280x720), không văng quá xa
-KENJI_JUMP_VEL = -365.0
-KENJI_GUILLOTINE_VEL = -380.0
+KENJI_JUMP_VEL = -390.0
+KENJI_GUILLOTINE_VEL = -395.0
 KENJI_WALL_JUMP_VX = 180.0
 KENJI_WALL_JUMP_VY = -345.0
 KENJI_WALL_SLIDE_MAX = 60.0
@@ -134,9 +134,48 @@ COL_BLUE = (58, 176, 255)
 
 DIFFICULTY_ORDER = ("EASY", "NORMAL", "HARD")
 DIFFICULTY_CONFIGS = {
-    "EASY": {"label": "DỄ", "hp_mult": 0.78, "speed_mult": 0.88, "dmg_mult": 0.75, "score_mult": 0.85, "color": COL_GREEN},
-    "NORMAL": {"label": "CHUẨN", "hp_mult": 1.00, "speed_mult": 1.00, "dmg_mult": 1.00, "score_mult": 1.00, "color": COL_GOLD},
-    "HARD": {"label": "ÁC MỘNG", "hp_mult": 1.32, "speed_mult": 1.18, "dmg_mult": 1.30, "score_mult": 1.35, "color": COL_DEMON_RED},
+    "EASY": {
+        "label": "DỄ",
+        "hp_mult": 0.55,
+        "speed_mult": 0.72,
+        "dmg_mult": 0.55,
+        "atk_cd_mult": 1.45,
+        "player_hp": 220,
+        "hp_regen": 2.2,
+        "chakra_mult": 1.40,
+        "parry_window": 0.36,
+        "extra_enemies": -1,
+        "score_mult": 0.80,
+        "color": COL_GREEN,
+    },
+    "NORMAL": {
+        "label": "CHUẨN",
+        "hp_mult": 1.00,
+        "speed_mult": 1.00,
+        "dmg_mult": 1.00,
+        "atk_cd_mult": 1.00,
+        "player_hp": 160,
+        "hp_regen": 0.0,
+        "chakra_mult": 1.00,
+        "parry_window": 0.24,
+        "extra_enemies": 0,
+        "score_mult": 1.00,
+        "color": COL_GOLD,
+    },
+    "HARD": {
+        "label": "ÁC MỘNG",
+        "hp_mult": 1.65,
+        "speed_mult": 1.35,
+        "dmg_mult": 1.65,
+        "atk_cd_mult": 0.68,
+        "player_hp": 115,
+        "hp_regen": 0.0,
+        "chakra_mult": 0.85,
+        "parry_window": 0.16,
+        "extra_enemies": 2,
+        "score_mult": 1.60,
+        "color": COL_DEMON_RED,
+    },
 }
 
 STYLE_RANKS = [
@@ -201,6 +240,7 @@ WEAPONS = [
 ]
 
 TOTAL_STAGES = 5
+BOSS_KINDS = ("BOSS_BAMBOO", "BOSS_MIST", "BOSS_FLAME", "BOSS_ABYSS", "DEMON_LORD")
 STAGE_CONFIGS = {
     1: {
         "act_code": "ACT 1-1",
@@ -216,10 +256,10 @@ STAGE_CONFIGS = {
             "Hành trình báo thù bắt đầu — hãy chém tan màn mưa đêm và thức tỉnh sức mạnh cổ xưa.",
         ],
         "walls": [
-            {"x": 420, "y": 175, "w": 22, "h": 129},
-            {"x": 960, "y": 155, "w": 24, "h": 149},
-            {"x": 1520, "y": 165, "w": 24, "h": 139},
-            {"x": 1980, "y": 160, "w": 24, "h": 144},
+            {"x": 420, "y": 244, "w": 22, "h": 60},
+            {"x": 960, "y": 240, "w": 24, "h": 64},
+            {"x": 1520, "y": 242, "w": 24, "h": 62},
+            {"x": 1980, "y": 240, "w": 24, "h": 64},
         ],
         "platforms": [
             {"x": 300, "y": 234, "w": 96},
@@ -236,7 +276,7 @@ STAGE_CONFIGS = {
             {"x": 480, "enemies": [("SKELETON", False), ("TENGU", True), ("SKELETON", False)]},
             {"x": 1020, "enemies": [("WARLOCK", True), ("TENGU", False), ("SKELETON", False)]},
             {"x": 1660, "enemies": [("ARMORED_ONI", False), ("TENGU", True), ("SKELETON", False)]},
-            {"x": 2120, "enemies": [("ARMORED_ONI", False), ("SKELETON", True), ("WARLOCK", False)]},
+            {"x": 2120, "enemies": [("SKELETON", True), ("BOSS_BAMBOO", False)]},
         ],
     },
     2: {
@@ -253,10 +293,10 @@ STAGE_CONFIGS = {
             "Vượt qua màn sương chết chóc này, ngươi sẽ chạm tới bậc thềm của Ngôi Đền Đỏ.",
         ],
         "walls": [
-            {"x": 390, "y": 162, "w": 24, "h": 142},
-            {"x": 910, "y": 150, "w": 24, "h": 154},
-            {"x": 1480, "y": 158, "w": 24, "h": 146},
-            {"x": 1960, "y": 152, "w": 24, "h": 152},
+            {"x": 390, "y": 242, "w": 24, "h": 62},
+            {"x": 910, "y": 238, "w": 24, "h": 66},
+            {"x": 1480, "y": 242, "w": 24, "h": 62},
+            {"x": 1960, "y": 238, "w": 24, "h": 66},
         ],
         "platforms": [
             {"x": 260, "y": 230, "w": 110},
@@ -273,7 +313,7 @@ STAGE_CONFIGS = {
             {"x": 500, "enemies": [("SKELETON", True), ("WARLOCK", False), ("TENGU", False)]},
             {"x": 1040, "enemies": [("ARMORED_ONI", False), ("TENGU", True), ("SKELETON", False), ("WARLOCK", False)]},
             {"x": 1680, "enemies": [("ARMORED_ONI", False), ("WARLOCK", True), ("TENGU", True), ("SKELETON", False)]},
-            {"x": 2140, "enemies": [("ARMORED_ONI", False), ("ARMORED_ONI", False), ("WARLOCK", True), ("TENGU", False)]},
+            {"x": 2140, "enemies": [("WARLOCK", True), ("BOSS_MIST", False)]},
         ],
     },
     3: {
@@ -290,10 +330,10 @@ STAGE_CONFIGS = {
             "Đằng sau biển lửa kia chính là cánh cổng dẫn thẳng xuống vực sâu Địa Ngục.",
         ],
         "walls": [
-            {"x": 420, "y": 170, "w": 24, "h": 134},
-            {"x": 960, "y": 150, "w": 24, "h": 154},
-            {"x": 1520, "y": 165, "w": 24, "h": 139},
-            {"x": 2000, "y": 158, "w": 24, "h": 146},
+            {"x": 420, "y": 242, "w": 24, "h": 62},
+            {"x": 960, "y": 238, "w": 24, "h": 66},
+            {"x": 1520, "y": 242, "w": 24, "h": 62},
+            {"x": 2000, "y": 238, "w": 24, "h": 66},
         ],
         "platforms": [
             {"x": 310, "y": 236, "w": 96},
@@ -310,7 +350,7 @@ STAGE_CONFIGS = {
             {"x": 480, "enemies": [("SKELETON", False), ("TENGU", True), ("SKELETON", False), ("WARLOCK", False)]},
             {"x": 1060, "enemies": [("WARLOCK", True), ("TENGU", False), ("SKELETON", False), ("TENGU", True)]},
             {"x": 1680, "enemies": [("ARMORED_ONI", False), ("TENGU", True), ("SKELETON", False), ("WARLOCK", False)]},
-            {"x": 2140, "enemies": [("ARMORED_ONI", False), ("SKELETON", True), ("TENGU", True), ("WARLOCK", False)]},
+            {"x": 2140, "enemies": [("TENGU", True), ("BOSS_FLAME", False)]},
         ],
     },
     4: {
@@ -327,10 +367,10 @@ STAGE_CONFIGS = {
             "Chỉ còn một bước nữa là tới Đại Sảnh nơi kẻ chủ mưu diệt tộc đang chờ đợi.",
         ],
         "walls": [
-            {"x": 380, "y": 160, "w": 24, "h": 144},
-            {"x": 890, "y": 145, "w": 24, "h": 159},
-            {"x": 1450, "y": 155, "w": 24, "h": 149},
-            {"x": 1960, "y": 150, "w": 24, "h": 154},
+            {"x": 380, "y": 240, "w": 24, "h": 64},
+            {"x": 890, "y": 236, "w": 24, "h": 68},
+            {"x": 1450, "y": 240, "w": 24, "h": 64},
+            {"x": 1960, "y": 236, "w": 24, "h": 68},
         ],
         "platforms": [
             {"x": 250, "y": 232, "w": 105},
@@ -347,7 +387,7 @@ STAGE_CONFIGS = {
             {"x": 500, "enemies": [("TENGU", True), ("TENGU", False), ("WARLOCK", False), ("SKELETON", False)]},
             {"x": 1060, "enemies": [("ARMORED_ONI", False), ("SKELETON", True), ("WARLOCK", False), ("TENGU", True)]},
             {"x": 1680, "enemies": [("ARMORED_ONI", False), ("ARMORED_ONI", False), ("TENGU", True), ("WARLOCK", True)]},
-            {"x": 2140, "enemies": [("ARMORED_ONI", False), ("TENGU", True), ("SKELETON", False), ("WARLOCK", True), ("SKELETON", False)]},
+            {"x": 2140, "enemies": [("ARMORED_ONI", False), ("BOSS_ABYSS", False)]},
         ],
     },
     5: {
@@ -364,9 +404,9 @@ STAGE_CONFIGS = {
             "Đêm nay, hoặc Huyết Nguyệt sẽ lặn vĩnh viễn... hoặc truyền thuyết cuối cùng sẽ khép lại.",
         ],
         "walls": [
-            {"x": 460, "y": 160, "w": 24, "h": 144},
-            {"x": 1020, "y": 155, "w": 24, "h": 149},
-            {"x": 1640, "y": 150, "w": 24, "h": 154},
+            {"x": 460, "y": 240, "w": 24, "h": 64},
+            {"x": 1020, "y": 238, "w": 24, "h": 66},
+            {"x": 1640, "y": 238, "w": 24, "h": 66},
         ],
         "platforms": [
             {"x": 660, "y": 228, "w": 115},
@@ -718,8 +758,10 @@ class HandGestureController:
         self._cv_fps_ema = 0.0
         self.cv_telemetry = {
             "hands": 0, "cv_fps": 0.0, "infer_ms": 0.0,
-            "h1_fingers": "----", "h2_fingers": "----",
+            "h1_fingers": "-----", "h2_fingers": "-----",
             "h1_tag": "NONE", "h2_tag": "NONE", "vx": 0.0, "speed": 0.0, "z_growth": 1.0, "hand_dist": 0.0,
+            "active_fingers": (False, False, False, False, False),
+            "gesture_conf": 0.0,
         }
 
         self.hand_histories = {
@@ -731,8 +773,8 @@ class HandGestureController:
                    "iy": deque(maxlen=WRIST_HISTORY_MAXLEN), "jutsu": deque(maxlen=24), "trail": deque(maxlen=7)},
         }
         self.side_filters = {
-            "H1": {"prev_raw": None, "streak": 0, "last_skill_time": 0.0, "last_slash_time": 0.0, "last_exec_time": 0.0, "last_jutsu_time": 0.0, "last_zpush_time": 0.0, "last_weapon_time": 0.0},
-            "H2": {"prev_raw": None, "streak": 0, "last_skill_time": 0.0, "last_slash_time": 0.0, "last_exec_time": 0.0, "last_jutsu_time": 0.0, "last_zpush_time": 0.0, "last_weapon_time": 0.0},
+            "H1": {"prev_raw": None, "streak": 0, "last_skill_time": 0.0, "last_slash_time": 0.0, "last_exec_time": 0.0, "last_jutsu_time": 0.0, "last_zpush_time": 0.0, "last_weapon_time": 0.0, "last_confirmed": None, "last_change_t": 0.0},
+            "H2": {"prev_raw": None, "streak": 0, "last_skill_time": 0.0, "last_slash_time": 0.0, "last_exec_time": 0.0, "last_jutsu_time": 0.0, "last_zpush_time": 0.0, "last_weapon_time": 0.0, "last_confirmed": None, "last_change_t": 0.0},
         }
         self._tracked_hands = {"H1": None, "H2": None}
         self._smooth_nav = {"H1": None, "H2": None}
@@ -743,15 +785,30 @@ class HandGestureController:
         self.gesture_locked = False
         self.spellcasting_enabled = False
         self.is_spellcasting = False
-        self._air_points = deque(maxlen=40)
+        self._air_points = deque(maxlen=140)
         self._air_last_move_t = 0.0
         self._air_last_cast_t = 0.0
         self._air_fade_points = []
         self._air_fade_until = 0.0
+        self._air_fade_shape = "NONE"
+        self._air_preview_shape = "NONE"
+        self._air_hold_progress = 0.0
+        self._air_wait_move_after_cast = False
+        self._air_cast_anchor = None
         self._prev_raw_move = None
         self._move_streak = 0
         self._pause_cross_streak = 0
         self._awakening_streak = 0
+        self.awakening_ready = False
+        self._awakening_hold_t = 0.0
+        self._awakening_charging = False
+        self._awakening_charge_prog = 0.0
+        self._awakening_prev_t = time.time()
+        self.ten_thousand_swords_ready = False
+        self._sword_summon_hold_t = 0.0
+        self._sword_summon_prog = 0.0
+        self._last_sword_summon_t = 0.0
+        self._last_sword_launch_t = 0.0
         self._coop_streak = 0
         self._prev_coop_skill = None
         self._prev_pinching = False
@@ -788,12 +845,43 @@ class HandGestureController:
             if not enabled:
                 self.is_spellcasting = False
                 self._air_points.clear()
+                self._air_preview_shape = "NONE"
+                self._air_hold_progress = 0.0
+                self._air_wait_move_after_cast = False
 
     def get_air_draw_state(self) -> tuple:
         with self.lock:
             pts = [(p[0], p[1]) for p in self._air_points]
             fade = list(self._air_fade_points) if time.time() < self._air_fade_until else []
             return self.is_spellcasting, pts, fade
+
+    def get_air_draw_meta(self) -> tuple:
+        with self.lock:
+            f_shape = self._air_fade_shape if time.time() < self._air_fade_until else "NONE"
+            return self._air_preview_shape, self._air_hold_progress, f_shape
+
+    def set_awakening_ready(self, ready: bool):
+        with self.lock:
+            self.awakening_ready = bool(ready)
+            if not ready:
+                self._awakening_hold_t = 0.0
+                self._awakening_charging = False
+                self._awakening_charge_prog = 0.0
+
+    def get_awakening_charge(self) -> tuple:
+        with self.lock:
+            return self._awakening_charging, self._awakening_charge_prog
+
+    def set_swords_ready(self, ready: bool):
+        with self.lock:
+            self.ten_thousand_swords_ready = bool(ready)
+            if ready:
+                self._sword_summon_hold_t = 0.0
+                self._sword_summon_prog = 0.0
+
+    def get_sword_summon_prog(self) -> float:
+        with self.lock:
+            return self._sword_summon_prog
 
     def _get_vignette(self, h: int, w: int) -> np.ndarray:
         key = (h, w)
@@ -816,8 +904,9 @@ class HandGestureController:
                 base_options=base_options,
                 running_mode=mp_vision.RunningMode.VIDEO,
                 num_hands=2,
-                min_hand_detection_confidence=0.45,
-                min_tracking_confidence=0.45,
+                min_hand_detection_confidence=0.35,
+                min_hand_presence_confidence=0.35,
+                min_tracking_confidence=0.35,
             )
             self.detector = mp_vision.HandLandmarker.create_from_options(options)
         except Exception as exc:
@@ -840,8 +929,8 @@ class HandGestureController:
                     if not cap.isOpened():
                         cap.release()
                         continue
-                    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-                    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+                    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+                    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
                     cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
                     # Warm-up tối đa 12 khung hình (tránh lỗi frame đầu rỗng ở laptop)
                     for _ in range(12):
@@ -872,21 +961,50 @@ class HandGestureController:
     def _dist(p1, p2) -> float:
         return math.hypot(p1.x - p2.x, p1.y - p2.y)
 
+    @staticmethod
+    def _joint_cos_angle(a, b, c) -> float:
+        """Cos góc tại khớp b (tạo bởi vector b->a và b->c). Góc thẳng 180° -> cos = -1.0; góc gập 90° -> cos = 0.0."""
+        v1x, v1y = a.x - b.x, a.y - b.y
+        v2x, v2y = c.x - b.x, c.y - b.y
+        n1 = math.hypot(v1x, v1y)
+        n2 = math.hypot(v2x, v2y)
+        if n1 < 1e-6 or n2 < 1e-6:
+            return 0.0
+        return max(-1.0, min(1.0, (v1x * v2x + v1y * v2y) / (n1 * n2)))
+
     @classmethod
     def _is_finger_extended(cls, lm, tip_idx: int, pip_idx: int) -> bool:
+        """Kiểm tra ngón tay duỗi thẳng bằng cả tỷ lệ khoảng cách + độ thẳng góc khớp PIP (>117°), chống nhiễu nghiêng tay."""
+        mcp_idx = pip_idx - 1
         d_tip = cls._dist(lm[tip_idx], lm[0])
         d_pip = cls._dist(lm[pip_idx], lm[0])
-        return (d_tip / (d_pip + 1e-6)) > 1.13 and (d_tip - d_pip) > 0.014
+        d_mcp = cls._dist(lm[mcp_idx], lm[0])
+        cos_pip = cls._joint_cos_angle(lm[mcp_idx], lm[pip_idx], lm[tip_idx])
+        return (d_tip > d_pip * 1.07) and ((d_tip - d_pip) > 0.010) and (d_tip > d_mcp * 1.12) and (cos_pip < -0.45)
 
     @classmethod
     def _is_finger_curled(cls, lm, tip_idx: int, pip_idx: int) -> bool:
-        """Nới lỏng điều kiện gập ngón tay với sai số +0.02 cho khoảng cách TIP-PIP."""
+        """Ngón tay gập gọn (tách biệt tuyệt đối với duỗi, kết hợp góc khớp PIP)."""
+        if cls._is_finger_extended(lm, tip_idx, pip_idx):
+            return False
+        mcp_idx = pip_idx - 1
         d_tip = cls._dist(lm[tip_idx], lm[0])
         d_pip = cls._dist(lm[pip_idx], lm[0])
-        return (d_tip / (d_pip + 1e-6)) < 1.16 or (d_tip - d_pip) <= FINGER_CURL_MARGIN
+        cos_pip = cls._joint_cos_angle(lm[mcp_idx], lm[pip_idx], lm[tip_idx])
+        return (d_tip < d_pip * 1.04) or ((d_tip - d_pip) <= 0.008) or (cos_pip > -0.15)
+
+    @classmethod
+    def _is_thumb_extended_raw(cls, lm) -> bool:
+        """Kiểm tra ngón cái đang duỗi tách ra khỏi lòng bàn tay (dùng hiển thị 5 ngón & nhận diện Thumbs Up)."""
+        cos_ip = cls._joint_cos_angle(lm[2], lm[3], lm[4])
+        d_tip_w = cls._dist(lm[4], lm[0])
+        d_mcp_w = cls._dist(lm[2], lm[0])
+        d_tip_idx = cls._dist(lm[4], lm[5])
+        return (cos_ip < -0.35) and (d_tip_w > d_mcp_w * 1.16) and (d_tip_idx > 0.044)
 
     @classmethod
     def _get_finger_states(cls, lm) -> dict:
+        te = cls._is_thumb_extended_raw(lm)
         ie = cls._is_finger_extended(lm, 8, 6)
         me = cls._is_finger_extended(lm, 12, 10)
         re_ = cls._is_finger_extended(lm, 16, 14)
@@ -896,6 +1014,7 @@ class HandGestureController:
         rc = cls._is_finger_curled(lm, 16, 14)
         pc = cls._is_finger_curled(lm, 20, 18)
         return {
+            "thb_ext": te,
             "idx_ext": ie, "mid_ext": me, "rng_ext": re_, "pnk_ext": pe,
             "idx_cur": ic, "mid_cur": mc, "rng_cur": rc, "pnk_cur": pc,
             "extended_count": sum([ie, me, re_, pe]),
@@ -904,20 +1023,29 @@ class HandGestureController:
 
     @staticmethod
     def _is_peace_sign(fs: dict) -> bool:
-        """Chém kiếm (SLASH): Giơ ngón trỏ & ngón giữa rõ ràng, không khắt khe vị trí ngón cái."""
-        return fs["idx_ext"] and fs["mid_ext"] and (fs["rng_cur"] or not fs["rng_ext"]) and (fs["pnk_cur"] or not fs["pnk_ext"])
+        """Chém kiếm (SLASH): Đúng 2 ngón Trỏ + Giữa duỗi thẳng, Áp út + Út gập xuống."""
+        return fs["idx_ext"] and fs["mid_ext"] and (not fs["rng_ext"]) and (not fs["pnk_ext"])
 
     @staticmethod
     def _is_open_palm(fs: dict) -> bool:
-        return fs["extended_count"] >= 4
+        """Xòe 5 ngón: cả 4 ngón chính (Trỏ, Giữa, Áp út, Út) đều duỗi thẳng."""
+        return fs["extended_count"] == 4
 
     @staticmethod
     def _is_index_only(fs: dict) -> bool:
-        return fs["idx_ext"] and fs["mid_cur"] and fs["rng_cur"] and (fs["pnk_cur"] or not fs["pnk_ext"])
+        """Chỉ 1 ngón Trỏ duỗi thẳng, 3 ngón còn lại không duỗi."""
+        return fs["idx_ext"] and (not fs["mid_ext"]) and (not fs["rng_ext"]) and (not fs["pnk_ext"])
 
     @classmethod
     def _is_pinch(cls, lm) -> bool:
-        return lm is not None and cls._dist(lm[8], lm[4]) < PINCH_DIST_THRESHOLD
+        """Chụm ngón OK (Trỏ + Cái chạm nhau, ít nhất 2 ngón kia duỗi) — không bị nhầm với nắm tay!"""
+        if lm is None:
+            return False
+        if cls._dist(lm[8], lm[4]) >= PINCH_DIST_THRESHOLD:
+            return False
+        fs = cls._get_finger_states(lm)
+        other_ext = sum([fs["mid_ext"], fs["rng_ext"], fs["pnk_ext"]])
+        return other_ext >= 2
 
     @staticmethod
     def _bbox_area(lm) -> float:
@@ -930,34 +1058,38 @@ class HandGestureController:
         """Nhận diện tư thế Vẽ Chưởng trên không: chỉ duỗi ngón trỏ (lm[8]), gập 3 ngón [12,16,20], ngón cái thu gọn."""
         if not (fs["idx_ext"] and fs["mid_cur"] and fs["rng_cur"] and fs["pnk_cur"]):
             return False
-        thumb_tucked = not cls._is_thumbs_up(lm, fs)
-        return thumb_tucked
+        return not cls._is_thumbs_up(lm, fs)
 
-    def _finalize_air_drawing(self, now: float):
-        """Chốt quỹ đạo vẽ chưởng trên không và nhận diện 5 ấn chú hình học."""
+    def _finalize_air_drawing(self, now: float, from_hold: bool = False, quiet_fail: bool = False):
+        """Chốt quỹ đạo vẽ chưởng trên không, giữ nguyên nét vẽ trên Webcam (1.35s) để nhận biết và ra chưởng."""
         pts = list(self._air_points)
         self._air_points.clear()
         self.is_spellcasting = False
-        if len(pts) < 6 or (now - self._air_last_cast_t) < 0.55:
+        self._air_preview_shape = "NONE"
+        self._air_hold_progress = 0.0
+        if len(pts) < 6 or (now - self._air_last_cast_t) < 1.15:
             return None
         shape = AirDrawingRecognizer.recognize(pts)
         self._air_fade_points = [(p[0], p[1]) for p in pts]
-        self._air_fade_until = now + 0.55
         if shape != "NONE":
             self._air_last_cast_t = now
+            self._air_fade_shape = shape
+            self._air_fade_until = now + 1.80
             return (f"JUTSU_{shape}", 0.0, now)
-        # Chỉ báo "CHƯA THÀNH ẤN" nếu người chơi thực sự vẽ một nét đủ dài
-        if AirDrawingRecognizer._path_length(pts) >= 0.18:
+        self._air_fade_shape = "NONE"
+        self._air_fade_until = now + 0.55
+        if (not quiet_fail) and from_hold and AirDrawingRecognizer._path_length(pts) >= 0.22:
             return ("JUTSU_FAIL", 0.0, now)
         return None
+
     @classmethod
     def _is_thumbs_up(cls, lm, fs: dict) -> bool:
-        """Nhận diện giơ Ngón Cái (Thumbs Up) thoải mái (chỉ cần >=3/4 ngón kia gập) để phóng Phi Tiêu."""
-        if not (fs["curled_count"] >= 3 and not fs["idx_ext"] and not fs["mid_ext"]):
+        """Nhận diện giơ Ngón Cái (Thumbs Up) nhạy cao: 4 ngón kia không duỗi, ngón cái dựng lên."""
+        if fs["extended_count"] > 0 or fs["curled_count"] < 3:
             return False
-        thumb_up = (lm[4].y < lm[3].y - 0.012) and (lm[3].y < lm[2].y - 0.008)
-        thumb_ext = (cls._dist(lm[4], lm[0]) / (cls._dist(lm[2], lm[0]) + 1e-6)) > 1.24
-        away_from_idx = cls._dist(lm[4], lm[5]) > 0.052
+        thumb_up = (lm[4].y < lm[3].y - 0.010) and (lm[3].y < lm[2].y - 0.006) and (lm[4].y < lm[5].y - 0.008)
+        thumb_ext = (cls._dist(lm[4], lm[0]) / (cls._dist(lm[2], lm[0]) + 1e-6)) > 1.18
+        away_from_idx = cls._dist(lm[4], lm[5]) > 0.045
         return thumb_up and thumb_ext and away_from_idx
 
     def _update_ema_pos(self, slot: str, lm):
@@ -1023,26 +1155,32 @@ class HandGestureController:
 
     def _classify_index_move(self, lm, slot: str, now: float, hand_count: int = 1, allow_open_steer: bool = False):
         """
-        Điều hướng bằng HƯỚNG CHỈ NGÓN TRỎ ở MỌI VỊ TRÍ trên khung hình (KHÔNG chia vùng cam!):
-        - Chỉ sang Trái -> Chạy Trái | Chỉ sang Phải -> Chạy Phải | Chỉ xuống -> Cúi
-        - Chỉ thẳng Lên trên -> Nhảy 1 lần duy nhất rồi TỰ ĐỘNG KHÓA NHẢY (Edge-Lock)
-          cho đến khi hạ/nghiêng ngón tay ra khỏi góc thẳng đứng, loại bỏ hoàn toàn nhảy nhầm!
+        Điều hướng SIÊU ỔN ĐỊNH ở Nửa Trái Webcam (x < 0.50) bằng 2 ngón Trỏ + Giữa (✌️):
+        - Nới lỏng kiểm tra ngón (chỉ cần ngón Trỏ hoặc Giữa đang duỗi -> không bao giờ bị rớt tín hiệu khi nghiêng tay!).
+        - Hỗ trợ CẢ 2 cách điều khiển tự nhiên, khớp 100% hướng gương (không bị ngược):
+          * Nghiêng 2 ngón sang Trái (ux < -0.25) HOẶC đưa tay sang mép trái (hx < 0.16) -> Chạy Trái
+          * Nghiêng 2 ngón sang Phải (ux > +0.25) HOẶC đưa tay sang mép phải nửa trái (hx > 0.34) -> Chạy Phải
+          * Giơ 2 ngón lên cao (tip_y < 0.42 và hướng lên uy < -0.60) -> Bật Nhảy (Edge-Lock)
+          * Chỉ xuống dưới (uy > 0.52) -> Cúi
+          * Khép nắm tay hoặc giữ yên vùng giữa -> Đứng yên gọn gàng
         """
         fs = self._get_finger_states(lm)
-        if not self._is_index_only(fs):
+        if not (fs["idx_ext"] or fs["mid_ext"]):
             self._smooth_dir[slot] = None
             self._jump_locked[slot] = False
             return "NONE", 0.0, 0.0
 
-        # Khóa di chuyển tạm thời ngay sau khi tay vừa tung chiêu để không bị trượt/nhảy nhầm lúc chuyển dáng tay
         if now < self._move_lock_until[slot]:
             return "IDLE_AIM", 0.0, 0.0
 
-        # Vector hướng chỉ ngón trỏ (từ gốc bàn tay/khớp MCP tới đầu ngón trỏ), làm mượt bằng EMA 0.7/0.3
-        base_x = lm[0].x * 0.45 + lm[5].x * 0.55
-        base_y = lm[0].y * 0.45 + lm[5].y * 0.55
-        raw_dx = lm[8].x - base_x
-        raw_dy = lm[8].y - base_y
+        base_x = (lm[0].x + lm[5].x + lm[9].x) / 3.0
+        base_y = (lm[0].y + lm[5].y + lm[9].y) / 3.0
+        tip_x = (lm[8].x + lm[12].x) * 0.5
+        tip_y = (lm[8].y + lm[12].y) * 0.5
+        hx = (lm[0].x + lm[9].x) * 0.5
+
+        raw_dx = tip_x - base_x
+        raw_dy = tip_y - base_y
         prev_d = self._smooth_dir[slot]
         if prev_d is None:
             sdx, sdy = raw_dx, raw_dy
@@ -1052,34 +1190,33 @@ class HandGestureController:
         self._smooth_dir[slot] = (sdx, sdy)
 
         mag = math.hypot(sdx, sdy)
-        if mag < 0.048:
-            self._jump_locked[slot] = False
-            return "IDLE_AIM", 0.0, 0.0
+        ux = (sdx / mag) if mag > 0.025 else 0.0
+        uy = (sdy / mag) if mag > 0.025 else 0.0
 
-        ux = sdx / mag
-        uy = sdy / mag
-
-        # Mở khóa nhảy khi ngón trỏ không còn chỉ thẳng đứng lên trời
-        if uy > -0.60 or abs(ux) > 0.44:
+        # Mở khóa nhảy khi hạ 2 ngón xuống dưới mức cao (tip_y > 0.48)
+        if tip_y > 0.48:
             self._jump_locked[slot] = False
 
-        # 1. Chỉ sang Trái / Phải (không phụ thuộc vị trí tay trên Webcam!)
-        if ux < -0.36:
-            analog = -min(1.0, 0.52 + ((-ux - 0.36) / 0.64) * 0.48)
-            return "MOVE_LEFT", analog, ux
-        if ux > 0.36:
-            analog = min(1.0, 0.52 + ((ux - 0.36) / 0.64) * 0.48)
-            return "MOVE_RIGHT", analog, ux
-
-        # 2. Chỉ thẳng Lên trên -> Bật nhảy 1 lần có Khóa Chống Nhảy Nhầm (Edge-Lock)
-        if uy < -0.78 and abs(ux) <= 0.36:
+        # 1. Giơ 2 ngón lên cao -> Bật Nhảy 1 lần (Edge-Lock chống nhảy lặp)
+        if tip_y < 0.42 and uy < -0.58 and abs(ux) <= 0.45:
             if not self._jump_locked[slot]:
                 self._jump_locked[slot] = True
                 return "JUMP", 0.0, ux
-            return "IDLE_AIM", 0.0, ux
 
-        # 3. Chỉ Xuống dưới -> Hạ thấp người
-        if uy > 0.55 and abs(ux) <= 0.42:
+        # 2. Nghiêng 2 ngón sang Trái HOẶC đưa tay sang mép trái -> Chạy Trái (không bị ngược!)
+        if ux < -0.25 or hx < 0.16:
+            strength = max((-ux - 0.25) / 0.75 if ux < -0.25 else 0.0, (0.16 - hx) / 0.16 if hx < 0.16 else 0.0)
+            analog = -min(1.0, 0.58 + strength * 0.42)
+            return "MOVE_LEFT", analog, ux
+
+        # 3. Nghiêng 2 ngón sang Phải HOẶC đưa tay sang mép phải nửa trái -> Chạy Phải (không bị ngược!)
+        if ux > 0.25 or hx > 0.34:
+            strength = max((ux - 0.25) / 0.75 if ux > 0.25 else 0.0, (hx - 0.34) / 0.16 if hx > 0.34 else 0.0)
+            analog = min(1.0, 0.58 + strength * 0.42)
+            return "MOVE_RIGHT", analog, ux
+
+        # 4. Chỉ xuống dưới -> Cúi
+        if uy > 0.52 and abs(ux) <= 0.45:
             return "CROUCH", 0.0, ux
 
         return "IDLE_AIM", 0.0, ux
@@ -1108,89 +1245,81 @@ class HandGestureController:
             if dt_w > 0.012:
                 wrist_speed = math.hypot(wrist_x - ox, wrist_y - oy) / dt_w
 
-        # Cảm biến Trục Z: theo dõi diện tích khung bao bàn tay trong cửa sổ 0.25s
+        # Cảm biến Trục Z: CHỈ theo dõi diện tích khi bàn tay ĐANG XÒE 5 NGÓN (tránh mở nắm tay bị nhận nhầm thành đẩy Force Push!)
+        is_open = self._is_open_palm(fs)
         cur_area = self._bbox_area(lm)
         ahist = hist["area"]
-        ahist.append((cur_area, now))
-        while ahist and (now - ahist[0][1]) > (Z_PUSH_WINDOW_SEC + 0.06):
-            ahist.popleft()
         z_growth = 1.0
-        recent_areas = [a for a, t_a in ahist if (now - t_a) <= Z_PUSH_WINDOW_SEC and a > 1e-4]
-        if len(recent_areas) >= 2:
-            base_area = min(recent_areas[:-1])
-            if base_area > 0.008:
-                z_growth = cur_area / base_area
+        if is_open:
+            ahist.append((cur_area, now))
+            while ahist and (now - ahist[0][1]) > (Z_PUSH_WINDOW_SEC + 0.06):
+                ahist.popleft()
+            recent_areas = [a for a, t_a in ahist if (now - t_a) <= Z_PUSH_WINDOW_SEC and a > 1e-4]
+            if len(recent_areas) >= 2:
+                base_area = min(recent_areas[:-1])
+                if base_area > 0.008:
+                    z_growth = cur_area / base_area
+        else:
+            ahist.clear()
 
         if self._is_index_only(fs):
             return "IDLE", vx, wrist_speed, z_growth
 
-        # Nắm tay (GUARD) dễ nhận hơn: chỉ cần >= 3 trong 4 ngón gập xuống!
-        is_fist = (fs["curled_count"] >= 3 and not fs["idx_ext"] and not fs["mid_ext"])
-        is_open = self._is_open_palm(fs)
+        # Phân loại dáng tay tách biệt hoàn toàn, không chồng lấn:
         is_thumb = self._is_thumbs_up(lm, fs)
-        is_pinky_only = fs["pnk_ext"] and fs["idx_cur"] and fs["mid_cur"] and fs["rng_cur"]
-        pose = "FIST" if (is_fist and not is_thumb and not is_pinky_only) else ("OPEN" if is_open else "OTHER")
-        jhist = hist["jutsu"]
-        if not jhist or jhist[-1][0] != pose:
-            jhist.append((pose, now))
-        while jhist and (now - jhist[0][1]) > 1.5:
-            jhist.popleft()
+        is_pinky_only = fs["pnk_ext"] and (not fs["idx_ext"]) and (not fs["mid_ext"]) and (not fs["rng_ext"])
+        is_three_fingers = fs["idx_ext"] and fs["mid_ext"] and fs["rng_ext"] and fs["pnk_cur"]
+        is_spider_shuriken = fs["idx_ext"] and fs["pnk_ext"] and (not fs["mid_ext"]) and (not fs["rng_ext"])
+        is_fist = (fs["extended_count"] == 0 and fs["curled_count"] >= 3 and not is_thumb)
 
-        # 1. Z-Depth Force Push: xòe 5 ngón đẩy thẳng về phía camera (diện tích tăng > 35% trong 0.25s)
-        if is_open and cur_area > 0.022 and z_growth >= Z_PUSH_GROWTH_RATIO and (now - flt["last_zpush_time"]) >= Z_PUSH_COOLDOWN:
-            ahist.clear()
-            jhist.clear()
-            flt["last_zpush_time"] = now
-            return "FORCE_PUSH", z_growth, wrist_speed, z_growth
+        # 1. Xòe 5 ngón (Open Palm):
+        #    - Đẩy thẳng vào Camera (diện tích tăng >= 38%, không vẩy ngang) -> Z-Depth Force Push
+        #    - Vẩy ngang nhanh (|vx| > 0.90) -> Shadow Dash
+        #    - Giữ yên 5 ngón -> IDLE (không tự kích hoạt Hỏa Độn gây loạn chiêu!)
+        if is_open:
+            if cur_area > 0.018 and z_growth >= Z_PUSH_GROWTH_RATIO and abs(vx) < 0.80 and (now - flt["last_zpush_time"]) >= Z_PUSH_COOLDOWN:
+                ahist.clear()
+                flt["last_zpush_time"] = now
+                return "FORCE_PUSH", z_growth, wrist_speed, z_growth
+            if abs(vx) > SHADOW_DASH_VELOCITY_MIN:
+                return "SHADOW_DASH", vx, wrist_speed, z_growth
+            return "IDLE", vx, wrist_speed, z_growth
 
-        # 2. Hỏa Độn (Nắm -> Xòe chậm)
-        if pose == "OPEN" and any(p == "FIST" for p, _t in jhist) and (now - flt["last_jutsu_time"]) >= 1.2:
-            if abs(vx) <= SHADOW_DASH_VELOCITY_MIN:
-                jhist.clear()
-                flt["last_jutsu_time"] = now
-                return "FIREBALL_JUTSU", vx, wrist_speed, z_growth
-        if vy > 1.55 and (now - flt["last_exec_time"]) >= 0.9:
-            flt["last_exec_time"] = now
-            hist["wy"].clear()
-            return "EXECUTION", vy, wrist_speed, z_growth
-        if is_open and abs(vx) > SHADOW_DASH_VELOCITY_MIN:
-            return "SHADOW_DASH", vx, wrist_speed, z_growth
-        if fs["idx_ext"] and fs["mid_ext"] and fs["rng_ext"] and (fs["pnk_cur"] or not fs["pnk_ext"]) and (now - flt["last_jutsu_time"]) >= 1.4:
-            flt["last_jutsu_time"] = now
-            return "LIGHTNING_JUTSU", vx, wrist_speed, z_growth
-        # 3. Phi tiêu (SHURIKEN) cực dễ: chấp nhận cả Giơ Ngón Cái (Thumbs Up) lẫn Ngón Trỏ + Ngón Út!
-        if is_thumb or (fs["idx_ext"] and fs["pnk_ext"] and fs["mid_cur"] and fs["rng_cur"]):
-            return "SHURIKEN", vx, wrist_speed, z_growth
-        # 4. Đổi 3 Vũ Khí bằng Ngón Út (hoặc phím [Q])
+        # 2. Giơ duy nhất Ngón Út -> Đổi 3 Vũ Khí Chiến Thuật (3 ngón Trỏ+Giữa+Áp út dành riêng cho VẠN KIẾM QUY TÔNG!)
         if is_pinky_only:
             if (now - flt["last_weapon_time"]) >= WEAPON_SWITCH_COOLDOWN:
                 return "WEAPON_SWITCH", 0.0, wrist_speed, z_growth
             return "IDLE", vx, wrist_speed, z_growth
-        # 5. Chém kiếm (SLASH): 2 ngón Trỏ + Giữa (không khắt khe ngón cái)
+
+        # 3. Giơ 2 ngón (Trỏ + Giữa) -> Trảm Kiếm (vung nhanh -> Trọng Trảm Hỏa Diễm)
         if self._is_peace_sign(fs):
             return "NORMAL_SLASH", wrist_speed, wrist_speed, z_growth
-        # 6. Khiên Phòng Thủ (GUARD): >= 3/4 ngón gập xuống
+
+        # 4. Giơ Ngón Cái (Thumbs Up) hoặc Ngón Trỏ + Ngón Út -> Phi Tiêu (SHURIKEN)
+        if is_thumb or is_spider_shuriken:
+            return "SHURIKEN", vx, wrist_speed, z_growth
+
+        # 5. Nắm chặt tay (0 ngón duỗi, không giơ ngón cái) -> Khiên Phòng Thủ (GUARD)
         if is_fist:
             return "GUARD", vx, wrist_speed, z_growth
+
         return "IDLE", vx, wrist_speed, z_growth
 
     def _classify_two_hands(self, h1, h2) -> bool:
         if h1 is None or h2 is None or self._dist(h1[0], h2[0]) >= ULTIMATE_JOIN_DIST:
             return False
         fs1, fs2 = self._get_finger_states(h1), self._get_finger_states(h2)
-        both_fist = (fs1["curled_count"] >= 3 and not fs1["idx_ext"] and fs2["curled_count"] >= 3 and not fs2["idx_ext"])
-        both_peace = self._is_peace_sign(fs1) and self._is_peace_sign(fs2)
-        return both_fist or both_peace
+        return self._is_peace_sign(fs1) and self._is_peace_sign(fs2)
 
     @classmethod
     def _classify_awakening_clap(cls, h1, h2) -> bool:
+        """Nhận diện nắm chặt cả 2 bàn tay (Double Fist) để gồng Ki biến hình Super Saiyan."""
         if h1 is None or h2 is None:
             return False
-        mid_x = (h1[0].x + h2[0].x) * 0.5
-        if not (0.24 < mid_x < 0.76):
-            return False
-        upright = (h1[12].y < h1[0].y - 0.04) and (h2[12].y < h2[0].y - 0.04)
-        return upright and cls._dist(h1[0], h2[0]) < 0.14 and cls._dist(h1[12], h2[12]) < 0.14
+        fs1, fs2 = cls._get_finger_states(h1), cls._get_finger_states(h2)
+        fist1 = (fs1["curled_count"] >= 3 and (not fs1["idx_ext"]) and (not fs1["mid_ext"]))
+        fist2 = (fs2["curled_count"] >= 3 and (not fs2["idx_ext"]) and (not fs2["mid_ext"]))
+        return fist1 and fist2
 
     @classmethod
     def _classify_pause_cross(cls, h1, h2) -> bool:
@@ -1211,16 +1340,27 @@ class HandGestureController:
         else:
             flt["prev_raw"] = None
             flt["streak"] = 0
-        req = 1 if raw_skill in ("FIREBALL_JUTSU", "LIGHTNING_JUTSU", "EXECUTION", "FORCE_PUSH") else (2 if raw_skill in ("SHADOW_DASH", "WEAPON_SWITCH") else STABLE_FRAMES_REQUIRED)
+        req = 2 if raw_skill == "FORCE_PUSH" else (6 if raw_skill == "LIGHTNING_JUTSU" else (5 if raw_skill == "WEAPON_SWITCH" else STABLE_FRAMES_REQUIRED))
         confirmed, triggered = "IDLE", None
         if flt["streak"] >= req:
+            # Chống loạn khi chuyển giữa 2 cử chỉ: chờ nhịp ổn định 0.28s khi đổi nhóm chiêu
+            prev_c = flt.get("last_confirmed")
+            if prev_c is not None and prev_c != raw_skill and (now - flt.get("last_change_t", 0.0)) < 0.28 and raw_skill not in ("GUARD", "FORCE_PUSH"):
+                return "IDLE", None, flt["streak"]
+            if prev_c != raw_skill:
+                flt["last_confirmed"] = raw_skill
+                flt["last_change_t"] = now
             confirmed = raw_skill
-            # Khóa di chuyển/nhảy 0.24s trên bàn tay vừa tung chiêu để chống nhảy nhầm lúc đổi dáng tay
-            self._move_lock_until[slot] = max(self._move_lock_until[slot], now + 0.24)
-            if raw_skill in ("FIREBALL_JUTSU", "LIGHTNING_JUTSU", "EXECUTION", "FORCE_PUSH"):
+            self._move_lock_until[slot] = max(self._move_lock_until[slot], now + 0.26)
+            if raw_skill == "FORCE_PUSH":
                 triggered = (raw_skill, param, now)
                 flt["last_skill_time"] = self.last_skill_time = now
                 flt["streak"] = 0
+            elif raw_skill == "LIGHTNING_JUTSU":
+                if (now - flt["last_jutsu_time"]) >= 1.4:
+                    triggered = ("LIGHTNING_JUTSU", param, now)
+                    flt["last_jutsu_time"] = flt["last_skill_time"] = self.last_skill_time = now
+                    flt["streak"] = 0
             elif raw_skill == "WEAPON_SWITCH":
                 if (now - flt["last_weapon_time"]) >= WEAPON_SWITCH_COOLDOWN:
                     triggered = ("WEAPON_SWITCH", 0.0, now)
@@ -1273,18 +1413,18 @@ class HandGestureController:
                     continue
                 fail_reads = 0
                 frame = cv2.flip(frame, 1)
-                # Cắt tỷ lệ khung hình chuẩn 220:135 từ tâm camera để không bị méo mặt/bàn tay
+                # Giữ trọn 100% chiều ngang cảm biến Webcam (KHÔNG cắt 2 mép trái/phải để 2 tay vung cực rộng & linh hoạt!)
                 fh, fw = frame.shape[:2]
+                if fw > 640:
+                    nh_s = max(180, int(round(fh * (640.0 / fw))))
+                    frame = cv2.resize(frame, (640, nh_s), interpolation=cv2.INTER_AREA)
+                    fh, fw = frame.shape[:2]
                 target_ar = WEBCAM_BOX_W / float(WEBCAM_BOX_H)
                 cur_ar = fw / float(max(1, fh))
-                if cur_ar < target_ar - 0.02:
+                if cur_ar < target_ar - 0.04:
                     nh = max(64, int(fw / target_ar))
                     y0 = max(0, (fh - nh) // 2)
                     frame = frame[y0 : y0 + nh, :]
-                elif cur_ar > target_ar + 0.02:
-                    nw = max(64, int(fh * target_ar))
-                    x0 = max(0, (fw - nw) // 2)
-                    frame = frame[:, x0 : x0 + nw]
                 frame = np.ascontiguousarray(frame)
                 h, w, _ = frame.shape
                 now = time.time()
@@ -1306,6 +1446,9 @@ class HandGestureController:
                 h1_f, h2_f, tag1_l, tag2_l = "----", "----", "NONE", "NONE"
                 primary_lm = None
                 pinch_active = pinch_exec = pause_raw = pause_trig = awk_raw = awk_trig = open_palm_raw = False
+                sword_summon_trig = sword_launch_trig = False
+                h1_lm = h2_lm = None
+                right_slot = None
                 air_jutsu_ev = None
                 hand_count = 0
 
@@ -1328,67 +1471,94 @@ class HandGestureController:
                     else:
                         self._update_ema_pos("H2", h2_lm)
 
-                    # Phân vai tự nhiên 2 tay: Tay Trái điều hướng mượt mà | Tay Phải vẽ chưởng (1 ngón trỏ) + chém (2 ngón) + đỡ (nắm)
-                    right_slot = None
-                    left_slot = None
-                    if h1_lm is not None and h2_lm is not None:
-                        if h1_lm[0].x >= h2_lm[0].x:
-                            right_slot, left_slot = "H1", "H2"
-                        else:
-                            right_slot, left_slot = "H2", "H1"
-                    else:
-                        only_slot = "H1" if h1_lm is not None else "H2"
-                        only_lm = h1_lm if only_slot == "H1" else h2_lm
-                        is_phys_right = False
-                        if getattr(result, "handedness", None) and result.handedness and result.handedness[0]:
-                            # Ảnh webcam đã lật gương -> nhãn "Left" của MediaPipe là Tay Phải thật của người chơi
-                            is_phys_right = (result.handedness[0][0].category_name == "Left")
-                        else:
-                            is_phys_right = (only_lm[0].x >= 0.48)
-                        if is_phys_right:
-                            right_slot = only_slot
-                        else:
-                            left_slot = only_slot
+                    # CHIA WEBCAM THÀNH 2 NỬA BẰNG NHAU (50% / 50%):
+                    # - Nửa Trái (x < 0.50): CHỈ dùng để Di Chuyển (Trái / Phải / Nhảy / Cúi)
+                    # - Nửa Phải (x >= 0.50): CHỈ dùng cho mọi Cử Chỉ Chiêu Thức & Vẽ Chưởng trên không!
+                    def _palm_x(lm):
+                        return (lm[0].x + lm[9].x) * 0.5
 
-                    # Theo dõi quỹ đạo Vẽ Chưởng trên không bằng ngón trỏ Tay Phải (chỉ bật trong trận PLAYING)
-                    r_lm = (h1_lm if right_slot == "H1" else h2_lm) if right_slot else None
-                    r_casting_now = False
+                    h1_is_left = (h1_lm is not None and _palm_x(h1_lm) < 0.50)
+                    h2_is_left = (h2_lm is not None and _palm_x(h2_lm) < 0.50)
+                    h1_is_right = (h1_lm is not None and not h1_is_left)
+                    h2_is_right = (h2_lm is not None and not h2_is_left)
+
+                    left_slot = "H1" if h1_is_left else ("H2" if h2_is_left else None)
+                    right_slot = "H1" if h1_is_right else ("H2" if h2_is_right else None)
+
+                    # VẼ CHƯỞNG TRÊN KHÔNG CHỈ Ở NỬA PHẢI (x >= 0.50):
+                    # Giơ 1 ngón trỏ ở nửa phải vẽ hình (☆ ○ ∨ ✕ ―) rồi giữ yên 0.28s để nhận biết & ra chưởng!
+                    draw_slot = right_slot
+                    r_lm = (h1_lm if draw_slot == "H1" else h2_lm) if draw_slot else None
                     if self.spellcasting_enabled and (not self.gesture_locked) and r_lm is not None:
                         r_fs = self._get_finger_states(r_lm)
                         if self._is_spell_index_only(r_lm, r_fs):
-                            r_casting_now = True
-                            s_rtip = self._smooth_tip.get(right_slot) or (r_lm[8].x, r_lm[8].y)
+                            s_rtip = self._smooth_tip.get(draw_slot) or (r_lm[8].x, r_lm[8].y)
                             pt_now = (float(s_rtip[0]), float(s_rtip[1]), now)
-                            if not self._air_points:
-                                self._air_points.append(pt_now)
-                                self._air_last_move_t = now
-                                self.is_spellcasting = True
-                            else:
-                                lp = self._air_points[-1]
-                                if math.hypot(pt_now[0] - lp[0], pt_now[1] - lp[1]) >= 0.006:
+                            if self._air_wait_move_after_cast:
+                                if self._air_cast_anchor is None or math.hypot(pt_now[0] - self._air_cast_anchor[0], pt_now[1] - self._air_cast_anchor[1]) >= 0.036:
+                                    self._air_wait_move_after_cast = False
+                                    self._air_cast_anchor = None
                                     self._air_points.append(pt_now)
                                     self._air_last_move_t = now
                                     self.is_spellcasting = True
-                                elif (now - self._air_last_move_t) >= 0.40 and len(self._air_points) >= 6:
-                                    air_jutsu_ev = self._finalize_air_drawing(now)
-                        elif self.is_spellcasting:
-                            air_jutsu_ev = self._finalize_air_drawing(now)
-                    elif self.is_spellcasting:
-                        air_jutsu_ev = self._finalize_air_drawing(now)
-
-                    # Tay Trái điều hướng mượt mà (khi tay phải đang vẽ chưởng thì bỏ qua điều hướng của tay phải)
-                    m1, a1, dx1 = self._classify_index_move(h1_lm, "H1", now, hand_count) if (h1_lm is not None and not (right_slot == "H1" and r_casting_now)) else ("NONE", 0.0, 0.0)
-                    m2, a2, dx2 = self._classify_index_move(h2_lm, "H2", now, hand_count) if (h2_lm is not None and not (right_slot == "H2" and r_casting_now)) else ("NONE", 0.0, 0.0)
-                    # Nếu ở chế độ 2 tay & tay trái đang giơ ngón trỏ: ưu tiên lấy hướng di chuyển của tay trái
-                    if left_slot == "H1" and m1 != "NONE":
-                        primary_slot = "H1"
-                    elif left_slot == "H2" and m2 != "NONE":
-                        primary_slot = "H2"
+                            else:
+                                if not self._air_points:
+                                    self._air_points.append(pt_now)
+                                    self._air_last_move_t = now
+                                    self.is_spellcasting = True
+                                else:
+                                    lp = self._air_points[-1]
+                                    if math.hypot(pt_now[0] - lp[0], pt_now[1] - lp[1]) >= 0.007:
+                                        self._air_points.append(pt_now)
+                                        self._air_last_move_t = now
+                                        self._air_hold_progress = 0.0
+                                        self.is_spellcasting = True
+                                        if len(self._air_points) >= 6:
+                                            ap_list = list(self._air_points)
+                                            xs_a = [p[0] for p in ap_list]
+                                            ys_a = [p[1] for p in ap_list]
+                                            span_a = max(max(xs_a) - min(xs_a), max(ys_a) - min(ys_a))
+                                            if AirDrawingRecognizer._path_length(ap_list) >= 0.12 and span_a >= 0.07:
+                                                self._air_preview_shape = AirDrawingRecognizer.recognize(ap_list)
+                                    else:
+                                        ap_list = list(self._air_points)
+                                        if len(ap_list) >= 6:
+                                            xs_a = [p[0] for p in ap_list]
+                                            ys_a = [p[1] for p in ap_list]
+                                            span_a = max(max(xs_a) - min(xs_a), max(ys_a) - min(ys_a))
+                                            plen = AirDrawingRecognizer._path_length(ap_list)
+                                        else:
+                                            span_a, plen = 0.0, 0.0
+                                        if len(ap_list) >= 6 and plen >= 0.14 and span_a >= 0.09:
+                                            hold_t = now - self._air_last_move_t
+                                            self._air_hold_progress = min(1.0, hold_t / 1.10)
+                                            self._air_preview_shape = AirDrawingRecognizer.recognize(ap_list)
+                                            if hold_t >= 1.10:
+                                                air_jutsu_ev = self._finalize_air_drawing(now, from_hold=True, quiet_fail=False)
+                                                self._air_wait_move_after_cast = True
+                                                self._air_cast_anchor = (pt_now[0], pt_now[1])
+                        else:
+                            self._air_wait_move_after_cast = False
+                            self._air_cast_anchor = None
+                            if self.is_spellcasting:
+                                air_jutsu_ev = self._finalize_air_drawing(now, from_hold=False, quiet_fail=True)
                     else:
-                        primary_slot = "H1" if (h1_lm is not None and m1 != "NONE") else ("H2" if (h2_lm is not None and m2 != "NONE") else ("H1" if h1_lm is not None else "H2"))
-                    primary_lm = h1_lm if primary_slot == "H1" else h2_lm
+                        self._air_wait_move_after_cast = False
+                        self._air_cast_anchor = None
+                        if self.is_spellcasting:
+                            air_jutsu_ev = self._finalize_air_drawing(now, from_hold=False, quiet_fail=True)
 
-                    pinch_active = self._is_pinch(h1_lm) or self._is_pinch(h2_lm)
+                    # NỬA TRÁI (x < 0.50): CHỈ chạy điều hướng di chuyển! Nửa phải KHÔNG bao giờ điều hướng di chuyển!
+                    m1, a1, dx1 = self._classify_index_move(h1_lm, "H1", now, hand_count) if h1_is_left else ("NONE", 0.0, 0.0)
+                    m2, a2, dx2 = self._classify_index_move(h2_lm, "H2", now, hand_count) if h2_is_left else ("NONE", 0.0, 0.0)
+                    # Con trỏ Menu vẫn nhận bất kỳ tay nào đang giơ (ưu tiên tay phải -> tay trái) để chọn Menu dễ dàng
+                    primary_slot = right_slot if right_slot is not None else left_slot
+                    primary_lm = h1_lm if primary_slot == "H1" else (h2_lm if primary_slot == "H2" else None)
+
+                    # Chụm ngón OK (Kết liễu / Bấm Menu): ưu tiên tay bên phải (trên Menu nhận cả 2 tay)
+                    pinch_active = (self._is_pinch(h1_lm) if (h1_is_right or not self.spellcasting_enabled) else False) or (
+                        self._is_pinch(h2_lm) if (h2_is_right or not self.spellcasting_enabled) else False
+                    )
                     if self._prev_pinching and not pinch_active and (now - self.last_exec_time) >= 0.9:
                         pinch_exec = True
                         self.last_exec_time = now
@@ -1417,10 +1587,58 @@ class HandGestureController:
                         pause_raw = self._classify_pause_cross(h1_lm, h2_lm)
                         awk_raw = (not pause_raw) and self._classify_awakening_clap(h1_lm, h2_lm)
 
-                    if h1_lm is not None:
+                    # NỬA PHẢI (x >= 0.50): CHỈ nhận các cử chỉ chiêu thức! Nửa trái tuyệt đối không kích hoạt chiêu!
+                    sword_summon_trig = False
+                    sword_launch_trig = False
+                    with self.lock:
+                        sw_ready_now = self.ten_thousand_swords_ready and (not self.gesture_locked)
+                    r_skill_lm = (h1_lm if right_slot == "H1" else h2_lm) if right_slot else None
+                    r_sw_holding = False
+                    if r_skill_lm is not None and self.spellcasting_enabled and (not self.gesture_locked):
+                        r_fs_sw = self._get_finger_states(r_skill_lm)
+                        is_three_up = r_fs_sw["idx_ext"] and r_fs_sw["mid_ext"] and r_fs_sw["rng_ext"] and (not r_fs_sw["pnk_ext"])
+                        # Nhịp 1 (Vạn Kiếm Quy Tông): Giơ 3 ngón Trỏ + Giữa + Áp út chĩa thẳng lên trời (uy < -0.68), giữ 0.45s -> SWORD_SUMMON
+                        if (not sw_ready_now) and is_three_up and (now - self._last_sword_summon_t) >= 2.0:
+                            bx_s = (r_skill_lm[0].x + r_skill_lm[9].x) * 0.5
+                            by_s = (r_skill_lm[0].y + r_skill_lm[9].y) * 0.5
+                            tx_s = (r_skill_lm[8].x + r_skill_lm[12].x + r_skill_lm[16].x) / 3.0
+                            ty_s = (r_skill_lm[8].y + r_skill_lm[12].y + r_skill_lm[16].y) / 3.0
+                            mag_s = math.hypot(tx_s - bx_s, ty_s - by_s)
+                            uy_s = (ty_s - by_s) / max(1e-5, mag_s)
+                            if mag_s > 0.05 and uy_s < -0.68:
+                                r_sw_holding = True
+                                self._sword_summon_hold_t += min(0.12, dt_cam)
+                                self._sword_summon_prog = min(1.0, self._sword_summon_hold_t / 0.75)
+                                if self._sword_summon_hold_t >= 0.75:
+                                    sword_summon_trig = True
+                                    self._last_sword_summon_t = now
+                                    self._sword_summon_hold_t = 0.0
+                                    self._sword_summon_prog = 0.0
+                            else:
+                                self._sword_summon_hold_t = max(0.0, self._sword_summon_hold_t - dt_cam * 2.0)
+                                self._sword_summon_prog = min(1.0, self._sword_summon_hold_t / 0.75)
+                        else:
+                            self._sword_summon_hold_t = max(0.0, self._sword_summon_hold_t - dt_cam * 2.5)
+                            self._sword_summon_prog = min(1.0, self._sword_summon_hold_t / 0.75)
+
+                    if h1_is_right and not (right_slot == "H1" and r_sw_holding):
                         raw_h1, vx1, sp1, zg1 = self._classify_hand_skill(h1_lm, "H1", now)
-                    if h2_lm is not None:
+                    if h2_is_right and not (right_slot == "H2" and r_sw_holding):
                         raw_h2, vx2, sp2, zg2 = self._classify_hand_skill(h2_lm, "H2", now)
+
+                    # Nhịp 2 (Phóng Vạn Kiếm): Khi đang có kiếm lơ lửng, vung nhanh tay phải sang ngang hoặc chém xuống -> SWORD_LAUNCH!
+                    if sw_ready_now and right_slot is not None and (now - self._last_sword_launch_t) >= 0.5:
+                        rh = self.hand_histories[right_slot]
+                        rvx = 0.0
+                        rvy = 0.0
+                        if len(rh["wx"]) >= 2 and (now - rh["wx"][0][1]) > 0.015:
+                            rvx = (rh["wx"][-1][0] - rh["wx"][0][0]) / (now - rh["wx"][0][1])
+                        if len(rh["wy"]) >= 2 and (now - rh["wy"][0][1]) > 0.015:
+                            rvy = (rh["wy"][-1][0] - rh["wy"][0][0]) / (now - rh["wy"][0][1])
+                        if abs(rvx) > 0.72 or rvy > 0.72:
+                            sword_launch_trig = True
+                            self._last_sword_launch_t = now
+                            raw_h1 = raw_h2 = "IDLE"
 
                     if h1_lm is not None and h2_lm is not None and self._classify_two_hands(h1_lm, h2_lm):
                         coop_raw = "ULTIMATE_STORM"
@@ -1428,22 +1646,36 @@ class HandGestureController:
 
                     def _fmt(lm):
                         fs = self._get_finger_states(lm)
-                        return ("I" if fs["idx_ext"] else "-") + ("M" if fs["mid_ext"] else "-") + ("R" if fs["rng_ext"] else "-") + ("P" if fs["pnk_ext"] else "-")
+                        return ("T" if fs["thb_ext"] else "-") + ("I" if fs["idx_ext"] else "-") + ("M" if fs["mid_ext"] else "-") + ("R" if fs["rng_ext"] else "-") + ("P" if fs["pnk_ext"] else "-")
 
-                    def _draw_sk(lm, slot, bcol, tcol, _tag):
+                    def _draw_sk(lm, slot, bcol, tcol, _tag, move_dir="NONE"):
                         pts = [(int(p.x * w), int(p.y * h)) for p in lm]
+                        fs = self._get_finger_states(lm)
+                        tip_ext = {4: fs["thb_ext"], 8: fs["idx_ext"], 12: fs["mid_ext"], 16: fs["rng_ext"], 20: fs["pnk_ext"]}
                         tr = self.hand_histories[slot]["trail"]
                         tr.append(pts[8])
                         for ti in range(1, len(tr)):
                             cv2.line(frame, tr[ti - 1], tr[ti], tcol, max(1, ti // 2))
-                        # Lớp phát sáng nhẹ cho 21 khớp xương bàn tay trên nền gương tối góc
+                        # Khung xương bàn tay rõ nét + tô màu phân biệt rõ ngón DUỖI (sáng xanh-vàng) vs ngón GẬP (xám tối)
                         for s_i, e_i in HAND_CONNECTIONS:
                             cv2.line(frame, pts[s_i], pts[e_i], bcol, 2, cv2.LINE_AA)
                         for idx, (px, py) in enumerate(pts):
-                            is_key = idx in (0, 4, 8, 12, 16, 20)
-                            cv2.circle(frame, (px, py), 6 if is_key else 3, tcol if is_key else (235, 248, 255), -1, cv2.LINE_AA)
-                            if is_key:
-                                cv2.circle(frame, (px, py), 9, bcol, 1, cv2.LINE_AA)
+                            if idx in tip_ext:
+                                is_up = tip_ext[idx]
+                                c_fill = (120, 255, 80) if is_up else (92, 96, 110)
+                                cv2.circle(frame, (px, py), 7 if is_up else 4, c_fill, -1, cv2.LINE_AA)
+                                if is_up:
+                                    cv2.circle(frame, (px, py), 11, (212, 245, 0), 2, cv2.LINE_AA)
+                            elif idx == 0:
+                                cv2.circle(frame, (px, py), 5, tcol, -1, cv2.LINE_AA)
+                            else:
+                                cv2.circle(frame, (px, py), 3, (220, 235, 245), -1, cv2.LINE_AA)
+                        # Mũi tên chỉ hướng trực quan ngay đầu 2 ngón Trỏ+Giữa khi đang điều hướng Trái/Phải/Lên/Xuống
+                        if move_dir in ("MOVE_LEFT", "MOVE_RIGHT", "JUMP", "CROUCH"):
+                            ax = (pts[8][0] + pts[12][0]) // 2
+                            ay = (pts[8][1] + pts[12][1]) // 2
+                            dd = {"MOVE_LEFT": (-26, 0), "MOVE_RIGHT": (26, 0), "JUMP": (0, -26), "CROUCH": (0, 26)}[move_dir]
+                            cv2.arrowedLine(frame, (ax, ay), (ax + dd[0], ay + dd[1]), (120, 255, 110), 3, cv2.LINE_AA, tipLength=0.45)
 
                     # Phủ lớp tối góc (vignette) trước khi vẽ 21 khớp xương để bàn tay phát sáng rực rỡ
                     frame = np.clip(frame.astype(np.float32) * self._get_vignette(h, w), 0, 255).astype(np.uint8)
@@ -1455,16 +1687,23 @@ class HandGestureController:
                             p2 = (int(h2_lm[0].x * w), int(h2_lm[0].y * h))
                             cv2.line(frame, p1, p2, (221, 78, 157) if hand_dist < ULTIMATE_JOIN_DIST else (212, 245, 0), 3, cv2.LINE_AA)
 
+                    active_fingers_tuple = (False, False, False, False, False)
                     if h1_lm is not None:
                         h1_f = _fmt(h1_lm)
                         tag1_l = coop_raw if coop_raw != "IDLE" else (raw_h1 if raw_h1 != "IDLE" else (m1 if m1 not in ("NONE", "IDLE_AIM") else "READY"))
-                        _draw_sk(h1_lm, "H1", (212, 245, 0), (212, 245, 0), tag1_l)
+                        _draw_sk(h1_lm, "H1", (212, 245, 0), (212, 245, 0), tag1_l, m1)
+                        fs_a = self._get_finger_states(h1_lm)
+                        active_fingers_tuple = (fs_a["thb_ext"], fs_a["idx_ext"], fs_a["mid_ext"], fs_a["rng_ext"], fs_a["pnk_ext"])
                     if h2_lm is not None:
                         h2_f = _fmt(h2_lm)
                         tag2_l = coop_raw if coop_raw != "IDLE" else (raw_h2 if raw_h2 != "IDLE" else (m2 if m2 not in ("NONE", "IDLE_AIM") else "READY"))
-                        _draw_sk(h2_lm, "H2", (89, 160, 197), (68, 208, 255), tag2_l)
+                        _draw_sk(h2_lm, "H2", (89, 160, 197), (68, 208, 255), tag2_l, m2)
+                        if h1_lm is None or raw_h2 != "IDLE":
+                            fs_b = self._get_finger_states(h2_lm)
+                            active_fingers_tuple = (fs_b["thb_ext"], fs_b["idx_ext"], fs_b["mid_ext"], fs_b["rng_ext"], fs_b["pnk_ext"])
                 else:
                     frame = np.clip(frame.astype(np.float32) * self._get_vignette(h, w), 0, 255).astype(np.uint8)
+                    active_fingers_tuple = (False, False, False, False, False)
                     if self.is_spellcasting:
                         air_jutsu_ev = self._finalize_air_drawing(now)
                     primary_slot = None
@@ -1480,20 +1719,64 @@ class HandGestureController:
                         for k in ("wx", "wy", "wxy", "area", "iy", "jutsu", "trail"):
                             self.hand_histories[s][k].clear()
 
-                # Vẽ dải vệt sáng phép thuật (Magic Ribbon Trail cyan -> vàng) trực tiếp trên khung Webcam khi vẽ chưởng
-                if len(self._air_points) >= 2:
-                    apts = list(self._air_points)
-                    na = len(apts)
+                # Vẽ đường chia đôi Webcam 50% / 50% (Trái: DI CHUYỂN | Phải: CHIÊU THỨC)
+                mid_x_cam = w // 2
+                for dy_s in range(6, h - 26, 14):
+                    cv2.line(frame, (mid_x_cam, dy_s), (mid_x_cam, min(h - 26, dy_s + 8)), (110, 190, 210), 2, cv2.LINE_AA)
+                cv2.rectangle(frame, (0, h - 26), (mid_x_cam - 1, h), (10, 22, 20), -1)
+                cv2.rectangle(frame, (mid_x_cam + 1, h - 26), (w, h), (16, 14, 28), -1)
+                cv2.putText(frame, "DI CHUYEN", (max(8, mid_x_cam // 2 - 44), h - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (120, 245, 175), 1, cv2.LINE_AA)
+                cv2.putText(frame, "CHIEU THUC", (mid_x_cam + max(8, mid_x_cam // 2 - 50), h - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (90, 225, 255), 1, cv2.LINE_AA)
+
+                # Vẽ & GIỮ NGUYÊN các đường vẽ chưởng (chỉ vẽ khi đã có nét vẽ thật sự, không nhấp nháy lúc chỉ hướng đi!)
+                live_draw_ready = False
+                if len(self._air_points) >= 5:
+                    ap_chk = list(self._air_points)
+                    xs_c = [p[0] for p in ap_chk]
+                    ys_c = [p[1] for p in ap_chk]
+                    live_draw_ready = (AirDrawingRecognizer._path_length(ap_chk) >= 0.14 and max(max(xs_c) - min(xs_c), max(ys_c) - min(ys_c)) >= 0.09)
+                cam_draw_pts = list(self._air_points) if live_draw_ready else (
+                    list(self._air_fade_points) if (now < self._air_fade_until and len(self._air_fade_points) >= 2) else []
+                )
+                is_cam_fade = (not live_draw_ready and len(cam_draw_pts) >= 2)
+                if len(cam_draw_pts) >= 2:
+                    na = len(cam_draw_pts)
+                    fade_k = max(0.25, min(1.0, (self._air_fade_until - now) / 1.35)) if is_cam_fade else 1.0
                     for ai in range(1, na):
                         u = ai / float(na - 1)
-                        # Gradient BGR từ Cyan (#00F5D4 -> BGR 212,245,0) sang Vàng Kim (#FFD700 -> BGR 0,215,255)
-                        b_c = int(212 * (1.0 - u))
-                        g_c = int(245 - 30 * u)
-                        r_c = int(255 * u)
-                        p0 = (int(apts[ai - 1][0] * w), int(apts[ai - 1][1] * h))
-                        p1 = (int(apts[ai][0] * w), int(apts[ai][1] * h))
-                        cv2.line(frame, p0, p1, (b_c, g_c, r_c), max(2, int(6 * u)), cv2.LINE_AA)
-                        cv2.line(frame, p0, p1, (255, 255, 255), max(1, int(2 * u)), cv2.LINE_AA)
+                        if is_cam_fade and self._air_fade_shape != "NONE":
+                            # Nét đã chốt thành công phát sáng Vàng Kim rực rỡ giữ nguyên trên Webcam
+                            col_bgr = (int(40 * fade_k), int(225 * fade_k), int(255 * fade_k))
+                        else:
+                            b_c = int(212 * (1.0 - u) * fade_k)
+                            g_c = int((245 - 30 * u) * fade_k)
+                            r_c = int(255 * u * fade_k)
+                            col_bgr = (b_c, g_c, r_c)
+                        p0 = (int(cam_draw_pts[ai - 1][0] * w), int(cam_draw_pts[ai - 1][1] * h))
+                        p1 = (int(cam_draw_pts[ai][0] * w), int(cam_draw_pts[ai][1] * h))
+                        cv2.line(frame, p0, p1, col_bgr, max(3, int((7 if is_cam_fade else 6) * max(0.45, u))), cv2.LINE_AA)
+                        cv2.line(frame, p0, p1, (255, 255, 255), max(1, int(2 * max(0.5, u))), cv2.LINE_AA)
+                    # Vòng tiến trình "Giữ nguyên cử chỉ để ra chưởng" ngay tại đầu ngón trỏ trên Webcam
+                    if (not is_cam_fade) and self._air_hold_progress > 0.04:
+                        tip_p = (int(cam_draw_pts[-1][0] * w), int(cam_draw_pts[-1][1] * h))
+                        ang_end = int(360 * self._air_hold_progress)
+                        cv2.ellipse(frame, tip_p, (22, 22), -90, 0, ang_end, (0, 215, 255), 3, cv2.LINE_AA)
+                    # Hiển thị tên hình đang nhận diện / vừa xuất chiêu ngay góc trên khung Webcam
+                    shown_sh = self._air_fade_shape if is_cam_fade else self._air_preview_shape
+                    if shown_sh and shown_sh != "NONE":
+                        sh_tag = {"STAR": "STAR", "CIRCLE": "CIRCLE", "V_SHAPE": "V-BOLT", "CROSS": "X-SLASH", "LINE": "DASH"}.get(shown_sh, shown_sh)
+                        cv2.rectangle(frame, (8, 8), (118, 34), (10, 12, 20), -1)
+                        cv2.rectangle(frame, (8, 8), (118, 34), (0, 215, 255), 1)
+                        cv2.putText(frame, sh_tag, (16, 27), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 235, 255), 2, cv2.LINE_AA)
+
+                # Vòng tụ lực Kiếm Chỉ ("KIEM CHI...") trên khung Webcam khi đang giữ 2 ngón hướng lên 0.45s
+                if self._sword_summon_prog > 0.06 and h1_lm is not None or (self._sword_summon_prog > 0.06 and h2_lm is not None):
+                    sw_lm = (h1_lm if right_slot == "H1" else h2_lm) if right_slot else None
+                    if sw_lm is not None:
+                        sx_k = int(((sw_lm[8].x + sw_lm[12].x) * 0.5) * w)
+                        sy_k = int(((sw_lm[8].y + sw_lm[12].y) * 0.5) * h)
+                        cv2.ellipse(frame, (sx_k, sy_k), (24, 24), -90, 0, int(360 * self._sword_summon_prog), (212, 245, 0), 3, cv2.LINE_AA)
+                        cv2.putText(frame, "KIEM CHI", (max(6, sx_k - 36), max(18, sy_k - 28)), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (0, 225, 255), 2, cv2.LINE_AA)
 
                 self._open_palm_streak = min(10, self._open_palm_streak + 1) if open_palm_raw else 0
                 if pause_raw:
@@ -1504,21 +1787,40 @@ class HandGestureController:
                         self._pause_cross_streak = 0
                 else:
                     self._pause_cross_streak = 0
-                if awk_raw:
-                    self._awakening_streak += 1
-                    if self._awakening_streak >= 3 and (now - self.last_awakening_time) >= 1.5:
+                awk_dt = min(0.12, max(0.0, now - self._awakening_prev_t))
+                self._awakening_prev_t = now
+                with self.lock:
+                    awk_rdy = self.awakening_ready and (not self.gesture_locked)
+                if awk_raw and awk_rdy and (now - self.last_awakening_time) >= 1.5:
+                    self._awakening_hold_t += awk_dt
+                    awk_prog = min(1.0, self._awakening_hold_t / 1.2)
+                    # Vẽ vòng tiến trình tụ lực "ĐANG GỒNG KI..." trực tiếp trên khung Webcam!
+                    if h1_lm is not None and h2_lm is not None:
+                        cx_k = int(((h1_lm[0].x + h2_lm[0].x) * 0.5) * w)
+                        cy_k = int(((h1_lm[9].y + h2_lm[9].y) * 0.5) * h)
+                        cv2.circle(frame, (cx_k, cy_k), 34, (40, 22, 68), 2, cv2.LINE_AA)
+                        cv2.ellipse(frame, (cx_k, cy_k), (34, 34), -90, 0, int(360 * awk_prog), (0, 215, 255), 4, cv2.LINE_AA)
+                        cv2.ellipse(frame, (cx_k, cy_k), (27, 27), -90, 0, int(360 * awk_prog), (255, 80, 220), 2, cv2.LINE_AA)
+                        cv2.rectangle(frame, (max(4, cx_k - 58), max(4, cy_k - 58)), (min(w - 4, cx_k + 58), max(26, cy_k - 36)), (12, 10, 22), -1)
+                        cv2.putText(frame, "GONG KI...", (max(10, cx_k - 48), max(21, cy_k - 41)), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (0, 225, 255), 2, cv2.LINE_AA)
+                    if self._awakening_hold_t >= 1.2:
                         awk_trig = True
                         self.last_awakening_time = now
-                        self._awakening_streak = 0
+                        self._awakening_hold_t = 0.0
+                        awk_prog = 0.0
                 else:
-                    self._awakening_streak = 0
+                    self._awakening_hold_t = max(0.0, self._awakening_hold_t - awk_dt * 2.5)
+                    awk_prog = min(1.0, self._awakening_hold_t / 1.2) if awk_rdy else 0.0
+                with self.lock:
+                    self._awakening_charging = (awk_prog > 0.03 and awk_rdy)
+                    self._awakening_charge_prog = awk_prog
 
                 active_move = "NONE"
                 jump_trig = False
                 if raw_move == "JUMP":
                     # Edge-triggered Jump (đã có khóa chống nhảy nhầm trong _classify_index_move)
                     active_move = "JUMP"
-                    if (now - self.last_jump_time) >= 0.42:
+                    if (now - self.last_jump_time) >= 0.65:
                         jump_trig = True
                         self.last_jump_time = now
                 elif raw_move in ("MOVE_LEFT", "MOVE_RIGHT", "CROUCH"):
@@ -1583,6 +1885,8 @@ class HandGestureController:
                         "hands": hand_count, "cv_fps": self._cv_fps_ema, "infer_ms": self._infer_ms_ema,
                         "h1_fingers": h1_f, "h2_fingers": h2_f, "h1_tag": "LOCKED" if locked else tag1_l, "h2_tag": "LOCKED" if locked else tag2_l,
                         "vx": self.wrist_vx, "speed": self.wrist_speed, "z_growth": self.z_growth, "hand_dist": hand_dist,
+                        "active_fingers": (False, False, False, False, False) if locked else active_fingers_tuple,
+                        "gesture_conf": 0.0 if locked else (1.0 if (confirmed != "IDLE" or active_move != "NONE") else min(1.0, max_st / float(max(1, STABLE_FRAMES_REQUIRED)))),
                     }
                     if not locked:
                         if pause_trig:
@@ -1593,6 +1897,10 @@ class HandGestureController:
                             self.skill_queue.append(("EXECUTION_PINCH", 0.0, now))
                         if jump_trig:
                             self.skill_queue.append(("JUMP", 0.0, now))
+                        if sword_summon_trig:
+                            self.skill_queue.append(("SWORD_SUMMON", 0.0, now))
+                        if sword_launch_trig:
+                            self.skill_queue.append(("SWORD_LAUNCH", 0.0, now))
                         if air_jutsu_ev is not None:
                             self.skill_queue.append(air_jutsu_ev)
                         for tev in triggered_events:
@@ -1607,7 +1915,9 @@ class HandGestureController:
             self.skill_queue.clear()
             fb = self.latest_frame_bytes
             res = (items, self.raw_gesture, self.confirmed_gesture, self.move_state, self.index_dx, self.last_skill_time, self.last_ultimate_time, self.streak_count)
-        cam_surf = pygame.image.frombuffer(fb, (WEBCAM_BOX_W, WEBCAM_BOX_H), "RGB") if fb is not None else None
+        cam_surf = None
+        if fb is not None and len(fb) == WEBCAM_BOX_W * WEBCAM_BOX_H * 3:
+            cam_surf = pygame.image.frombuffer(fb, (WEBCAM_BOX_W, WEBCAM_BOX_H), "RGB")
         return (res[0], cam_surf, res[1], res[2], res[3], res[4], res[5], res[6], res[7])
 
     def get_cursor_state(self):
@@ -1730,9 +2040,15 @@ class SoundManager:
             pass
 
     def _find_custom_bgm(self):
-        """Ưu tiên tìm nhạc ngoài custom_bgm.mp3 hoặc custom_bgm.ogg trong assets/sounds/."""
-        for fname in ("custom_bgm.mp3", "custom_bgm.ogg"):
-            p = os.path.join(self.sound_dir, fname)
+        """Ưu tiên phát file nhacNen.mp3 (thư mục gốc hoặc assets/sounds/), sau đó tới custom_bgm.mp3/.ogg."""
+        candidates = (
+            os.path.join(BASE_DIR, "nhacNen.mp3"),
+            os.path.join(self.sound_dir, "nhacNen.mp3"),
+            os.path.join(BASE_DIR, "assets", "nhacNen.mp3"),
+            os.path.join(self.sound_dir, "custom_bgm.mp3"),
+            os.path.join(self.sound_dir, "custom_bgm.ogg"),
+        )
+        for p in candidates:
             if os.path.exists(p) and os.path.getsize(p) > 256:
                 return p
         return None
@@ -2447,10 +2763,75 @@ class PixelSpriteBank:
         self._bake_kenji_set()
         self._bake_enemies()
         self.shuriken_icon = self._bake_shuriken_icon()
+        self.spirit_sword_front, self.spirit_sword_back = self._load_custom_sword_sprites()
+
+    @staticmethod
+    def _load_custom_sword_sprites():
+        """Tải ảnh assets/kiếm.webp, cắt bỏ viền chữ dưới, tách nền trắng tự động & nhuộm ánh sáng linh kiếm 2 lớp 3D."""
+        p = os.path.join(BASE_DIR, "assets", "kiếm.webp")
+        if not os.path.exists(p):
+            return None, None
+        try:
+            data = np.fromfile(p, dtype=np.uint8)
+            img = cv2.imdecode(data, cv2.IMREAD_COLOR)
+            if img is None:
+                return None, None
+            # Cắt bỏ dòng watermark phía dưới ảnh (y < 80% chiều cao)
+            img = img[: int(img.shape[0] * 0.80), :]
+            gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+            # Flood-fill tách nền trắng bên ngoài để giữ nguyên hoa văn/cổ tự trắng phát sáng bên trong thân kiếm!
+            h_i, w_i = gray.shape
+            bg_mask = np.zeros((h_i + 2, w_i + 2), dtype=np.uint8)
+            white_bin = (gray >= 236).astype(np.uint8) * 255
+            for seed in ((0, 0), (w_i - 1, 0), (0, h_i - 1), (w_i - 1, h_i - 1)):
+                if white_bin[seed[1], seed[0]] == 255:
+                    cv2.floodFill(white_bin, bg_mask, seed, 128)
+            fg = (white_bin != 128)
+            ys, xs = np.where(fg)
+            if len(xs) < 20:
+                return None, None
+            x0, x1 = max(0, int(xs.min()) - 2), min(w_i, int(xs.max()) + 3)
+            y0, y1 = max(0, int(ys.min()) - 2), min(h_i, int(ys.max()) + 3)
+            crop_g = gray[y0:y1, x0:x1]
+            crop_fg = fg[y0:y1, x0:x1]
+
+            def _make_tint(target_w: int, body_rgb: tuple, rune_rgb: tuple, alpha_max: int) -> pygame.Surface:
+                ch, cw = crop_g.shape
+                target_h = max(8, int(round(ch * (target_w / float(max(1, cw))))))
+                # Nhuộm thân kiếm đen thành body_rgb (cyan/vàng) & cổ tự trắng bên trong thành rune_rgb phát sáng!
+                t = (crop_g.astype(np.float32) / 255.0)[:, :, None]
+                b_arr = np.array(body_rgb, dtype=np.float32)[None, None, :]
+                r_arr = np.array(rune_rgb, dtype=np.float32)[None, None, :]
+                rgb = np.clip(b_arr * (1.0 - t) + r_arr * t, 0, 255).astype(np.uint8)
+                alp = (crop_fg.astype(np.uint8) * alpha_max)[:, :, None]
+                rgba = np.concatenate([rgb, alp], axis=2)
+                rgba_s = cv2.resize(rgba, (target_w, target_h), interpolation=cv2.INTER_AREA)
+                return pygame.image.frombuffer(rgba_s.tobytes(), (target_w, target_h), "RGBA").convert_alpha()
+
+            front_s = _make_tint(48, (30, 215, 235), (255, 240, 150), 255)
+            back_s = _make_tint(36, (20, 122, 158), (165, 235, 250), 215)
+            return front_s, back_s
+        except Exception:
+            return None, None
 
     @staticmethod
     def _px(surf: pygame.Surface, x: int, y: int, w: int, h: int, col: tuple):
         pygame.draw.rect(surf, col, (int(x), int(y), int(w), int(h)))
+
+    @staticmethod
+    def _add_pixel_outline(surf: pygame.Surface, col: tuple = (10, 8, 16)) -> pygame.Surface:
+        """Tạo viền pixel 1px sắc nét chuẩn Hi-Bit Console (Ninja Gaiden / Katana ZERO) quanh nhân vật."""
+        w, h = surf.get_size()
+        out = pygame.Surface((w, h), pygame.SRCALPHA)
+        try:
+            mask = pygame.mask.from_surface(surf, 32)
+            ol = mask.to_surface(setcolor=(*col, 255), unsetcolor=(0, 0, 0, 0))
+            for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                out.blit(ol, (ox, oy))
+        except Exception:
+            pass
+        out.blit(surf, (0, 0))
+        return out
 
     @staticmethod
     def _flip_map(d: dict) -> dict:
@@ -2461,76 +2842,123 @@ class PixelSpriteBank:
         return out
 
     def _draw_kenji_base(self, s: pygame.Surface, lean: int = 0, leg_phase: int = 0, pose: str = "IDLE"):
-        """Vẽ pixel-art Kenji/Kage (38x46px) giáp xanh đen, mắt cyan, băng trán đỏ & katana."""
-        navy_dk = (16, 22, 42)
-        navy = (28, 42, 74)
-        navy_hi = (54, 78, 122)
-        armor = (72, 86, 112)
-        red = (232, 34, 58)
-        red_hi = (255, 86, 98)
+        """Vẽ Hi-Bit Pixel Art Kenji/Kage (46x50px): giáp shinobi nhiều lớp, đai đỏ-vàng, mặt nạ, mắt cyan & katana cong."""
+        navy_dk = (14, 18, 36)
+        navy = (26, 38, 68)
+        navy_mid = (42, 62, 102)
+        navy_hi = (78, 106, 152)
+        steel_dk = (52, 62, 86)
+        steel = (96, 112, 142)
+        steel_hi = (176, 198, 224)
+        red_dk = (146, 18, 36)
+        red = (224, 34, 58)
+        red_hi = (255, 102, 114)
         skin = (232, 192, 160)
-        blade = (225, 248, 255)
-        cx = 19 + lean
+        blade = (232, 250, 255)
+        cx = 21 + lean
+        ty = 20 if pose != "SPRINT" else 22
 
-        # Chân (4 kiểu bước chạy nước rút / đứng tấn / bám tường)
+        # Vạt áo shinobi rách phấp phới phía sau
+        tail_x = cx - 9 - (2 if pose == "SPRINT" else 0)
+        pygame.draw.polygon(s, navy_dk, [(cx - 5, ty + 11), (tail_x - 3, ty + 20), (tail_x + 2, ty + 22), (cx - 1, ty + 14)])
+        pygame.draw.line(s, red_dk, (cx - 5, ty + 12), (tail_x - 2, ty + 19), 1)
+
+        # Chân & giáp ống quyển (Suneate) + giày Tabi
         if pose == "SPRINT":
             poses = [
-                ((cx - 8, 32, 5, 11), (cx + 2, 34, 5, 10)),
-                ((cx - 3, 33, 5, 11), (cx - 1, 31, 5, 10)),
-                ((cx + 3, 32, 5, 11), (cx - 9, 34, 5, 10)),
-                ((cx - 1, 33, 5, 11), (cx - 4, 31, 5, 10)),
+                ((cx - 10, 34, 6, 12), (cx + 3, 36, 6, 11)),
+                ((cx - 4, 35, 6, 12), (cx - 1, 33, 6, 11)),
+                ((cx + 4, 34, 6, 12), (cx - 10, 36, 6, 11)),
+                ((cx - 1, 35, 6, 12), (cx - 5, 33, 6, 11)),
             ]
             l1, l2 = poses[leg_phase % 4]
             self._px(s, *l2, navy_dk)
-            self._px(s, l2[0], l2[1] + 6, 5, 4, armor)
+            self._px(s, l2[0], l2[1] + 6, 6, 5, steel_dk)
+            self._px(s, l2[0] + 1, l2[1] + 7, 4, 1, steel)
             self._px(s, *l1, navy)
-            self._px(s, l1[0], l1[1] + 6, 5, 4, armor)
+            self._px(s, l1[0] + 1, l1[1] + 1, 2, 5, navy_mid)
+            self._px(s, l1[0], l1[1] + 6, 6, 5, steel)
+            self._px(s, l1[0] + 1, l1[1] + 6, 4, 2, steel_hi)
+            self._px(s, l1[0], l1[1] + 11, 7, 2, navy_dk)
         elif pose == "WALL":
-            self._px(s, cx - 5, 30, 5, 12, navy)
-            self._px(s, cx + 1, 26, 5, 11, navy_dk)
-            self._px(s, cx - 5, 38, 5, 4, armor)
+            self._px(s, cx - 5, 32, 6, 13, navy)
+            self._px(s, cx + 1, 28, 6, 12, navy_dk)
+            self._px(s, cx - 5, 39, 6, 5, steel)
+            self._px(s, cx - 4, 39, 4, 1, steel_hi)
         else:
-            self._px(s, cx - 6, 32, 5, 12, navy_dk)
-            self._px(s, cx + 2, 32, 5, 12, navy)
-            self._px(s, cx - 6, 39, 5, 5, armor)
-            self._px(s, cx + 2, 39, 5, 5, armor)
+            self._px(s, cx - 7, 34, 6, 13, navy_dk)
+            self._px(s, cx + 2, 34, 6, 13, navy)
+            self._px(s, cx + 3, 35, 2, 5, navy_mid)
+            self._px(s, cx - 7, 40, 6, 6, steel_dk)
+            self._px(s, cx + 2, 40, 6, 6, steel)
+            self._px(s, cx + 3, 40, 4, 2, steel_hi)
+            self._px(s, cx - 8, 46, 7, 2, navy_dk)
+            self._px(s, cx + 2, 46, 7, 2, navy_dk)
 
-        # Thân áo shinobi + giáp ngực + đai đỏ
-        ty = 18 if pose != "SPRINT" else 20
-        self._px(s, cx - 6, ty, 12, 14, navy)
-        self._px(s, cx - 5, ty + 1, 9, 5, navy_hi)
-        self._px(s, cx - 6, ty + 9, 12, 3, red)
-        self._px(s, cx - 4, ty + 9, 8, 1, red_hi)
-        # Giáp vai sắt có viền sáng
-        self._px(s, cx - 8, ty, 4, 5, armor)
-        self._px(s, cx + 4, ty, 4, 5, armor)
+        # Thân áo giáp Shinobi nhiều lớp + đai Obi đỏ khóa vàng đồng
+        self._px(s, cx - 7, ty, 14, 15, navy)
+        self._px(s, cx - 6, ty + 1, 11, 6, navy_mid)
+        self._px(s, cx - 5, ty + 2, 8, 2, navy_hi)
+        # Dây đai chéo ngực
+        pygame.draw.line(s, steel_dk, (cx - 6, ty + 1), (cx + 5, ty + 10), 2)
+        pygame.draw.line(s, COL_BRASS, (cx - 5, ty + 2), (cx + 4, ty + 9), 1)
+        # Đai Obi đỏ + khóa vàng kim
+        self._px(s, cx - 7, ty + 10, 14, 4, red_dk)
+        self._px(s, cx - 7, ty + 10, 14, 2, red)
+        self._px(s, cx - 4, ty + 10, 8, 1, red_hi)
+        self._px(s, cx - 1, ty + 10, 3, 3, COL_GOLD)
 
-        # Đầu trùm khăn ninja + băng trán đỏ + mắt sáng xanh ngọc
-        hx, hy = cx - 4 + (2 if pose == "SPRINT" else 0), ty - 11
-        self._px(s, hx, hy, 10, 10, navy_dk)
-        self._px(s, hx + 1, hy + 1, 8, 4, navy)
-        self._px(s, hx - 1, hy + 2, 12, 3, red)
-        self._px(s, hx, hy + 2, 10, 1, red_hi)
-        self._px(s, hx + 5, hy + 5, 4, 2, skin)
-        self._px(s, hx + 6, hy + 5, 3, 2, COL_CYAN)
+        # Giáp vai sắt (Sode) phân tầng sáng tối + cánh tay bọc giáp
+        self._px(s, cx - 10, ty, 5, 6, steel_dk)
+        self._px(s, cx - 9, ty, 4, 3, steel)
+        self._px(s, cx - 9, ty, 3, 1, steel_hi)
+        self._px(s, cx + 5, ty, 5, 6, steel)
+        self._px(s, cx + 6, ty, 4, 2, steel_hi)
+        self._px(s, cx + 6, ty + 6, 4, 6, navy_mid)
+        self._px(s, cx + 6, ty + 10, 4, 3, red)
 
-        # Vũ khí Katana theo trạng thái
+        # Đầu trùm khăn ninja sắc nét + băng trán đỏ nạm kim loại + mắt sáng cyan có ánh trắng
+        hx, hy = cx - 5 + (2 if pose == "SPRINT" else 0), ty - 12
+        self._px(s, hx, hy, 11, 11, navy_dk)
+        self._px(s, hx + 1, hy + 1, 9, 4, navy)
+        self._px(s, hx + 2, hy + 1, 6, 2, navy_mid)
+        # Băng trán đỏ + mảnh giáp trán (Hitai-ate)
+        self._px(s, hx - 1, hy + 3, 13, 3, red_dk)
+        self._px(s, hx - 1, hy + 3, 13, 2, red)
+        self._px(s, hx + 1, hy + 3, 9, 1, red_hi)
+        self._px(s, hx + 5, hy + 3, 4, 2, steel_hi)
+        # Khuôn mặt & đôi mắt cyan sắc lẹm
+        self._px(s, hx + 5, hy + 6, 5, 3, skin)
+        self._px(s, hx + 6, hy + 6, 4, 2, COL_CYAN)
+        self._px(s, hx + 8, hy + 6, 2, 1, COL_WHITE)
+        # Khăn che mặt dưới
+        self._px(s, hx + 1, hy + 8, 9, 3, navy_dk)
+        self._px(s, hx + 4, hy + 9, 6, 1, navy_mid)
+
+        # Thanh Katana sắc nét có đốc vàng (Tsuba) & vệt lưỡi kiếm
         if pose == "SLASH1":
-            self._px(s, cx + 4, ty + 3, 14, 3, COL_CYAN)
-            self._px(s, cx + 5, ty + 4, 13, 1, blade)
+            self._px(s, cx + 4, ty + 4, 3, 4, COL_GOLD)
+            pygame.draw.line(s, COL_CYAN, (cx + 6, ty + 5), (cx + 22, ty + 4), 3)
+            pygame.draw.line(s, blade, (cx + 7, ty + 5), (cx + 22, ty + 4), 1)
         elif pose == "SLASH2":
-            pygame.draw.line(s, COL_CYAN, (cx + 2, ty + 12), (cx + 16, ty - 6), 3)
-            pygame.draw.line(s, blade, (cx + 3, ty + 11), (cx + 16, ty - 6), 1)
+            self._px(s, cx + 4, ty + 9, 3, 3, COL_GOLD)
+            pygame.draw.line(s, COL_CYAN, (cx + 5, ty + 10), (cx + 21, ty - 7), 3)
+            pygame.draw.line(s, blade, (cx + 6, ty + 9), (cx + 21, ty - 7), 1)
         elif pose == "SLASH3":
-            pygame.draw.line(s, COL_DEMON_RED, (cx - 4, ty - 4), (cx + 18, ty + 10), 4)
-            pygame.draw.line(s, COL_GOLD, (cx - 2, ty - 3), (cx + 18, ty + 10), 2)
+            self._px(s, cx - 2, ty - 4, 3, 3, COL_GOLD)
+            pygame.draw.line(s, COL_DEMON_RED, (cx - 2, ty - 4), (cx + 22, ty + 11), 4)
+            pygame.draw.line(s, COL_GOLD, (cx, ty - 3), (cx + 22, ty + 11), 2)
+            pygame.draw.line(s, blade, (cx + 2, ty - 2), (cx + 22, ty + 11), 1)
         elif pose == "GUARD":
-            self._px(s, cx + 7, ty - 6, 3, 24, COL_CYAN)
-            self._px(s, cx + 8, ty - 5, 1, 22, blade)
+            self._px(s, cx + 8, ty + 10, 4, 2, COL_GOLD)
+            self._px(s, cx + 9, ty - 8, 3, 25, COL_CYAN)
+            self._px(s, cx + 10, ty - 7, 1, 23, blade)
         else:
-            # Katana đeo chéo sau lưng
-            pygame.draw.line(s, (155, 172, 198), (cx - 10, ty - 4), (cx + 9, ty + 12), 2)
-            self._px(s, cx - 10, ty - 5, 3, 3, COL_GOLD)
+            # Katana đeo chéo sau lưng có vỏ đen & chuôi vàng
+            pygame.draw.line(s, (34, 38, 56), (cx - 12, ty - 6), (cx + 10, ty + 14), 3)
+            pygame.draw.line(s, steel_hi, (cx - 11, ty - 5), (cx + 9, ty + 13), 1)
+            self._px(s, cx - 13, ty - 7, 4, 4, COL_GOLD)
+            self._px(s, cx - 12, ty - 6, 2, 2, COL_WHITE)
 
     def _bake_kenji_set(self):
         raw = {}
@@ -2547,208 +2975,551 @@ class PixelSpriteBank:
             ("WALL", -2, 0, "WALL"),
             ("DASH", 5, 2, "SPRINT"),
         ):
-            s = pygame.Surface((42, 46), pygame.SRCALPHA)
+            s = pygame.Surface((46, 50), pygame.SRCALPHA)
             self._draw_kenji_base(s, lean=lean, leg_phase=lp, pose=pose)
-            raw[name] = s
+            raw[name] = self._add_pixel_outline(s, (10, 8, 18))
 
-        # Hurt (nháy trắng-đỏ)
         hurt = raw["IDLE"].copy()
         hurt.fill((255, 90, 110, 255), special_flags=pygame.BLEND_RGBA_MULT)
         raw["HURT"] = hurt
 
         # Somersault Flip (4 góc xoay cuộn tròn tốc độ cao trên không)
-        ball = pygame.Surface((32, 32), pygame.SRCALPHA)
-        pygame.draw.circle(ball, (22, 32, 62), (16, 16), 11)
-        pygame.draw.circle(ball, (54, 78, 122), (16, 16), 11, 2)
-        pygame.draw.arc(ball, (238, 42, 66), (4, 4, 24, 24), 0.2, 2.5, 4)
-        pygame.draw.arc(ball, COL_CYAN, (2, 2, 28, 28), 3.1, 5.4, 2)
+        ball = pygame.Surface((34, 34), pygame.SRCALPHA)
+        pygame.draw.circle(ball, (18, 28, 56), (17, 17), 12)
+        pygame.draw.circle(ball, (64, 92, 140), (17, 17), 12, 2)
+        pygame.draw.arc(ball, (238, 42, 66), (4, 4, 26, 26), 0.2, 2.6, 4)
+        pygame.draw.arc(ball, COL_CYAN, (2, 2, 30, 30), 3.1, 5.5, 2)
+        pygame.draw.circle(ball, COL_WHITE, (17, 17), 3)
         for i in range(4):
             raw[f"FLIP_{i}"] = pygame.transform.rotate(ball, -i * 90)
 
         # Aerial Spin Slash (Vòng kiếm xoay tròn 360° xanh ngọc trên không)
-        spin = pygame.Surface((46, 46), pygame.SRCALPHA)
-        pygame.draw.circle(spin, (0, 245, 212, 80), (23, 23), 21)
-        pygame.draw.circle(spin, COL_CYAN, (23, 23), 20, 3)
-        pygame.draw.circle(spin, COL_WHITE, (23, 23), 16, 1)
+        spin = pygame.Surface((48, 48), pygame.SRCALPHA)
+        pygame.draw.circle(spin, (0, 245, 212, 85), (24, 24), 22)
+        pygame.draw.circle(spin, COL_CYAN, (24, 24), 21, 3)
+        pygame.draw.circle(spin, COL_WHITE, (24, 24), 17, 1)
         spin.blit(ball, (7, 7))
         raw["AIR_SLASH"] = spin
 
         self.kenji = self._flip_map(raw)
 
     def _bake_kumori(self) -> dict:
-        """Nữ nhẫn giả Kumori (Spider Clan) — bóng ma tím phát sáng hỗ trợ Kenji."""
-        s = pygame.Surface((34, 42), pygame.SRCALPHA)
-        self._px(s, 11, 14, 12, 16, (96, 32, 152, 215))
-        self._px(s, 12, 15, 10, 6, (164, 76, 235, 225))
-        self._px(s, 12, 5, 10, 9, (68, 20, 112, 225))
-        self._px(s, 11, 7, 12, 2, (235, 92, 255, 240))
-        self._px(s, 17, 9, 4, 2, (255, 235, 255, 255))
-        # Dải lụa tím Spider Clan
-        pygame.draw.lines(s, (195, 86, 255, 210), False, [(11, 14), (5, 20), (2, 29), (6, 37)], 3)
-        pygame.draw.lines(s, (235, 175, 255, 220), False, [(23, 18), (30, 15), (32, 11)], 2)
+        """Nữ nhẫn giả Kumori (Spider Clan) — bóng ma tím phát sáng sắc nét với dải lụa & song kunai."""
+        s = pygame.Surface((38, 46), pygame.SRCALPHA)
+        # Thân áo Kunoichi tím-bạc
+        pygame.draw.polygon(s, (72, 20, 122, 235), [(14, 16), (24, 16), (27, 36), (11, 36)])
+        self._px(s, 14, 17, 10, 7, (158, 72, 235, 240))
+        self._px(s, 14, 24, 10, 2, (255, 212, 110, 240))
+        # Đầu, tóc cột cao & trâm trăng khuyết
+        self._px(s, 14, 6, 10, 10, (54, 16, 94, 245))
+        self._px(s, 13, 8, 12, 2, (238, 108, 255, 250))
+        self._px(s, 18, 10, 5, 2, (255, 242, 255, 255))
+        pygame.draw.arc(s, COL_GOLD, (15, 2, 8, 6), 0.3, 2.8, 2)
+        # Dải lụa linh hồn bay phấp phới & song kunai sáng
+        pygame.draw.lines(s, (195, 86, 255, 225), False, [(13, 15), (6, 21), (3, 31), (8, 41)], 3)
+        pygame.draw.lines(s, (240, 185, 255, 235), False, [(12, 16), (6, 22), (4, 31)], 1)
+        pygame.draw.line(s, COL_CYAN, (24, 21), (34, 15), 2)
+        pygame.draw.line(s, COL_WHITE, (25, 20), (34, 15), 1)
+        s = self._add_pixel_outline(s, (34, 10, 56))
         return {"R": s, "L": pygame.transform.flip(s, True, False)}
 
     def _bake_shuriken_icon(self) -> pygame.Surface:
         s = pygame.Surface((20, 20), pygame.SRCALPHA)
         pts = [(10, 1), (12, 7), (19, 10), (12, 13), (10, 19), (8, 13), (1, 10), (8, 7)]
         pygame.draw.polygon(s, COL_CYAN, pts)
+        pygame.draw.polygon(s, COL_WHITE, pts, 1)
         pygame.draw.circle(s, (16, 22, 36), (10, 10), 2)
         return s
 
     def _bake_enemies(self):
-        # 1. Skeleton Swordsman (Quỷ Xương Cầm Kiếm — 36x42)
-        sk0 = pygame.Surface((36, 42), pygame.SRCALPHA)
-        bone, bone_dk = (226, 222, 208), (146, 138, 128)
-        self._px(sk0, 13, 6, 10, 9, bone)         # Sọ
-        self._px(sk0, 14, 10, 3, 2, COL_DEMON_RED)
-        self._px(sk0, 19, 10, 3, 2, COL_DEMON_RED)
-        self._px(sk0, 14, 16, 8, 12, bone_dk)     # Xương sườn
-        for ry in (17, 20, 23):
-            self._px(sk0, 13, ry, 10, 2, bone)
-        self._px(sk0, 12, 28, 4, 12, bone)
-        self._px(sk0, 20, 28, 4, 12, bone_dk)
-        pygame.draw.polygon(sk0, (68, 18, 32), [(18, 15), (28, 28), (24, 34), (16, 24)])  # Áo choàng rách
-        pygame.draw.line(sk0, (215, 225, 235), (12, 22), (2, 11), 3)  # Kiếm xương
-        sk1 = sk0.copy()
-        self._px(sk1, 10, 36, 5, 4, bone)
-        self.enemies["SKELETON"] = self._flip_map({"F0": sk0, "F1": sk1})
+        # 1. Skeleton Swordsman (Quỷ Xương Võ Sĩ Samurai — 40x46, 2 frame)
+        sk_frames = {}
+        bone, bone_hi, bone_dk = (218, 212, 198), (246, 242, 230), (138, 130, 118)
+        for fi in range(2):
+            sk = pygame.Surface((40, 46), pygame.SRCALPHA)
+            # Áo choàng đỏ rách bay phía sau
+            cape_x = 30 + fi * 2
+            pygame.draw.polygon(sk, (98, 18, 36), [(19, 16), (cape_x, 30), (26, 38), (17, 26)])
+            pygame.draw.line(sk, (158, 32, 54), (20, 17), (cape_x - 2, 29), 1)
+            # Mũ Kabuto vỡ + Sọ xương chi tiết + mắt đỏ rực
+            self._px(sk, 13, 5, 13, 4, (54, 48, 66))
+            pygame.draw.polygon(sk, COL_BRASS, [(19, 6), (15, 1), (20, 4), (24, 1)])
+            self._px(sk, 14, 9, 11, 9, bone)
+            self._px(sk, 15, 9, 8, 2, bone_hi)
+            self._px(sk, 15, 12, 3, 2, COL_DEMON_RED)
+            self._px(sk, 20, 12, 3, 2, COL_DEMON_RED)
+            self._px(sk, 16, 16, 7, 2, (36, 24, 30))
+            # Lồng ngực xương sườn & giáp vai vỡ
+            self._px(sk, 16, 18, 7, 13, bone_dk)
+            for ry in (19, 22, 25):
+                self._px(sk, 14, ry, 11, 2, bone)
+            self._px(sk, 11, 18, 5, 5, (74, 24, 40))
+            # Chân xương bước tiến
+            self._px(sk, 13 - fi, 31, 4, 12, bone)
+            self._px(sk, 21 + fi, 31, 4, 12, bone_dk)
+            # Thanh Odachi rỉ sét sắc bén
+            pygame.draw.line(sk, (132, 146, 168), (13, 24), (2, 10 - fi), 3)
+            pygame.draw.line(sk, COL_WHITE, (12, 23), (2, 10 - fi), 1)
+            self._px(sk, 12, 23, 3, 3, COL_GOLD)
+            sk_frames[f"F{fi}"] = self._add_pixel_outline(sk, (12, 8, 16))
+        self.enemies["SKELETON"] = self._flip_map(sk_frames)
 
-        # 2. Gargoyle / Tengu (Quỷ Bay Có Cánh — 46x38, 2 frame đập cánh)
+        # 2. Gargoyle / Tengu (Quỷ Bay Có Cánh — 52x42, 2 frame đập cánh chi tiết)
         tg_frames = {}
-        for f_i, wing_y in enumerate((4, 24)):
-            tg = pygame.Surface((46, 38), pygame.SRCALPHA)
-            body = (118, 28, 48)
-            wing = (68, 16, 38)
-            # Cánh dơi quỷ lớn
-            pygame.draw.polygon(tg, wing, [(22, 18), (4, wing_y), (12, 22)])
-            pygame.draw.polygon(tg, wing, [(24, 18), (42, wing_y), (34, 22)])
-            pygame.draw.line(tg, COL_DEMON_RED, (22, 18), (4, wing_y), 2)
-            pygame.draw.line(tg, COL_DEMON_RED, (24, 18), (42, wing_y), 2)
-            # Thân & đầu Tengu có sừng vàng
-            self._px(tg, 18, 14, 10, 13, body)
-            self._px(tg, 19, 8, 8, 7, (158, 36, 56))
-            self._px(tg, 18, 5, 2, 4, COL_GOLD)
-            self._px(tg, 26, 5, 2, 4, COL_GOLD)
-            self._px(tg, 20, 11, 2, 2, COL_GOLD)
-            self._px(tg, 24, 11, 2, 2, COL_GOLD)
-            tg_frames[f"F{f_i}"] = tg
+        for f_i, wing_y in enumerate((4, 28)):
+            tg = pygame.Surface((52, 42), pygame.SRCALPHA)
+            wing_dk, wing_mid = (52, 14, 34), (96, 22, 48)
+            # Đôi cánh quỷ có gân đỏ & lông sắc
+            pygame.draw.polygon(tg, wing_dk, [(24, 19), (3, wing_y), (11, 25), (18, 22)])
+            pygame.draw.polygon(tg, wing_dk, [(28, 19), (49, wing_y), (41, 25), (34, 22)])
+            pygame.draw.polygon(tg, wing_mid, [(24, 19), (8, wing_y + 4), (15, 22)])
+            pygame.draw.polygon(tg, wing_mid, [(28, 19), (44, wing_y + 4), (37, 22)])
+            pygame.draw.line(tg, COL_DEMON_RED, (24, 19), (3, wing_y), 2)
+            pygame.draw.line(tg, COL_DEMON_RED, (28, 19), (49, wing_y), 2)
+            # Thân Tengu giáp đỏ-đen + sừng vàng cong + mặt nạ Tengu mắt vàng
+            self._px(tg, 20, 16, 12, 14, (138, 28, 48))
+            self._px(tg, 21, 17, 10, 5, (186, 42, 62))
+            self._px(tg, 20, 24, 12, 3, (34, 26, 48))
+            self._px(tg, 21, 8, 10, 9, (176, 36, 54))
+            pygame.draw.polygon(tg, COL_GOLD, [(21, 9), (16, 2), (23, 8)])
+            pygame.draw.polygon(tg, COL_GOLD, [(31, 9), (36, 2), (29, 8)])
+            self._px(tg, 22, 12, 3, 2, COL_GOLD)
+            self._px(tg, 27, 12, 3, 2, COL_GOLD)
+            # Móng vuốt vàng
+            self._px(tg, 21, 30, 3, 5, COL_GOLD)
+            self._px(tg, 28, 30, 3, 5, COL_GOLD)
+            tg_frames[f"F{f_i}"] = self._add_pixel_outline(tg, (14, 6, 18))
         self.enemies["TENGU"] = self._flip_map(tg_frames)
 
-        # 3. Demon Warlock (Quỷ Pháp Sư Hắc Ám — 38x46)
-        wl = pygame.Surface((38, 46), pygame.SRCALPHA)
-        pygame.draw.polygon(wl, (48, 16, 78), [(19, 6), (8, 42), (30, 42)])
-        pygame.draw.polygon(wl, (112, 30, 168), [(19, 10), (12, 39), (26, 39)], 2)
-        self._px(wl, 14, 8, 10, 10, (24, 10, 40))
-        self._px(wl, 15, 12, 3, 2, COL_PURPLE)
-        self._px(wl, 20, 12, 3, 2, COL_PURPLE)
-        # Quyền trượng đầu lâu phát sáng tím
-        self._px(wl, 6, 8, 3, 34, (92, 74, 108))
-        pygame.draw.circle(wl, COL_PURPLE, (7, 7), 5)
-        pygame.draw.circle(wl, COL_WHITE, (7, 7), 2)
-        self.enemies["WARLOCK"] = self._flip_map({"F0": wl, "F1": wl})
+        # 3. Demon Warlock (Quỷ Pháp Sư Hắc Ám — 42x50, 2 frame quả cầu ma pháp nhấp nháy)
+        wl_frames = {}
+        for fi in range(2):
+            wl = pygame.Surface((42, 50), pygame.SRCALPHA)
+            # Áo choàng pháp sư viền vàng-tím + bùa chú bay
+            pygame.draw.polygon(wl, (38, 12, 66), [(21, 8), (8, 46), (34, 46)])
+            pygame.draw.polygon(wl, (76, 24, 128), [(21, 12), (12, 44), (30, 44)])
+            pygame.draw.polygon(wl, COL_BRASS, [(21, 12), (12, 44), (30, 44)], 1)
+            self._px(wl, 19, 18, 4, 24, (132, 38, 186))
+            # Mũ trùm sâu + đôi mắt tím rực sáng
+            pygame.draw.polygon(wl, (22, 8, 38), [(21, 3), (13, 18), (29, 18)])
+            self._px(wl, 16, 12, 3, 2, COL_PURPLE)
+            self._px(wl, 23, 12, 3, 2, COL_PURPLE)
+            self._px(wl, 17, 12, 1, 1, COL_WHITE)
+            self._px(wl, 24, 12, 1, 1, COL_WHITE)
+            # Quyền trượng gỗ cổ & quả cầu ma pháp phát sáng
+            self._px(wl, 7, 10, 3, 36, (86, 66, 98))
+            self._px(wl, 6, 12, 5, 2, COL_GOLD)
+            pygame.draw.circle(wl, COL_PURPLE, (8, 8 - fi), 6 + fi)
+            pygame.draw.circle(wl, (230, 175, 255), (8, 8 - fi), 3)
+            pygame.draw.circle(wl, COL_WHITE, (8, 8 - fi), 1)
+            wl_frames[f"F{fi}"] = self._add_pixel_outline(wl, (12, 6, 22))
+        self.enemies["WARLOCK"] = self._flip_map(wl_frames)
 
-        # 4. Armored Oni (Võ Sĩ Quỷ Giáp Sắt — 54x56, chùy Kanabo khổng lồ)
-        oni = pygame.Surface((54, 56), pygame.SRCALPHA)
-        iron, iron_hi = (58, 66, 86), (118, 132, 162)
-        self._px(oni, 14, 16, 26, 26, iron)       # Giáp thân dày
-        self._px(oni, 16, 18, 22, 6, iron_hi)
-        self._px(oni, 12, 16, 8, 10, (148, 24, 46))  # Cầu vai đỏ
-        self._px(oni, 34, 16, 8, 10, (148, 24, 46))
-        self._px(oni, 16, 42, 8, 12, iron)
-        self._px(oni, 30, 42, 8, 12, (42, 48, 66))
-        self._px(oni, 19, 6, 16, 12, (132, 28, 42))  # Mặt quỷ Oni
-        self._px(oni, 17, 1, 3, 7, COL_GOLD)         # Sừng
-        self._px(oni, 34, 1, 3, 7, COL_GOLD)
-        self._px(oni, 21, 10, 3, 2, COL_GOLD)
-        self._px(oni, 30, 10, 3, 2, COL_GOLD)
-        # Chùy gai Kanabo khổng lồ
-        self._px(oni, 3, 12, 9, 34, (42, 46, 58))
-        for sy in (15, 22, 29, 36):
-            self._px(oni, 1, sy, 13, 3, iron_hi)
-        self.enemies["ARMORED_ONI"] = self._flip_map({"F0": oni, "F1": oni})
+        # 4. Armored Oni (Võ Sĩ Quỷ Giáp Sắt O-Yoroi — 60x62, chùy Kanabo khổng lồ, 2 frame)
+        oni_frames = {}
+        iron_dk, iron, iron_hi = (38, 44, 62), (68, 78, 102), (146, 164, 196)
+        for fi in range(2):
+            oni = pygame.Surface((60, 62), pygame.SRCALPHA)
+            by = fi
+            # Giáp thân O-yoroi nhiều tầng nạm vàng đồng
+            self._px(oni, 16, 18 + by, 28, 28, iron_dk)
+            self._px(oni, 18, 20 + by, 24, 8, iron)
+            self._px(oni, 20, 21 + by, 20, 3, iron_hi)
+            for ty_o in (29, 34, 39):
+                self._px(oni, 17, ty_o + by, 26, 3, iron)
+                self._px(oni, 17, ty_o + by, 26, 1, COL_BRASS)
+            # Cầu vai đỏ sẫm viền vàng (Sode)
+            self._px(oni, 11, 18 + by, 9, 12, (152, 24, 46))
+            self._px(oni, 11, 18 + by, 9, 2, COL_GOLD)
+            self._px(oni, 40, 18 + by, 9, 12, (152, 24, 46))
+            self._px(oni, 40, 18 + by, 9, 2, COL_GOLD)
+            # Chân giáp nặng
+            self._px(oni, 18, 46, 9, 13, iron)
+            self._px(oni, 33, 46, 9, 13, iron_dk)
+            self._px(oni, 19, 47, 7, 2, iron_hi)
+            # Đầu quỷ Oni da đỏ + mũ sừng vàng cong + nanh trắng
+            self._px(oni, 21, 7 + by, 18, 13, (156, 30, 46))
+            self._px(oni, 22, 8 + by, 16, 4, (198, 46, 62))
+            pygame.draw.polygon(oni, COL_GOLD, [(21, 8 + by), (15, 1 + by), (24, 7 + by)])
+            pygame.draw.polygon(oni, COL_GOLD, [(39, 8 + by), (45, 1 + by), (36, 7 + by)])
+            self._px(oni, 23, 12 + by, 4, 2, COL_GOLD)
+            self._px(oni, 33, 12 + by, 4, 2, COL_GOLD)
+            self._px(oni, 25, 17 + by, 2, 3, COL_WHITE)
+            self._px(oni, 33, 17 + by, 2, 3, COL_WHITE)
+            # Chùy gai Kanabo khổng lồ
+            self._px(oni, 3, 10 + by, 10, 38, (40, 44, 58))
+            self._px(oni, 5, 11 + by, 3, 35, iron)
+            for sy in (14, 21, 28, 35):
+                self._px(oni, 1, sy + by, 14, 3, iron_hi)
+                self._px(oni, 2, sy + by, 2, 2, COL_WHITE)
+            oni_frames[f"F{fi}"] = self._add_pixel_outline(oni, (10, 8, 16))
+        self.enemies["ARMORED_ONI"] = self._flip_map(oni_frames)
 
-        # 5. Giant Demon Lord (Boss Cuối Màn Khổng Lồ — 156x184 pixel = ~1/3 màn hình 640x360!)
-        boss = pygame.Surface((156, 184), pygame.SRCALPHA)
-        b_dark, b_mid, b_red = (26, 12, 34), (66, 18, 48), (175, 22, 48)
-        # Áo giáp vai & thân Ma Vương đồ sộ
-        pygame.draw.polygon(boss, b_dark, [(24, 182), (16, 66), (52, 42), (104, 42), (140, 66), (132, 182)])
-        pygame.draw.polygon(boss, b_mid, [(36, 182), (32, 74), (78, 56), (124, 74), (120, 182)])
-        # Cầu vai sừng quỷ rực lửa dung nham
-        pygame.draw.polygon(boss, b_red, [(4, 78), (28, 44), (56, 66), (34, 102)])
-        pygame.draw.polygon(boss, b_red, [(152, 78), (128, 44), (100, 66), (122, 102)])
-        pygame.draw.polygon(boss, COL_GOLD, [(4, 78), (18, 48), (28, 60)], 2)
-        pygame.draw.polygon(boss, COL_GOLD, [(152, 78), (138, 48), (128, 60)], 2)
-        # Lõi dung nham trên ngực giáp
-        pygame.draw.polygon(boss, COL_ORANGE, [(64, 90), (78, 74), (92, 90), (78, 124)])
-        pygame.draw.polygon(boss, COL_GOLD, [(70, 92), (78, 82), (86, 92), (78, 112)])
-        # Đầu Ma Vương + cặp sừng đại đế khổng lồ
-        self._px(boss, 56, 22, 44, 38, (36, 14, 30))
-        pygame.draw.polygon(boss, COL_GOLD, [(58, 28), (22, 4), (48, 38)])
-        pygame.draw.polygon(boss, COL_GOLD, [(98, 28), (134, 4), (108, 38)])
-        pygame.draw.polygon(boss, b_red, [(68, 18), (78, 4), (88, 18)])
-        # 4 mắt quỷ rực đỏ & nanh vàng
-        self._px(boss, 62, 34, 10, 4, COL_DEMON_RED)
-        self._px(boss, 84, 34, 10, 4, COL_DEMON_RED)
-        self._px(boss, 65, 35, 4, 2, COL_GOLD)
-        self._px(boss, 87, 35, 4, 2, COL_GOLD)
-        self._px(boss, 66, 48, 24, 6, (18, 6, 14))
-        for fx in (68, 74, 80, 86):
-            self._px(boss, fx, 48, 3, 4, COL_WHITE)
-        # Hai nắm đấm móng vuốt khổng lồ
-        self._px(boss, 6, 112, 32, 36, (44, 18, 42))
-        self._px(boss, 118, 112, 32, 36, (44, 18, 42))
-        pygame.draw.rect(boss, COL_DEMON_RED, (6, 112, 32, 36), 2)
-        pygame.draw.rect(boss, COL_DEMON_RED, (118, 112, 32, 36), 2)
-        self.enemies["DEMON_LORD"] = {"F0": boss, "F0_L": boss, "F1": boss, "F1_L": boss}
+        # 5. Giant Demon Lord Kurogane (Boss Cuối Màn Khổng Lồ — 164x192 pixel, 2 frame thở lửa!)
+        boss_frames = {}
+        b_dark, b_mid, b_hi, b_red = (22, 10, 30), (58, 18, 46), (96, 36, 72), (186, 22, 48)
+        for fi in range(2):
+            boss = pygame.Surface((164, 192), pygame.SRCALPHA)
+            by = fi * 2
+            # Áo choàng rách đen-đỏ đồ sộ phía sau
+            pygame.draw.polygon(boss, (32, 8, 22), [(14, 190), (8, 78 + by), (156, 78 + by), (150, 190), (118, 176), (82, 190), (46, 176)])
+            # Áo giáp thân & vai Ma Vương nhiều tầng nạm vàng hoàng gia
+            pygame.draw.polygon(boss, b_dark, [(28, 188), (20, 70 + by), (56, 44 + by), (108, 44 + by), (144, 70 + by), (136, 188)])
+            pygame.draw.polygon(boss, b_mid, [(40, 186), (36, 78 + by), (82, 58 + by), (128, 78 + by), (124, 186)])
+            for py_b in (134, 152, 170):
+                pygame.draw.line(boss, COL_BRASS, (38, py_b + by), (126, py_b + by), 2)
+            # Cầu vai sừng quỷ rực lửa dung nham
+            pygame.draw.polygon(boss, b_red, [(4, 82 + by), (30, 44 + by), (60, 68 + by), (36, 108 + by)])
+            pygame.draw.polygon(boss, b_red, [(160, 82 + by), (134, 44 + by), (104, 68 + by), (128, 108 + by)])
+            pygame.draw.polygon(boss, COL_GOLD, [(4, 82 + by), (20, 48 + by), (32, 62 + by)], 2)
+            pygame.draw.polygon(boss, COL_GOLD, [(160, 82 + by), (144, 48 + by), (132, 62 + by)], 2)
+            # Lõi dung nham phập phồng trên ngực giáp
+            core_r = 4 * fi
+            pygame.draw.polygon(boss, COL_DEMON_RED, [(62 - core_r, 94 + by), (82, 72 - core_r + by), (102 + core_r, 94 + by), (82, 132 + core_r + by)])
+            pygame.draw.polygon(boss, COL_ORANGE, [(68, 94 + by), (82, 78 + by), (96, 94 + by), (82, 124 + by)])
+            pygame.draw.polygon(boss, COL_GOLD, [(74, 95 + by), (82, 85 + by), (90, 95 + by), (82, 114 + by)])
+            pygame.draw.circle(boss, COL_WHITE, (82, 97 + by), 4 + fi)
+            # Đầu Ma Vương + vương miện lửa + cặp sừng Đại Đế khổng lồ
+            self._px(boss, 58, 24 + by, 48, 40, (34, 12, 28))
+            self._px(boss, 62, 26 + by, 40, 8, b_hi)
+            pygame.draw.polygon(boss, COL_GOLD, [(60, 30 + by), (18, 2 + by), (48, 42 + by)])
+            pygame.draw.polygon(boss, COL_GOLD, [(104, 30 + by), (146, 2 + by), (116, 42 + by)])
+            pygame.draw.polygon(boss, COL_WHITE, [(22, 6 + by), (44, 24 + by), (36, 24 + by)])
+            pygame.draw.polygon(boss, COL_WHITE, [(142, 6 + by), (120, 24 + by), (128, 24 + by)])
+            pygame.draw.polygon(boss, COL_ORANGE if fi == 0 else COL_GOLD, [(70, 22 + by), (82, 4 + by), (94, 22 + by)])
+            # 4 mắt quỷ rực đỏ-vàng & hàm nanh sắc nhọn
+            self._px(boss, 64, 36 + by, 12, 4, COL_DEMON_RED)
+            self._px(boss, 88, 36 + by, 12, 4, COL_DEMON_RED)
+            self._px(boss, 68, 37 + by, 5, 2, COL_GOLD)
+            self._px(boss, 91, 37 + by, 5, 2, COL_GOLD)
+            self._px(boss, 68, 50 + by, 28, 8, (14, 4, 12))
+            for fx in (70, 76, 82, 88, 92):
+                self._px(boss, fx, 50 + by, 3, 5, COL_WHITE)
+            # Hai nắm đấm giáp sắt rực vân dung nham
+            for gx in (6, 122):
+                self._px(boss, gx, 114 + by, 36, 40, (42, 16, 40))
+                pygame.draw.rect(boss, COL_DEMON_RED, (gx, 114 + by, 36, 40), 2)
+                pygame.draw.line(boss, COL_GOLD, (gx + 6, 124 + by), (gx + 30, 124 + by), 2)
+                for cx_k in (gx + 4, gx + 14, gx + 24):
+                    self._px(boss, cx_k, 152 + by, 5, 6, COL_GOLD)
+            boss_frames[f"F{fi}"] = self._add_pixel_outline(boss, (10, 4, 12))
+        self.enemies["DEMON_LORD"] = {"F0": boss_frames["F0"], "F0_L": boss_frames["F0"], "F1": boss_frames["F1"], "F1_L": boss_frames["F1"]}
+
+        # 6. BOSS_BAMBOO (Stage 1 — "THỢ SĂN HUYẾT TRÚC": Ninja quỷ đội nón lá rách, khăn đỏ, song đao — 64x66)
+        bb_frames = {}
+        for fi in range(2):
+            bb = pygame.Surface((64, 66), pygame.SRCALPHA)
+            by = fi
+            # Khăn choàng đỏ bay dài phía sau
+            pygame.draw.polygon(bb, (175, 22, 42), [(32, 24 + by), (58, 18 - by), (62, 26), (40, 32 + by)])
+            pygame.draw.line(bb, COL_DEMON_RED, (34, 24 + by), (59, 20 - by), 2)
+            # Thân giáp ninja xanh rêu đậm + đai đỏ
+            self._px(bb, 22, 26 + by, 20, 22, (18, 38, 40))
+            self._px(bb, 24, 28 + by, 16, 8, (32, 68, 66))
+            self._px(bb, 22, 40 + by, 20, 4, (210, 32, 52))
+            self._px(bb, 23, 48, 7, 15, (14, 26, 30))
+            self._px(bb, 34, 48, 7, 15, (22, 42, 46))
+            # Nón lá rách rộng vành (Kasa) + mắt quỷ đỏ rực dưới bóng nón
+            self._px(bb, 25, 16 + by, 14, 10, (16, 18, 26))
+            self._px(bb, 26, 20 + by, 4, 2, COL_DEMON_RED)
+            self._px(bb, 33, 20 + by, 4, 2, COL_DEMON_RED)
+            pygame.draw.polygon(bb, (132, 102, 58), [(4, 18 + by), (32, 4 + by), (60, 18 + by), (52, 21 + by), (12, 21 + by)])
+            pygame.draw.polygon(bb, (182, 146, 84), [(10, 16 + by), (32, 6 + by), (54, 16 + by)], 2)
+            pygame.draw.line(bb, COL_DEMON_RED, (14, 19 + by), (50, 19 + by), 2)
+            # Song đao Huyết Trúc chéo sắc lẹm
+            pygame.draw.line(bb, COL_DEMON_RED, (22, 34 + by), (3, 18 - fi * 3), 4)
+            pygame.draw.line(bb, COL_WHITE, (21, 33 + by), (3, 18 - fi * 3), 1)
+            pygame.draw.line(bb, COL_CYAN, (24, 40 + by), (5, 50 + fi * 2), 3)
+            pygame.draw.line(bb, COL_WHITE, (23, 40 + by), (5, 50 + fi * 2), 1)
+            bb_frames[f"F{fi}"] = self._add_pixel_outline(bb, (10, 8, 16))
+        self.enemies["BOSS_BAMBOO"] = self._flip_map(bb_frames)
+
+        # 7. BOSS_MIST (Stage 2 — "QUỶ SƯ HUYỀN MỘNG": Pháp sư trùm áo choàng sương mù tím — 66x76)
+        bm_frames = {}
+        for fi in range(2):
+            bm = pygame.Surface((66, 76), pygame.SRCALPHA)
+            by = fi * 2
+            # Áo choàng sương mù tím nhiều lớp bồng bềnh
+            pygame.draw.polygon(bm, (46, 16, 82), [(33, 12 + by), (10, 70), (24, 64), (33, 72), (42, 64), (56, 70)])
+            pygame.draw.polygon(bm, (94, 34, 152), [(33, 18 + by), (18, 66), (48, 66)])
+            pygame.draw.polygon(bm, COL_BRASS, [(33, 18 + by), (18, 66), (48, 66)], 1)
+            # Mũ trùm huyền ảo + mặt nạ quỷ sương mắt tím-vàng
+            pygame.draw.polygon(bm, (26, 10, 48), [(33, 3 + by), (18, 24 + by), (48, 24 + by)])
+            self._px(bm, 24, 15 + by, 18, 11, (38, 18, 62))
+            self._px(bm, 26, 19 + by, 4, 2, COL_CYAN)
+            self._px(bm, 36, 19 + by, 4, 2, COL_CYAN)
+            pygame.draw.polygon(bm, COL_GOLD, [(24, 14 + by), (19, 6 + by), (27, 13 + by)])
+            pygame.draw.polygon(bm, COL_GOLD, [(42, 14 + by), (47, 6 + by), (39, 13 + by)])
+            # Đôi cầu sương ma pháp lơ lửng hai bên
+            for ox_m in (10, 56):
+                pygame.draw.circle(bm, COL_PURPLE, (ox_m, 34 - by), 7 + fi)
+                pygame.draw.circle(bm, COL_CYAN, (ox_m, 34 - by), 4)
+                pygame.draw.circle(bm, COL_WHITE, (ox_m, 34 - by), 2)
+            bm_frames[f"F{fi}"] = self._add_pixel_outline(bm, (14, 6, 26))
+        self.enemies["BOSS_MIST"] = self._flip_map(bm_frames)
+
+        # 8. BOSS_FLAME (Stage 3 — "HỎA TƯỚNG THIẾT GIÁP": Samurai giáp đỏ rực cầm đại đao lửa — 76x82)
+        bf_frames = {}
+        for fi in range(2):
+            bf = pygame.Surface((76, 82), pygame.SRCALPHA)
+            by = fi
+            # Áo giáp Samurai đỏ rực viền vàng hoàng gia
+            self._px(bf, 22, 24 + by, 32, 34, (148, 22, 36))
+            self._px(bf, 25, 26 + by, 26, 10, (214, 46, 42))
+            for ty_f in (38, 45, 52):
+                self._px(bf, 23, ty_f + by, 30, 3, (186, 32, 38))
+                self._px(bf, 23, ty_f + by, 30, 1, COL_GOLD)
+            # Cầu vai lớn (O-Sode) rực lửa
+            self._px(bf, 13, 24 + by, 11, 16, (176, 28, 38))
+            self._px(bf, 13, 24 + by, 11, 2, COL_GOLD)
+            self._px(bf, 52, 24 + by, 11, 16, (176, 28, 38))
+            self._px(bf, 52, 24 + by, 11, 2, COL_GOLD)
+            # Chân giáp
+            self._px(bf, 24, 58, 11, 20, (112, 18, 32))
+            self._px(bf, 41, 58, 11, 20, (86, 14, 26))
+            # Mũ Kabuto trăng khuyết vàng rực + mắt lửa
+            self._px(bf, 27, 10 + by, 22, 15, (92, 14, 24))
+            pygame.draw.polygon(bf, COL_GOLD, [(38, 12 + by), (20, 2 + by), (34, 13 + by)])
+            pygame.draw.polygon(bf, COL_GOLD, [(38, 12 + by), (56, 2 + by), (42, 13 + by)])
+            self._px(bf, 30, 17 + by, 5, 2, COL_ORANGE)
+            self._px(bf, 41, 17 + by, 5, 2, COL_ORANGE)
+            # Đại Đao Lửa khổng lồ
+            pygame.draw.line(bf, COL_ORANGE, (20, 44 + by), (3, 6 - fi * 2), 6)
+            pygame.draw.line(bf, COL_GOLD, (20, 44 + by), (3, 6 - fi * 2), 3)
+            pygame.draw.line(bf, COL_WHITE, (19, 43 + by), (4, 8 - fi * 2), 1)
+            self._px(bf, 17, 42 + by, 7, 4, COL_GOLD)
+            bf_frames[f"F{fi}"] = self._add_pixel_outline(bf, (14, 6, 12))
+        self.enemies["BOSS_FLAME"] = self._flip_map(bf_frames)
+
+        # 9. BOSS_ABYSS (Stage 4 — "HỘ VỆ LÔI QUỶ": Quỷ khổng lồ tím đen cầm chùy sét — 88x96)
+        ba_frames = {}
+        for fi in range(2):
+            ba = pygame.Surface((88, 96), pygame.SRCALPHA)
+            by = fi * 2
+            # Thân hình khổng lồ tím đen nứt vân sét cyan-tím
+            pygame.draw.polygon(ba, (26, 12, 48), [(20, 92), (14, 34 + by), (44, 22 + by), (74, 34 + by), (68, 92)])
+            pygame.draw.polygon(ba, (56, 22, 98), [(26, 88), (24, 38 + by), (44, 30 + by), (64, 38 + by), (62, 88)])
+            pygame.draw.lines(ba, COL_CYAN if fi == 0 else COL_PURPLE, False, [(34, 38 + by), (42, 54 + by), (36, 72 + by)], 2)
+            pygame.draw.lines(ba, COL_PURPLE if fi == 0 else COL_CYAN, False, [(54, 40 + by), (48, 56 + by), (56, 74 + by)], 2)
+            # Cầu vai gai lôi điện
+            pygame.draw.polygon(ba, (86, 26, 148), [(6, 44 + by), (22, 26 + by), (32, 42 + by), (18, 56 + by)])
+            pygame.draw.polygon(ba, (86, 26, 148), [(82, 44 + by), (66, 26 + by), (56, 42 + by), (70, 56 + by)])
+            # Đầu Lôi Quỷ + sừng sét cyan
+            self._px(ba, 31, 10 + by, 26, 20, (34, 14, 64))
+            pygame.draw.polygon(ba, COL_CYAN, [(32, 13 + by), (14, 2 + by), (28, 20 + by)])
+            pygame.draw.polygon(ba, COL_CYAN, [(56, 13 + by), (74, 2 + by), (60, 20 + by)])
+            self._px(ba, 35, 19 + by, 6, 3, COL_CYAN)
+            self._px(ba, 47, 19 + by, 6, 3, COL_CYAN)
+            # Chùy Sét khổng lồ bên tay trái
+            self._px(ba, 5, 16 + by, 13, 56, (32, 20, 58))
+            for sy_a in (20, 30, 40, 50, 60):
+                self._px(ba, 2, sy_a + by, 19, 3, COL_CYAN if (sy_a // 10 + fi) % 2 == 0 else COL_GOLD)
+            ba_frames[f"F{fi}"] = self._add_pixel_outline(ba, (10, 4, 22))
+        self.enemies["BOSS_ABYSS"] = self._flip_map(ba_frames)
 
 
 class DemonRealmBackground:
     """
-    Hậu cảnh Parallax Hi-Bit Pixel Art (640x360) chuẩn Ninja Gaiden: Ragebound:
-    - Bầu trời Ma Giới rực lửa đỏ cam / tím sẫm, Trăng Khuyết Huyết Nguyệt khổng lồ.
-    - Đền chùa Nhật Bản cổ kính bốc cháy xa xa, mái ngói kawara pixel lặp mượt & tàn lửa bay.
+    Hậu cảnh Parallax Hi-Bit Pixel Art (640x360) riêng biệt hoàn toàn cho cả 5 bản đồ:
+    - 5 Bầu trời & Mặt trăng riêng biệt (self.skies).
+    - 5 Cặp hậu cảnh Parallax 2 tầng cuộn mượt: tầng xa 0.20x (self.far_layers) & tầng gần 0.45x (self.mid_layers).
+    - 5 Dải sàn đấu riêng biệt (self.floor_tiles) kèm hiệu ứng sống (cỏ đung đưa, than hồng, dung nham, sét chân trời).
     """
 
     def __init__(self):
         self.skies = {
-            "BAMBOO_RAIN": self._build_sky((10, 18, 28), (22, 46, 56), (48, 28, 44)),
-            "MIST_VILLAGE": self._build_sky((14, 14, 34), (44, 32, 68), (94, 42, 62)),
-            "INFERNO": self._build_sky((20, 8, 30), (112, 18, 42), (225, 76, 30)),
-            "ABYSS": self._build_sky((14, 8, 32), (76, 18, 92), (176, 36, 78)),
-            "BLOOD_CITADEL": self._build_sky((18, 6, 18), (135, 14, 34), (242, 62, 34)),
+            "BAMBOO_RAIN": self._build_sky((8, 18, 28), (18, 44, 54), (36, 54, 58), "BAMBOO_RAIN"),
+            "MIST_VILLAGE": self._build_sky((14, 15, 34), (38, 34, 66), (78, 52, 74), "MIST_VILLAGE"),
+            "INFERNO": self._build_sky((20, 8, 28), (118, 22, 38), (230, 82, 28), "INFERNO"),
+            "ABYSS": self._build_sky((12, 6, 28), (64, 16, 94), (156, 30, 88), "ABYSS"),
+            "BLOOD_CITADEL": self._build_sky((16, 4, 14), (118, 10, 28), (208, 36, 32), "BLOOD_CITADEL"),
         }
-        self.far_pagodas = self._build_pagoda_layer()
-        self.bamboo_layer = self._build_bamboo_layer()
-        self.roof_tile = self._build_roof_tile_strip()
+        self.far_layers = {
+            "BAMBOO_RAIN": self._build_far_bamboo(),
+            "MIST_VILLAGE": self._build_far_mist_village(),
+            "INFERNO": self._build_far_inferno(),
+            "ABYSS": self._build_far_abyss(),
+            "BLOOD_CITADEL": self._build_far_blood_citadel(),
+        }
+        self.mid_layers = {
+            "BAMBOO_RAIN": self._build_mid_bamboo(),
+            "MIST_VILLAGE": self._build_mid_mist_village(),
+            "INFERNO": self._build_mid_inferno(),
+            "ABYSS": self._build_mid_abyss(),
+            "BLOOD_CITADEL": self._build_mid_blood_citadel(),
+        }
+        self.floor_tiles = {
+            "BAMBOO_RAIN": self._build_floor_bamboo(),
+            "MIST_VILLAGE": self._build_floor_mist_village(),
+            "INFERNO": self._build_floor_inferno(),
+            "ABYSS": self._build_floor_abyss(),
+            "BLOOD_CITADEL": self._build_floor_blood_citadel(),
+        }
+        # Pre-baked soft atmospheric overlays (giữ mượt tuyệt đối 60 FPS)
+        self._mist_light = self._build_soft_mist((128, 188, 208), 38, 62)
+        self._mist_heavy = self._build_soft_mist((152, 168, 212), 62, 82)
+        self._cloud_layers = {
+            "BAMBOO_RAIN": self._build_soft_clouds((28, 56, 68), (94, 148, 158)),
+            "MIST_VILLAGE": self._build_soft_clouds((42, 38, 76), (138, 126, 176)),
+            "INFERNO": self._build_soft_clouds((46, 18, 34), (242, 108, 46)),
+            "ABYSS": self._build_soft_clouds((34, 14, 62), (178, 64, 212)),
+            "BLOOD_CITADEL": self._build_soft_clouds((36, 10, 22), (218, 52, 68)),
+        }
+        self._god_rays = {
+            "BAMBOO_RAIN": self._build_god_rays((140, 232, 220), 22, angle_shift=95),
+            "MIST_VILLAGE": self._build_god_rays((212, 204, 245), 18, angle_shift=80),
+            "INFERNO": self._build_god_rays((255, 162, 64), 24, angle_shift=115),
+            "ABYSS": self._build_god_rays((198, 92, 255), 22, angle_shift=70),
+            "BLOOD_CITADEL": self._build_god_rays((255, 76, 86), 24, angle_shift=90),
+        }
+        self._horizon_glows = {
+            "BAMBOO_RAIN": self._build_horizon_glow((46, 138, 132), 42, 92),
+            "MIST_VILLAGE": self._build_horizon_glow((126, 112, 176), 46, 98),
+            "INFERNO": self._build_horizon_glow((255, 102, 32), 66, 115),
+            "ABYSS": self._build_horizon_glow((176, 48, 218), 58, 110),
+            "BLOOD_CITADEL": self._build_horizon_glow((220, 32, 48), 58, 110),
+        }
+        self._moon_pos = {
+            "BAMBOO_RAIN": (470, 86, (150, 230, 225), 76),
+            "MIST_VILLAGE": (485, 84, (200, 194, 242), 78),
+            "INFERNO": (470, 92, (255, 148, 56), 92),
+            "ABYSS": (320, 88, (205, 72, 255), 88),
+            "BLOOD_CITADEL": (320, 126, (255, 58, 72), 146),
+        }
+        self._vignettes = {
+            "BAMBOO_RAIN": self._build_vignette((6, 20, 26), 72),
+            "MIST_VILLAGE": self._build_vignette((14, 12, 30), 76),
+            "INFERNO": self._build_vignette((28, 8, 10), 82),
+            "ABYSS": self._build_vignette((16, 4, 28), 86),
+            "BLOOD_CITADEL": self._build_vignette((24, 4, 10), 88),
+        }
+        self._smoke_sprite = self._build_soft_orb(18, (34, 22, 32), 72)
+
         self.embers = [
             [random.uniform(0, PIXEL_W), random.uniform(20, PIXEL_H), random.uniform(-16, 12), -random.uniform(18, 52), random.choice((COL_ORANGE, COL_GOLD, COL_DEMON_RED))]
-            for _ in range(42)
+            for _ in range(44)
         ]
         self.raindrops = [
             [random.uniform(0, PIXEL_W), random.uniform(0, GROUND_Y), random.uniform(210.0, 310.0), random.randint(6, 12)]
             for _ in range(65)
         ]
+        self.rain_splashes = [
+            [random.uniform(0, PIXEL_W), random.uniform(0.0, 1.0)]
+            for _ in range(18)
+        ]
+        self.fireflies = [
+            [random.uniform(0, PIXEL_W), random.uniform(70, GROUND_Y - 12), random.uniform(-10, 10), random.uniform(0, math.tau), random.uniform(1.5, 3.2)]
+            for _ in range(26)
+        ]
+        self.leaves = [
+            [random.uniform(0, PIXEL_W), random.uniform(-20, GROUND_Y), random.uniform(-28, -12), random.uniform(18, 34), random.uniform(0, math.tau)]
+            for _ in range(18)
+        ]
+        self.sakura = [
+            [random.uniform(0, PIXEL_W), random.uniform(-20, GROUND_Y), random.uniform(-24, -10), random.uniform(14, 28), random.uniform(0, math.tau), random.choice(((255, 190, 212), (248, 152, 182), (255, 220, 232)))]
+            for _ in range(24)
+        ]
+        self.sky_lanterns = [
+            [random.uniform(20, PIXEL_W - 20), random.uniform(20, GROUND_Y - 50), random.uniform(5.0, 11.0), random.uniform(0, math.tau), random.uniform(0.75, 1.15)]
+            for _ in range(9)
+        ]
+        self.abyss_wisps = [
+            [random.uniform(0, PIXEL_W), random.uniform(40, GROUND_Y), random.uniform(14, 30), random.uniform(0, math.tau), random.choice(((205, 86, 255), (108, 232, 255), (255, 72, 168)))]
+            for _ in range(22)
+        ]
+        self.fg_bokeh = [
+            [random.uniform(0, PIXEL_W), random.uniform(30, GROUND_Y + 12), random.uniform(-22, -8), random.uniform(-10, 10), random.uniform(0, math.tau), random.randint(2, 4)]
+            for _ in range(14)
+        ]
+        self.smoke_puffs = [
+            [random.choice((110, 355, 550)) + random.uniform(-14, 14), random.uniform(70, 175), random.uniform(12, 24), random.randint(8, 16)]
+            for _ in range(18)
+        ]
+        self._abyss_bolt_t = 0.0
+        self._abyss_bolt_pts = []
 
     @staticmethod
-    def _build_bamboo_layer() -> pygame.Surface:
-        """Tầng silhouette rừng trúc đêm sương cho Màn 1 & Màn 2."""
-        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
-        for bx in range(18, PIXEL_W, 38):
-            lean = (bx % 3 - 1) * 5
-            col = (14, 34, 38, 210) if (bx // 38) % 2 == 0 else (20, 48, 52, 175)
-            pygame.draw.line(s, col, (bx, 220), (bx + lean, 22), 4)
-            for ny in range(50, 210, 32):
-                nx = bx + int(lean * (220 - ny) / 198.0)
-                pygame.draw.line(s, (34, 78, 78, 210), (nx - 3, ny), (nx + 3, ny), 1)
-                if (ny + bx) % 2 == 0:
-                    pygame.draw.line(s, (24, 62, 62, 195), (nx, ny), (nx + 12, ny - 6), 2)
+    def _build_soft_orb(radius: int, color: tuple, max_alpha: int) -> pygame.Surface:
+        s = pygame.Surface((radius * 2 + 2, radius * 2 + 2), pygame.SRCALPHA)
+        cx = cy = radius + 1
+        steps = max(4, radius // 2)
+        for i in range(steps, 0, -1):
+            frac = i / float(steps)
+            r = max(1, int(radius * frac))
+            a = int(max_alpha * ((1.0 - frac * 0.85) ** 1.6))
+            pygame.draw.circle(s, (*color, max(2, min(255, a))), (cx, cy), r)
         return s
 
     @staticmethod
-    def _build_sky(c_top: tuple, c_mid: tuple, c_bot: tuple) -> pygame.Surface:
+    def _build_soft_mist(color: tuple, max_alpha: int, height: int) -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, height), pygame.SRCALPHA)
+        for y in range(height):
+            u = y / float(max(1, height - 1))
+            # Mềm ở mép trên & dưới, dày dịu ở giữa-dưới
+            a = int(max_alpha * math.sin(u * math.pi) ** 1.35)
+            pygame.draw.line(s, (*color, a), (0, y), (PIXEL_W, y))
+        return s
+
+    @staticmethod
+    def _build_horizon_glow(color: tuple, max_alpha: int, height: int) -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, height), pygame.SRCALPHA)
+        for y in range(height):
+            u = y / float(max(1, height - 1))
+            a = int(max_alpha * (u ** 2.1))
+            pygame.draw.line(s, (*color, a), (0, y), (PIXEL_W, y))
+        return s
+
+    @staticmethod
+    def _build_soft_clouds(col_dark: tuple, col_rim: tuple) -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, 130), pygame.SRCALPHA)
+        rng = random.Random(7331)
+        for _ in range(14):
+            cx = rng.randint(10, PIXEL_W - 10)
+            cy = rng.randint(24, 96)
+            rw = rng.randint(36, 78)
+            rh = rng.randint(10, 20)
+            for layer in range(3):
+                shrink = layer * 5
+                a = 24 + layer * 18
+                pygame.draw.ellipse(s, (*col_dark, a), (cx - rw + shrink, cy - rh + shrink // 2, (rw - shrink) * 2, (rh - shrink // 2) * 2))
+            pygame.draw.ellipse(s, (*col_rim, 34), (cx - rw + 8, cy + rh // 3, (rw - 8) * 2, max(4, rh // 2)))
+        return s
+
+    @staticmethod
+    def _build_god_rays(color: tuple, alpha: int, angle_shift: int = 90) -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, GROUND_Y), pygame.SRCALPHA)
+        for bx, bw in ((85, 42), (245, 58), (430, 48), (560, 36)):
+            for pad, a_mul in ((12, 0.35), (4, 0.65), (0, 1.0)):
+                pts = [
+                    (bx - pad, 0),
+                    (bx + bw + pad, 0),
+                    (bx + bw - angle_shift + pad, GROUND_Y),
+                    (bx - angle_shift - pad, GROUND_Y),
+                ]
+                pygame.draw.polygon(s, (*color, max(2, int(alpha * a_mul))), pts)
+        return s
+
+    @staticmethod
+    def _build_vignette(color: tuple, max_alpha: int) -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, PIXEL_H), pygame.SRCALPHA)
+        # Viền tối mềm điện ảnh ở 4 cạnh giúp nhân vật & hiệu ứng nổi bật
+        edge_y = 48
+        for i in range(edge_y):
+            a = int(max_alpha * ((1.0 - i / float(edge_y)) ** 2.2))
+            pygame.draw.line(s, (*color, a), (0, i), (PIXEL_W, i))
+            pygame.draw.line(s, (*color, int(a * 0.72)), (0, PIXEL_H - 1 - i), (PIXEL_W, PIXEL_H - 1 - i))
+        edge_x = 64
+        for i in range(edge_x):
+            a = int(max_alpha * 0.85 * ((1.0 - i / float(edge_x)) ** 2.2))
+            pygame.draw.line(s, (*color, a), (i, 0), (i, PIXEL_H))
+            pygame.draw.line(s, (*color, a), (PIXEL_W - 1 - i, 0), (PIXEL_W - 1 - i, PIXEL_H))
+        return s
+
+    @staticmethod
+    def _build_sky(c_top: tuple, c_mid: tuple, c_bot: tuple, theme: str) -> pygame.Surface:
         bg = pygame.Surface((PIXEL_W, PIXEL_H))
-        # Dải màu pixel rời rạc (banded retro gradient) cho chất 16-bit/Hi-Bit cực sắc
-        bands = 28
+        # Dải chuyển màu siêu mượt 180 mức (không còn vạch bậc thang cứng)
+        bands = 180
         bh = PIXEL_H / float(bands)
         for i in range(bands):
             u = i / float(bands - 1)
@@ -2760,62 +3531,300 @@ class DemonRealmBackground:
                 col = tuple(int(c_mid[j] + (c_bot[j] - c_mid[j]) * k) for j in range(3))
             pygame.draw.rect(bg, col, (0, int(i * bh), PIXEL_W, int(bh) + 2))
 
-        # Trăng khuyết khổng lồ (Giant Crescent Moon) phát sáng huyền bí
-        mx, my = 470, 96
-        pygame.draw.circle(bg, (165, 36, 56), (mx, my), 68)
-        pygame.draw.circle(bg, (255, 224, 196), (mx, my), 54)
-        # Cắt mặt trăng thành trăng khuyết sắc nét bằng màu trời nền
-        pygame.draw.circle(bg, c_top, (mx - 22, my - 10), 48)
-        # Mây bão pixel cắt ngang trời
-        for cx, cy, cw, ch in ((40, 62, 160, 14), (260, 44, 190, 12), (380, 126, 220, 16), (90, 146, 180, 14)):
-            pygame.draw.rect(bg, (26, 12, 34), (cx, cy, cw, ch))
-            pygame.draw.rect(bg, (145, 34, 52), (cx + 4, cy + ch - 2, cw - 8, 2))
+        # Sao đêm lấp lánh dịu ở tầng trời cao
+        star_rng = random.Random(hash(theme) & 0xFFFF)
+        star_col = (210, 238, 245) if theme in ("BAMBOO_RAIN", "MIST_VILLAGE") else ((255, 224, 182) if theme == "INFERNO" else (238, 198, 255))
+        for _ in range(42):
+            sx = star_rng.randint(8, PIXEL_W - 8)
+            sy = star_rng.randint(6, 130)
+            rad = 1 if star_rng.random() < 0.78 else 2
+            bg.set_at((sx, sy), star_col)
+            if rad == 2:
+                _PixelGlow.circle(bg, sx, sy, 4, star_col, 0.35)
+
+        if theme == "BAMBOO_RAIN":
+            # Trăng tròn trắng ngà với quầng sáng mềm đa lớp
+            mx, my = 470, 86
+            _PixelGlow.circle(bg, mx, my, 82, (118, 196, 198), 0.72)
+            pygame.draw.circle(bg, (238, 246, 238), (mx, my), 38)
+            pygame.draw.circle(bg, (214, 224, 218), (mx - 10, my - 8), 8)
+            pygame.draw.circle(bg, (220, 228, 222), (mx + 12, my + 9), 6)
+        elif theme == "MIST_VILLAGE":
+            # Trăng bạc mờ sương với quầng ánh lam-tím êm dịu
+            mx, my = 485, 84
+            _PixelGlow.circle(bg, mx, my, 84, (168, 158, 226), 0.78)
+            pygame.draw.circle(bg, (236, 234, 226), (mx, my), 32)
+            pygame.draw.circle(bg, (212, 208, 216), (mx - 7, my + 6), 6)
+        elif theme == "INFERNO":
+            # Trăng cam rực cháy giữa bầu trời bão lửa
+            mx, my = 470, 92
+            _PixelGlow.circle(bg, mx, my, 102, (255, 112, 38), 0.92)
+            pygame.draw.circle(bg, (255, 168, 62), (mx, my), 48)
+            pygame.draw.circle(bg, (255, 232, 162), (mx, my), 36)
+        elif theme == "ABYSS":
+            # Nhật thực Ma Giới viền tím-đỏ phát sáng mềm
+            mx, my = 320, 88
+            _PixelGlow.circle(bg, mx, my, 96, (192, 54, 240), 0.95)
+            pygame.draw.circle(bg, (232, 86, 212), (mx, my), 45)
+            pygame.draw.circle(bg, (18, 8, 32), (mx, my), 39)
+        else:  # BLOOD_CITADEL
+            # Mặt trăng máu đỏ khổng lồ với hào quang huyết sắc rực rỡ
+            mx, my = 320, 126
+            _PixelGlow.circle(bg, mx, my, 152, (218, 26, 44), 0.95)
+            pygame.draw.circle(bg, (216, 28, 44), (mx, my), 94)
+            pygame.draw.circle(bg, (246, 56, 62), (mx, my), 84)
+            pygame.draw.circle(bg, (176, 20, 36), (mx - 28, my - 18), 22)
+            pygame.draw.circle(bg, (158, 16, 32), (mx + 34, my + 12), 18)
+            pygame.draw.circle(bg, (182, 24, 40), (mx + 12, my - 38), 14)
         return bg
 
+    # --- 5 TẦNG HẬU CẢNH XA (FAR LAYERS — 0.20x PARALLAX) ---
     @staticmethod
-    def _build_pagoda_layer() -> pygame.Surface:
-        """Tầng silhouette chùa cổ Nhật Bản & núi Ma Giới cuộn Parallax."""
-        w = 640
-        s = pygame.Surface((w, 220), pygame.SRCALPHA)
-        # Dãy núi răng cưa xa
-        pts = [(0, 220), (0, 155), (75, 110), (145, 148), (235, 92), (320, 142), (425, 86), (515, 138), (595, 106), (640, 140), (640, 220)]
-        pygame.draw.polygon(s, (26, 11, 32, 235), pts)
-        # Các tháp chùa 3 tầng cổ kính cháy rực ánh lửa ở chân trời
-        for px in (110, 355, 550):
-            base_y = 188
-            for tier in range(3):
-                tw = 54 - tier * 12
-                ty = base_y - tier * 26
-                pygame.draw.rect(s, (16, 8, 22, 250), (px - tw // 2, ty - 18, tw, 20))
-                # Mái cong pagoda
-                pygame.draw.polygon(s, (12, 6, 18, 255), [(px - tw // 2 - 12, ty - 14), (px + tw // 2 + 12, ty - 14), (px + tw // 2 + 4, ty - 22), (px - tw // 2 - 4, ty - 22)])
-                pygame.draw.line(s, (255, 96, 36, 190), (px - tw // 2 - 10, ty - 14), (px + tw // 2 + 10, ty - 14), 1)
-                # Ô cửa sổ rực lửa
-                pygame.draw.rect(s, (255, 125, 40, 230), (px - 4, ty - 11, 8, 8))
-            pygame.draw.line(s, (255, 196, 68, 220), (px, base_y - 78), (px, base_y - 96), 2)
+    def _build_far_bamboo() -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        pts = [(0, 220), (0, 150), (95, 118), (195, 146), (315, 108), (440, 144), (560, 114), (640, 140), (640, 220)]
+        pygame.draw.polygon(s, (16, 38, 46, 215), pts)
+        for bx in range(10, PIXEL_W, 26):
+            lean = ((bx // 26) % 3 - 1) * 4
+            pygame.draw.line(s, (22, 54, 60, 160), (bx, 220), (bx + lean, 36), 3)
+            for ny in range(62, 210, 36):
+                nx = bx + int(lean * (220 - ny) / 184.0)
+                pygame.draw.line(s, (46, 92, 96, 150), (nx - 2, ny), (nx + 2, ny), 1)
         return s
 
     @staticmethod
-    def _build_roof_tile_strip() -> pygame.Surface:
-        """Dải gạch mái ngói Nhật Bản (Kawara Tiles) sắc nét ở độ phân giải 640x360."""
+    def _build_far_mist_village() -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        pts = [(0, 220), (0, 162), (110, 126), (240, 152), (370, 118), (510, 150), (640, 130), (640, 220)]
+        pygame.draw.polygon(s, (26, 24, 48, 220), pts)
+        # Cổng Torii đổ nát & đèn lồng mờ xa trong sương
+        for tx in (145, 485):
+            pygame.draw.rect(s, (42, 20, 34, 210), (tx - 24, 136, 6, 74))
+            pygame.draw.rect(s, (42, 20, 34, 210), (tx + 18, 144, 6, 66))
+            pygame.draw.polygon(s, (56, 22, 36, 225), [(tx - 36, 132), (tx + 28, 138), (tx + 24, 144), (tx - 32, 139)])
+            pygame.draw.line(s, (145, 58, 66, 180), (tx - 26, 150), (tx + 22, 154), 2)
+        for lx, ly in ((90, 166), (260, 160), (410, 168), (580, 158)):
+            pygame.draw.circle(s, (255, 198, 102, 110), (lx, ly), 9)
+            pygame.draw.rect(s, (255, 224, 148, 220), (lx - 2, ly - 3, 4, 6))
+        return s
+
+    @staticmethod
+    def _build_far_inferno() -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        pts = [(0, 220), (0, 155), (75, 106), (150, 148), (245, 88), (335, 142), (435, 84), (525, 136), (600, 102), (640, 138), (640, 220)]
+        pygame.draw.polygon(s, (34, 12, 28, 235), pts)
+        # Đường chân trời rực lửa xa
+        for hx in range(0, PIXEL_W, 16):
+            pygame.draw.rect(s, (165, 42, 22, 95), (hx, 192, 14, 28))
+        return s
+
+    @staticmethod
+    def _build_far_abyss() -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        pts = [(0, 220), (0, 164), (120, 128), (240, 162), (320, 140), (410, 160), (540, 120), (640, 156), (640, 220)]
+        pygame.draw.polygon(s, (24, 10, 44, 235), pts)
+        # Cánh Cổng Địa Ngục Ma Giới khổng lồ phát sáng tím ở chân trời
+        gx = 320
+        pygame.draw.rect(s, (18, 8, 34, 245), (gx - 54, 72, 16, 142))
+        pygame.draw.rect(s, (18, 8, 34, 245), (gx + 38, 72, 16, 142))
+        pygame.draw.polygon(s, (28, 10, 48, 250), [(gx - 74, 72), (gx + 74, 72), (gx + 58, 56), (gx - 58, 56)])
+        pygame.draw.rect(s, (158, 44, 215, 135), (gx - 38, 76, 76, 134))
+        pygame.draw.rect(s, (235, 118, 255, 165), (gx - 22, 90, 44, 120))
+        # Trụ đá cổ lơ lửng xa
+        for rx, ry, rw, rh in ((78, 76, 18, 52), (175, 58, 14, 44), (470, 62, 16, 48), (568, 82, 20, 54)):
+            pygame.draw.rect(s, (30, 14, 54, 225), (rx, ry, rw, rh))
+            pygame.draw.line(s, (195, 76, 255, 195), (rx + rw // 2, ry + 8), (rx + rw // 2, ry + rh - 8), 2)
+        return s
+
+    @staticmethod
+    def _build_far_blood_citadel() -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        # Vòm cung điện Huyết Thành & Bóng Ngai Vàng Xương Trắng đối xứng ngay dưới Trăng Máu
+        pygame.draw.rect(s, (20, 6, 16, 230), (0, 178, PIXEL_W, 42))
+        cx = 320
+        # Ngai vàng xương trắng khổng lồ ở chính giữa
+        pygame.draw.polygon(s, (28, 8, 20, 245), [(cx - 52, 214), (cx - 42, 112), (cx - 18, 128), (cx, 84), (cx + 18, 128), (cx + 42, 112), (cx + 52, 214)])
+        pygame.draw.line(s, (215, 188, 172, 190), (cx, 88), (cx, 170), 2)
+        pygame.draw.line(s, (215, 188, 172, 170), (cx - 38, 116), (cx - 24, 176), 2)
+        pygame.draw.line(s, (215, 188, 172, 170), (cx + 38, 116), (cx + 24, 176), 2)
+        # Cổng vòm đối xứng hai bên
+        for ax in (95, 205, 435, 545):
+            pygame.draw.rect(s, (24, 8, 18, 235), (ax - 14, 70, 28, 144))
+            pygame.draw.rect(s, (168, 28, 42, 155), (ax - 6, 86, 12, 92))
+        return s
+
+    # --- 5 TẦNG HẬU CẢNH GẦN (MID LAYERS — 0.45x PARALLAX) ---
+    @staticmethod
+    def _build_mid_bamboo() -> pygame.Surface:
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        for bx in range(16, PIXEL_W, 38):
+            lean = ((bx // 38) % 3 - 1) * 6
+            col = (10, 28, 32, 235) if (bx // 38) % 2 == 0 else (16, 42, 46, 210)
+            pygame.draw.line(s, col, (bx, 220), (bx + lean, 12), 5)
+            for ny in range(40, 212, 30):
+                nx = bx + int(lean * (220 - ny) / 208.0)
+                pygame.draw.line(s, (42, 96, 94, 220), (nx - 3, ny), (nx + 3, ny), 1)
+                if (ny + bx) % 2 == 0:
+                    pygame.draw.line(s, (24, 68, 66, 210), (nx, ny), (nx + 14, ny - 7), 2)
+                    pygame.draw.line(s, (18, 54, 52, 200), (nx, ny + 4), (nx - 11, ny - 3), 2)
+        return s
+
+    @staticmethod
+    def _build_mid_mist_village() -> pygame.Surface:
+        """Các mái nhà gỗ Nhật cổ (Machiya) có ô cửa sổ vàng ấm áp & đèn lồng treo."""
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        houses = [(58, 112, 74), (195, 98, 66), (345, 126, 82), (508, 110, 72)]
+        for hx, hw, hh in houses:
+            hy = 216 - hh
+            # Thân nhà gỗ tối
+            pygame.draw.rect(s, (18, 16, 30, 245), (hx - hw // 2, hy, hw, hh))
+            # Mái ngói Machiya 2 tầng
+            pygame.draw.polygon(s, (12, 12, 24, 255), [(hx - hw // 2 - 14, hy + 6), (hx + hw // 2 + 14, hy + 6), (hx + hw // 2 + 2, hy - 14), (hx - hw // 2 - 2, hy - 14)])
+            pygame.draw.line(s, (96, 114, 146, 190), (hx - hw // 2 - 12, hy + 6), (hx + hw // 2 + 12, hy + 6), 1)
+            # Các ô cửa sổ giấy shoji phát sáng vàng ấm áp
+            for wx_off in (-hw // 4, hw // 4 - 14):
+                pygame.draw.rect(s, (248, 194, 88, 225), (hx + wx_off, hy + 20, 16, 18))
+                pygame.draw.line(s, (56, 36, 24, 220), (hx + wx_off + 8, hy + 20), (hx + wx_off + 8, hy + 38), 1)
+                pygame.draw.line(s, (56, 36, 24, 220), (hx + wx_off, hy + 29), (hx + wx_off + 16, hy + 29), 1)
+            # Đèn lồng đỏ treo dưới mái hiên
+            lx, ly = hx + hw // 2 + 6, hy + 14
+            pygame.draw.circle(s, (255, 112, 54, 95), (lx, ly), 8)
+            pygame.draw.rect(s, (238, 68, 48, 240), (lx - 2, ly - 3, 5, 7))
+        return s
+
+    @staticmethod
+    def _build_mid_inferno() -> pygame.Surface:
+        """Dãy tháp chùa Pagoda 3 tầng bốc cháy rực lửa."""
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        for px in (110, 355, 550):
+            base_y = 204
+            for tier in range(3):
+                tw = 58 - tier * 12
+                ty = base_y - tier * 28
+                pygame.draw.rect(s, (16, 8, 22, 250), (px - tw // 2, ty - 20, tw, 22))
+                pygame.draw.polygon(s, (12, 6, 18, 255), [(px - tw // 2 - 14, ty - 15), (px + tw // 2 + 14, ty - 15), (px + tw // 2 + 4, ty - 24), (px - tw // 2 - 4, ty - 24)])
+                pygame.draw.line(s, (255, 108, 36, 225), (px - tw // 2 - 12, ty - 15), (px + tw // 2 + 12, ty - 15), 2)
+                pygame.draw.rect(s, (255, 142, 44, 240), (px - 5, ty - 12, 10, 9))
+            pygame.draw.line(s, (255, 206, 78, 235), (px, base_y - 84), (px, base_y - 104), 2)
+        return s
+
+    @staticmethod
+    def _build_mid_abyss() -> pygame.Surface:
+        """Các trụ đá cổ khổng lồ lơ lửng với cổ tự tím phát sáng."""
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        for px, py, pw, ph in ((65, 52, 30, 126), (215, 76, 24, 92), (420, 44, 32, 134), (565, 70, 26, 102)):
+            pygame.draw.polygon(s, (20, 10, 38, 245), [(px, py), (px + pw, py + 6), (px + pw - 3, py + ph), (px + 4, py + ph - 8)])
+            pygame.draw.rect(s, (38, 18, 66, 235), (px + 3, py + 4, pw - 8, ph - 14), 1)
+            for ry in range(py + 18, py + ph - 20, 22):
+                pygame.draw.rect(s, (215, 76, 255, 225), (px + pw // 2 - 3, ry, 6, 8))
+        return s
+
+    @staticmethod
+    def _build_mid_blood_citadel() -> pygame.Surface:
+        """Cột đá khổng lồ đối xứng & cờ gia tộc rách đỏ thẫm trong Đại Sảnh Ma Vương."""
+        s = pygame.Surface((PIXEL_W, 220), pygame.SRCALPHA)
+        for px in (48, 198, 442, 592):
+            pygame.draw.rect(s, (16, 6, 14, 250), (px - 18, 0, 36, 218))
+            pygame.draw.rect(s, (54, 20, 30, 240), (px - 14, 0, 6, 218))
+            pygame.draw.rect(s, (198, 156, 62, 220), (px - 20, 188, 40, 6))
+            pygame.draw.rect(s, (198, 156, 62, 220), (px - 20, 34, 40, 5))
+            # Cờ đỏ rách treo dọc cột
+            pygame.draw.polygon(s, (148, 18, 34, 230), [(px - 9, 42), (px + 9, 42), (px + 9, 132), (px + 1, 118), (px - 9, 136)])
+            pygame.draw.line(s, (228, 182, 72, 200), (px - 6, 46), (px - 6, 118), 1)
+        return s
+
+    # --- 5 DẢI SÀN ĐẤU RIÊNG BIỆT (FLOOR TILES — 64px TILEABLE) ---
+    @staticmethod
+    def _build_floor_bamboo() -> pygame.Surface:
+        """Màn 1 (BAMBOO_RAIN): Đất rêu ẩm pha đá cuội xanh sẫm & vũng nước bóng."""
         w, h = 64, PIXEL_H - GROUND_Y
         s = pygame.Surface((w, h))
-        s.fill((18, 16, 28))
-        # Viền sống mái trên cùng phản chiếu ánh lửa đỏ-xanh
-        pygame.draw.rect(s, (66, 72, 98), (0, 0, w, 4))
-        pygame.draw.rect(s, (255, 86, 46), (0, 0, w, 1))
-        # Hàng ngói ống Nhật Bản lặp đều
+        s.fill((16, 28, 26))
+        pygame.draw.rect(s, (34, 78, 58), (0, 0, w, 4))
+        pygame.draw.rect(s, (62, 132, 92), (0, 0, w, 2))
+        # Vệt nước bóng ẩm mặt đất
+        pygame.draw.rect(s, (78, 168, 178), (12, 1, 18, 2))
+        pygame.draw.rect(s, (78, 168, 178), (44, 2, 14, 1))
+        # Đá cuội xanh sẫm & rêu
+        for rx, ry, rw, rh, col in ((4, 8, 14, 8, (26, 48, 46)), (24, 10, 18, 9, (22, 42, 42)), (48, 7, 14, 8, (30, 56, 50)), (10, 22, 20, 10, (20, 36, 36)), (38, 24, 18, 9, (24, 44, 44))):
+            pygame.draw.ellipse(s, col, (rx, ry, rw, rh))
+            pygame.draw.line(s, (48, 92, 76), (rx + 3, ry + 1), (rx + rw - 4, ry + 1), 1)
+        return s
+
+    @staticmethod
+    def _build_floor_mist_village() -> pygame.Surface:
+        """Màn 2 (MIST_VILLAGE): Đường lát đá cuội xám cổ kính có bậc thềm gỗ & rãnh nước mưa."""
+        w, h = 64, PIXEL_H - GROUND_Y
+        s = pygame.Surface((w, h))
+        s.fill((28, 30, 40))
+        # Rãnh nước mưa bóng mờ & bậc thềm gỗ trên cùng
+        pygame.draw.rect(s, (74, 54, 42), (0, 0, w, 5))
+        pygame.draw.rect(s, (118, 86, 62), (0, 0, w, 2))
+        pygame.draw.rect(s, (72, 118, 142), (0, 5, w, 2))
+        # Đá lát cổ kính xen kẽ
+        for row_i, ty in enumerate(range(9, h, 11)):
+            off = 8 if row_i % 2 == 1 else 0
+            for tx in range(-8, w + 8, 16):
+                pygame.draw.rect(s, (48, 52, 66), (tx + off + 1, ty, 14, 9))
+                pygame.draw.line(s, (78, 84, 104), (tx + off + 2, ty + 1), (tx + off + 13, ty + 1), 1)
+        return s
+
+    @staticmethod
+    def _build_floor_inferno() -> pygame.Surface:
+        """Màn 3 (INFERNO): Mái ngói kawara cong Nhật Bản với vệt than hồng phát sáng rực dọc mép ngói."""
+        w, h = 64, PIXEL_H - GROUND_Y
+        s = pygame.Surface((w, h))
+        s.fill((18, 14, 24))
+        pygame.draw.rect(s, (68, 66, 92), (0, 0, w, 4))
+        pygame.draw.rect(s, (255, 102, 38), (0, 0, w, 2))
         for tx in range(0, w, 16):
-            pygame.draw.rect(s, (34, 36, 54), (tx + 1, 5, 14, 10))
-            pygame.draw.rect(s, (56, 60, 86), (tx + 2, 6, 12, 3))
-            pygame.draw.circle(s, (88, 92, 122), (tx + 8, 12), 4)
-            pygame.draw.circle(s, (24, 24, 38), (tx + 8, 12), 2)
-        # Tường gỗ & gạch đá mái đền phía dưới
+            pygame.draw.rect(s, (34, 34, 52), (tx + 1, 5, 14, 10))
+            pygame.draw.rect(s, (58, 58, 84), (tx + 2, 6, 12, 3))
+            pygame.draw.circle(s, (88, 88, 118), (tx + 8, 12), 4)
+            pygame.draw.circle(s, (24, 22, 36), (tx + 8, 12), 2)
+            # Vệt than hồng dọc mép ngói
+            pygame.draw.rect(s, (255, 146, 48), (tx + 3, 2, 6, 2))
         for ty in range(20, h, 10):
-            pygame.draw.line(s, (28, 24, 42), (0, ty), (w, ty), 1)
+            pygame.draw.line(s, (28, 22, 38), (0, ty), (w, ty), 1)
             off = 8 if (ty // 10) % 2 == 0 else 0
             for tx in range(off, w, 16):
-                pygame.draw.line(s, (28, 24, 42), (tx, ty), (tx, ty + 10), 1)
+                pygame.draw.line(s, (28, 22, 38), (tx, ty), (tx, ty + 10), 1)
+        return s
+
+    @staticmethod
+    def _build_floor_abyss() -> pygame.Surface:
+        """Màn 4 (ABYSS): Đá đen obsidian nứt nẻ với các khe dung nham tím-đỏ."""
+        w, h = 64, PIXEL_H - GROUND_Y
+        s = pygame.Surface((w, h))
+        s.fill((14, 8, 24))
+        pygame.draw.rect(s, (42, 22, 68), (0, 0, w, 4))
+        pygame.draw.rect(s, (186, 52, 228), (0, 0, w, 1))
+        # Khối obsidian sắc cạnh
+        for bx, by, bw, bh in ((2, 6, 28, 16), (34, 6, 28, 16), (14, 26, 36, 18)):
+            pygame.draw.rect(s, (26, 14, 42), (bx, by, bw, bh))
+            pygame.draw.rect(s, (48, 26, 76), (bx, by, bw, 2))
+        # Khe nứt dung nham tím-đỏ
+        pygame.draw.lines(s, (220, 48, 118), False, [(10, 4), (16, 16), (12, 30), (22, 46)], 2)
+        pygame.draw.lines(s, (255, 118, 215), False, [(46, 4), (40, 18), (48, 34), (42, 50)], 2)
+        return s
+
+    @staticmethod
+    def _build_floor_blood_citadel() -> pygame.Surface:
+        """Màn 5 (BLOOD_CITADEL): Sàn đá cẩm thạch đen-đỏ nạm viền vàng đồng & thảm đỏ rách nát."""
+        w, h = 64, PIXEL_H - GROUND_Y
+        s = pygame.Surface((w, h))
+        s.fill((18, 8, 14))
+        # Thảm đỏ hoàng gia rách nát + viền vàng đồng trên mặt sàn
+        pygame.draw.rect(s, (152, 18, 32), (0, 0, w, 5))
+        pygame.draw.rect(s, (218, 178, 68), (0, 0, w, 1))
+        pygame.draw.rect(s, (218, 178, 68), (0, 5, w, 1))
+        # Mảng rách trên thảm
+        pygame.draw.polygon(s, (24, 10, 18), [(26, 2), (34, 2), (31, 5)])
+        # Đá cẩm thạch đen-đỏ nạm chỉ vàng đồng
+        for tx in range(0, w, 32):
+            pygame.draw.rect(s, (30, 12, 20), (tx + 1, 8, 30, 20))
+            pygame.draw.rect(s, (124, 92, 42), (tx + 1, 8, 30, 20), 1)
+            pygame.draw.line(s, (86, 20, 34), (tx + 4, 12), (tx + 24, 24), 1)
         return s
 
     def update(self, dt: float):
@@ -2831,41 +3840,236 @@ class DemonRealmBackground:
             if rd[1] > GROUND_Y:
                 rd[0] = random.uniform(0, PIXEL_W + 40)
                 rd[1] = random.uniform(-30, -4)
+        for rs in self.rain_splashes:
+            rs[1] += dt * 2.4
+            if rs[1] >= 1.0:
+                rs[0] = random.uniform(10, PIXEL_W - 10)
+                rs[1] = 0.0
+        for ff in self.fireflies:
+            ff[3] += ff[4] * dt
+            ff[0] = (ff[0] + (ff[2] + math.cos(ff[3]) * 12.0) * dt) % PIXEL_W
+            ff[1] = max(60.0, min(GROUND_Y - 10.0, ff[1] + math.sin(ff[3] * 1.3) * 14.0 * dt))
+        for lf in self.leaves:
+            lf[4] += dt * 2.6
+            lf[0] += (lf[2] + math.sin(lf[4]) * 14.0) * dt
+            lf[1] += lf[3] * dt
+            if lf[1] > GROUND_Y + 8 or lf[0] < -16:
+                lf[0] = random.uniform(40, PIXEL_W + 40)
+                lf[1] = random.uniform(-20, -4)
+        for sk in self.sakura:
+            sk[4] += dt * 2.2
+            sk[0] += (sk[2] + math.sin(sk[4]) * 16.0) * dt
+            sk[1] += sk[3] * dt
+            if sk[1] > GROUND_Y + 8 or sk[0] < -16:
+                sk[0] = random.uniform(40, PIXEL_W + 50)
+                sk[1] = random.uniform(-24, -4)
+        for lt in self.sky_lanterns:
+            lt[3] += dt * 1.4
+            lt[1] -= lt[2] * dt
+            lt[0] = (lt[0] + math.sin(lt[3]) * 5.0 * dt) % PIXEL_W
+            if lt[1] < -18:
+                lt[0] = random.uniform(20, PIXEL_W - 20)
+                lt[1] = float(GROUND_Y - random.uniform(12, 36))
+        for wp in self.abyss_wisps:
+            wp[3] += dt * 3.0
+            wp[1] -= wp[2] * dt
+            wp[0] = (wp[0] + math.sin(wp[3]) * 18.0 * dt) % PIXEL_W
+            if wp[1] < 12:
+                wp[0] = random.uniform(0, PIXEL_W)
+                wp[1] = float(GROUND_Y + random.uniform(0, 12))
+        for bk in self.fg_bokeh:
+            bk[4] += dt * 1.8
+            bk[0] = (bk[0] + (bk[2] + math.sin(bk[4]) * 8.0) * dt) % PIXEL_W
+            bk[1] = (bk[1] + (bk[3] + math.cos(bk[4]) * 5.0) * dt) % (GROUND_Y + 20)
+        for sp in self.smoke_puffs:
+            sp[1] -= sp[2] * dt
+            sp[0] += math.sin(sp[1] * 0.08) * 10.0 * dt
+            if sp[1] < 10:
+                sp[0] = random.choice((110, 355, 550)) + random.uniform(-14, 14)
+                sp[1] = random.uniform(155, 195)
+        self._abyss_bolt_t -= dt
+        if self._abyss_bolt_t <= 0:
+            self._abyss_bolt_t = random.uniform(1.6, 3.4)
+            bx = random.uniform(60, PIXEL_W - 60)
+            self._abyss_bolt_pts = _gen_lightning((bx, 18.0), (bx + random.uniform(-32, 32), float(GROUND_Y - 40)), segs=7, jitter=12.0)
 
     def draw(self, surface: pygame.Surface, theme: str, camera_x: float, anim_time: float):
         sky = self.skies.get(theme, self.skies["INFERNO"])
         surface.blit(sky, (0, 0))
 
-        # Cuộn Parallax tầng đền chùa / rừng trúc (tốc độ 0.25x camera)
-        px = -int(camera_x * 0.25) % PIXEL_W
-        surface.blit(self.far_pagodas, (px - PIXEL_W, GROUND_Y - 196))
-        surface.blit(self.far_pagodas, (px, GROUND_Y - 196))
+        # 0. Quầng trăng nhịp thở mềm mại & mây đêm trôi chậm
+        mx_m, my_m, mcol, mrad = self._moon_pos.get(theme, (470, 92, (255, 148, 56), 90))
+        pulse_m = 0.34 + 0.16 * math.sin(anim_time * 1.9)
+        _PixelGlow.circle(surface, mx_m, my_m, int(mrad * (0.95 + 0.08 * math.sin(anim_time * 1.5))), mcol, pulse_m)
 
-        if theme in ("BAMBOO_RAIN", "MIST_VILLAGE"):
-            if theme == "BAMBOO_RAIN":
-                bx = -int(camera_x * 0.42) % PIXEL_W
-                surface.blit(self.bamboo_layer, (bx - PIXEL_W, GROUND_Y - 210))
-                surface.blit(self.bamboo_layer, (bx, GROUND_Y - 210))
-            # Lớp sương mù mỏng ven mặt đất & mưa đêm xiên góc
-            mist_a = 42 if theme == "MIST_VILLAGE" else 28
-            mist = pygame.Surface((PIXEL_W, 44), pygame.SRCALPHA)
-            mist.fill((120, 165, 195, mist_a))
-            surface.blit(mist, (0, GROUND_Y - 38))
+        # Cực quang Ma Giới uốn lượn mềm mại ở Màn 4 (ABYSS)
+        if theme == "ABYSS":
+            for band_i, bcol in enumerate(((165, 52, 238), (94, 210, 255))):
+                apts = []
+                for ax in range(0, PIXEL_W + 32, 32):
+                    ay = int(58 + band_i * 22 + math.sin(ax * 0.014 + anim_time * 1.3 + band_i * 1.7) * 16)
+                    apts.append((ax, ay))
+                _PixelGlow.polyline(surface, apts, bcol, width=4, intensity=0.45)
+
+        cloud_s = self._cloud_layers.get(theme)
+        if cloud_s is not None:
+            cx_drift = -int(camera_x * 0.08 + anim_time * 6.5) % PIXEL_W
+            surface.blit(cloud_s, (cx_drift - PIXEL_W, 18))
+            surface.blit(cloud_s, (cx_drift, 18))
+
+        # 1. Tầng hậu cảnh xa (0.20x Parallax)
+        far_s = self.far_layers.get(theme, self.far_layers["INFERNO"])
+        fx = -int(camera_x * 0.20) % PIXEL_W
+        surface.blit(far_s, (fx - PIXEL_W, GROUND_Y - 208))
+        surface.blit(far_s, (fx, GROUND_Y - 208))
+
+        # Đèn trời ấm áp bay lơ lửng xa ở Màn 2 (MIST_VILLAGE)
+        if theme == "MIST_VILLAGE":
+            for lx, ly, _lspd, lph, lsc in self.sky_lanterns:
+                ix = int((lx - camera_x * 0.28) % PIXEL_W)
+                iy = int(ly)
+                lw = max(4, int(5 * lsc))
+                lh = max(5, int(7 * lsc))
+                _PixelGlow.circle(surface, ix, iy, int(13 * lsc), (255, 168, 72), 0.58 + 0.14 * math.sin(anim_time * 4.0 + lph))
+                pygame.draw.rect(surface, (255, 196, 102), (ix - lw // 2, iy - lh // 2, lw, lh), border_radius=1)
+                pygame.draw.rect(surface, (255, 242, 200), (ix - 1, iy, 2, 2))
+
+        # Tia sét xa có hào quang mềm ở Màn 4 (ABYSS)
+        if theme == "ABYSS" and self._abyss_bolt_t > 1.25 and len(self._abyss_bolt_pts) >= 2:
+            _PixelGlow.polyline(surface, self._abyss_bolt_pts, (215, 96, 255), width=3, intensity=1.1)
+
+        # Ánh sáng chân trời mềm mại (Horizon Volumetric Glow)
+        hg = self._horizon_glows.get(theme)
+        if hg is not None:
+            surface.blit(hg, (0, GROUND_Y - hg.get_height()), special_flags=pygame.BLEND_ADD)
+
+        # Khói mờ dịu bay lên từ chùa cháy ở Màn 3 (INFERNO)
+        if theme == "INFERNO":
+            for sx_p, sy_p, _spd, rad in self.smoke_puffs:
+                ix = int((sx_p - camera_x * 0.45) % PIXEL_W)
+                surface.blit(self._smoke_sprite, (ix - 18, int(sy_p) - 18))
+
+        # 2. Tầng hậu cảnh gần (0.45x Parallax)
+        mid_s = self.mid_layers.get(theme, self.mid_layers["INFERNO"])
+        mx = -int(camera_x * 0.45) % PIXEL_W
+        surface.blit(mid_s, (mx - PIXEL_W, GROUND_Y - 210))
+        surface.blit(mid_s, (mx, GROUND_Y - 210))
+
+        # Tia nắng / ánh trăng xuyên màn sương (Volumetric God-Rays)
+        rays = self._god_rays.get(theme)
+        if rays is not None:
+            ray_x = int(math.sin(anim_time * 0.45) * 18.0 - (camera_x * 0.12) % 90)
+            surface.blit(rays, (ray_x, 0), special_flags=pygame.BLEND_ADD)
+
+        # 3. Thời tiết & hạt khí quyển mềm mại theo từng bản đồ
+        if theme == "BAMBOO_RAIN":
+            mist_y = GROUND_Y - 58 + int(math.sin(anim_time * 1.1) * 4)
+            surface.blit(self._mist_light, (0, mist_y))
+            # Đom đóm phát sáng xanh ngọc - vàng dịu bay lượn
+            for fx_p, fy_p, _vx, fph, _fs in self.fireflies:
+                ix, iy = int(fx_p), int(fy_p)
+                glow_i = 0.42 + 0.45 * (0.5 + 0.5 * math.sin(fph * 2.0))
+                _PixelGlow.circle(surface, ix, iy, 7, (132, 255, 206), glow_i)
+                pygame.draw.rect(surface, (230, 255, 236), (ix, iy, 2, 2))
+            # Lá trúc bay nghiêng trong gió
+            for lx, ly, _vx, _vy, lang in self.leaves:
+                ix, iy = int(lx), int(ly)
+                dx_l, dy_l = int(math.cos(lang) * 4), int(math.sin(lang) * 2)
+                pygame.draw.line(surface, (82, 168, 128), (ix - dx_l, iy - dy_l), (ix + dx_l, iy + dy_l), 2)
+            # Mưa đêm & vòng nước bắn nhẹ trên mặt đất
             for rx, ry, _spd, rlen in self.raindrops:
                 ix, iy = int(rx), int(ry)
-                pygame.draw.line(surface, (145, 210, 235), (ix, iy), (ix - 2, iy + rlen), 1)
-        else:
-            # Tàn lửa Ma Giới trôi rực lên trời
+                pygame.draw.line(surface, (158, 220, 242), (ix, iy), (ix - 2, iy + rlen), 1)
+            for sx_r, prog_r in self.rain_splashes:
+                rw = max(2, int(prog_r * 10))
+                pygame.draw.ellipse(surface, (145, 215, 236), (int(sx_r) - rw // 2, GROUND_Y - 1, rw, 2), 1)
+        elif theme == "MIST_VILLAGE":
+            # Hai tầng sương mù cuộn sóng êm dịu
+            m1_y = GROUND_Y - 78 + int(math.sin(anim_time * 0.9) * 5)
+            m2_y = GROUND_Y - 46 + int(math.cos(anim_time * 1.2) * 4)
+            surface.blit(self._mist_heavy, (0, m1_y))
+            surface.blit(self._mist_light, (0, m2_y))
+            # Hoa anh đào bay nhẹ qua làn sương
+            for sx_p, sy_p, _vx, _vy, sang, scol in self.sakura:
+                ix, iy = int(sx_p), int(sy_p)
+                dx_s, dy_s = int(math.cos(sang) * 3), int(math.sin(sang) * 2)
+                pygame.draw.line(surface, scol, (ix - dx_s, iy - dy_s), (ix + dx_s, iy + dy_s), 2)
+            for rx, ry, _spd, rlen in self.raindrops[:36]:
+                ix, iy = int(rx), int(ry)
+                pygame.draw.line(surface, (175, 198, 228), (ix, iy), (ix - 1, iy + rlen), 1)
+        elif theme == "ABYSS":
+            # Tinh linh ma giới & tàn lửa tím-cyan bay lên
+            for wx, wy, _wsp, wph, wcol in self.abyss_wisps:
+                ix, iy = int(wx), int(wy)
+                _PixelGlow.circle(surface, ix, iy, 8, wcol, 0.55 + 0.25 * math.sin(wph))
+                pygame.draw.circle(surface, COL_WHITE, (ix, iy), 1)
+            for ex, ey, _vx, _vy, col in self.embers[:22]:
+                pygame.draw.rect(surface, (218, 92, 255), (int(ex), int(ey), 2, 2))
+        elif theme == "BLOOD_CITADEL":
+            # Hoa anh đào huyết sắc & tàn tro vàng kim bay chéo đại sảnh
+            for sx_p, sy_p, _vx, _vy, sang, _scol in self.sakura:
+                ix, iy = int(sx_p), int(sy_p)
+                dx_s, dy_s = int(math.cos(sang) * 3), int(math.sin(sang) * 2)
+                pygame.draw.line(surface, (242, 78, 108), (ix - dx_s, iy - dy_s), (ix + dx_s, iy + dy_s), 2)
             for ex, ey, _vx, _vy, col in self.embers:
                 ix, iy = int(ex), int(ey)
                 pygame.draw.rect(surface, col, (ix, iy, 2, 2))
-                if (ix + int(anim_time * 10)) % 5 == 0:
-                    _PixelGlow.circle(surface, ix, iy, 5, col, 0.55)
+                if (ix + int(anim_time * 10)) % 4 == 0:
+                    _PixelGlow.circle(surface, ix, iy, 6, col, 0.55)
+        else:  # INFERNO
+            for ex, ey, _vx, _vy, col in self.embers:
+                ix, iy = int(ex), int(ey)
+                pygame.draw.rect(surface, col, (ix, iy, 2, 2))
+                if (ix + int(anim_time * 10)) % 4 == 0:
+                    _PixelGlow.circle(surface, ix, iy, 6, col, 0.62)
 
-        # Sàn mái ngói đền cổ cuộn đúng 1:1 theo camera_x
+        # 4. Dải sàn đấu riêng biệt cuộn đúng 1:1 theo camera_x
+        floor_s = self.floor_tiles.get(theme, self.floor_tiles["INFERNO"])
         rx_off = -int(camera_x) % 64
         for x in range(rx_off - 64, PIXEL_W + 64, 64):
-            surface.blit(self.roof_tile, (x, GROUND_Y))
+            surface.blit(floor_s, (x, GROUND_Y))
+
+        # Chi tiết động trên bề mặt sàn đấu (cỏ đung đưa Màn 1, than hồng Màn 3, khe dung nham Màn 4, ánh nến Màn 5)
+        if theme == "BAMBOO_RAIN":
+            sway = int(round(math.sin(anim_time * 3.8) * 2.0))
+            for gx in range(rx_off % 24, PIXEL_W, 24):
+                pygame.draw.line(surface, (76, 168, 112), (gx, GROUND_Y), (gx + sway, GROUND_Y - 5), 1)
+                pygame.draw.line(surface, (48, 122, 82), (gx + 4, GROUND_Y), (gx + 4 + sway, GROUND_Y - 4), 1)
+        elif theme == "INFERNO":
+            pulse_e = 0.5 + 0.5 * math.sin(anim_time * 7.5)
+            col_e = (255, int(110 + 95 * pulse_e), 32)
+            for gx in range(rx_off % 32, PIXEL_W, 32):
+                pygame.draw.rect(surface, col_e, (gx + 4, GROUND_Y, 8, 2))
+                _PixelGlow.circle(surface, gx + 8, GROUND_Y, 8, (255, 118, 34), 0.35 + 0.25 * pulse_e)
+        elif theme == "ABYSS":
+            pulse_l = 0.5 + 0.5 * math.sin(anim_time * 6.0)
+            col_l = (int(180 + 75 * pulse_l), 36, int(140 + 95 * pulse_l))
+            for gx in range(rx_off % 64, PIXEL_W, 64):
+                pygame.draw.line(surface, col_l, (gx + 10, GROUND_Y + 4), (gx + 16, GROUND_Y + 18), 2)
+                pygame.draw.line(surface, col_l, (gx + 46, GROUND_Y + 4), (gx + 40, GROUND_Y + 20), 2)
+                _PixelGlow.circle(surface, gx + 14, GROUND_Y + 8, 10, col_l, 0.32)
+        elif theme == "BLOOD_CITADEL":
+            pulse_g = 0.5 + 0.5 * math.sin(anim_time * 4.2)
+            for gx in range(rx_off % 64, PIXEL_W, 64):
+                _PixelGlow.circle(surface, gx + 32, GROUND_Y + 2, 11, (255, 178, 72), 0.22 + 0.16 * pulse_g)
+
+    def draw_foreground(self, surface: pygame.Surface, theme: str, camera_x: float, anim_time: float):
+        """Lớp tiền cảnh tạo chiều sâu 3D mềm mại (bokeh ánh sáng 1.25x parallax + viền điện ảnh nhẹ)."""
+        fg_col = {
+            "BAMBOO_RAIN": (136, 255, 212),
+            "MIST_VILLAGE": (255, 198, 218),
+            "INFERNO": (255, 146, 54),
+            "ABYSS": (205, 92, 255),
+            "BLOOD_CITADEL": (255, 88, 108),
+        }.get(theme, (255, 180, 120))
+        for bx, by, _vx, _vy, bph, brad in self.fg_bokeh:
+            ix = int((bx - camera_x * 0.25) % PIXEL_W)
+            iy = int(by)
+            alpha_i = 0.26 + 0.22 * (0.5 + 0.5 * math.sin(bph * 2.0 + anim_time))
+            _PixelGlow.circle(surface, ix, iy, brad * 4, fg_col, alpha_i)
+        vig = self._vignettes.get(theme)
+        if vig is not None:
+            surface.blit(vig, (0, 0))
 
 
 # ==============================================================================
@@ -3384,14 +4588,18 @@ class PixelVFX:
         self.flash_dur = max(0.01, dur)
 
     def add_slash(self, x: float, y: float, facing: int, color: tuple = COL_CYAN, r: int = 34, spin: bool = False):
+        if len(self.slashes) >= 12:
+            self.slashes = self.slashes[-8:]
         self.slashes.append({"x": float(x), "y": float(y), "facing": facing, "color": color, "r": r, "life": 0.22, "max_life": 0.22, "spin": spin})
 
     def add_shockwave(self, x: float, y: float, max_r: int = 64, color: tuple = COL_CYAN, style: str = "RING", dur: float = 0.34):
+        if len(self.shockwaves) >= 16:
+            self.shockwaves = self.shockwaves[-10:]
         self.shockwaves.append({"x": float(x), "y": float(y), "max_r": max_r, "color": color, "style": style, "life": dur, "max_life": dur})
 
     def add_curved_sparks(self, x: float, y: float, color: tuple = COL_GOLD, count: int = 10, speed: float = 180.0):
-        if len(self.sparks) > 100:
-            self.sparks = self.sparks[-70:]
+        if len(self.sparks) > 85:
+            self.sparks = self.sparks[-55:]
         for _ in range(count):
             a = random.uniform(0, math.tau)
             sp = random.uniform(0.55, 1.25) * speed
@@ -3570,11 +4778,13 @@ class DemonEnemy:
 
     def __init__(self, kind: str, x: float, difficulty: str = "NORMAL", hypercharged: bool = False, wave_scale: float = 1.0):
         self.kind = kind
-        self.hypercharged = hypercharged and kind != "DEMON_LORD"
+        self.is_boss = (kind in BOSS_KINDS)
+        self.hypercharged = hypercharged and (not self.is_boss)
         diff = DIFFICULTY_CONFIGS.get(difficulty, DIFFICULTY_CONFIGS["NORMAL"])
         hp_m = diff["hp_mult"] * wave_scale
         spd_m = diff["speed_mult"]
         dmg_m = diff["dmg_mult"]
+        self.atk_cd_mult = diff.get("atk_cd_mult", 1.0)
 
         self.x = float(x)
         self.y = float(GROUND_Y)
@@ -3588,7 +4798,7 @@ class DemonEnemy:
         self.anim_t = random.uniform(0.0, 4.0)
         self.armor_intact = (kind == "ARMORED_ONI")
         self.attack_idx = 0
-        self.boss_layers = 3 if kind == "DEMON_LORD" else 1
+        self.boss_layers = 3 if kind == "DEMON_LORD" else (2 if self.is_boss else 1)
 
         if kind == "SKELETON":
             self.name = "Quỷ Xương Cầm Kiếm"
@@ -3603,7 +4813,19 @@ class DemonEnemy:
         elif kind == "ARMORED_ONI":
             self.name = "Võ Sĩ Quỷ Giáp Sắt"
             base_hp, self.speed, self.engage_dist, base_dmg, self.w, self.h = 120, 68.0 * spd_m, 48.0, 22, 42, 52
-        else:  # DEMON_LORD (Giant Boss)
+        elif kind == "BOSS_BAMBOO":
+            self.name = "THỢ SĂN HUYẾT TRÚC"
+            base_hp, self.speed, self.engage_dist, base_dmg, self.w, self.h = 260, 115.0 * spd_m, 145.0, 16, 54, 62
+        elif kind == "BOSS_MIST":
+            self.name = "QUỶ SƯ HUYỀN MỘNG"
+            base_hp, self.speed, self.engage_dist, base_dmg, self.w, self.h = 310, 74.0 * spd_m, 210.0, 17, 58, 72
+        elif kind == "BOSS_FLAME":
+            self.name = "HỎA TƯỚNG THIẾT GIÁP"
+            base_hp, self.speed, self.engage_dist, base_dmg, self.w, self.h = 380, 66.0 * spd_m, 130.0, 19, 68, 78
+        elif kind == "BOSS_ABYSS":
+            self.name = "HỘ VỆ LÔI QUỶ"
+            base_hp, self.speed, self.engage_dist, base_dmg, self.w, self.h = 440, 60.0 * spd_m, 155.0, 20, 78, 92
+        else:  # DEMON_LORD (Giant Boss Stage 5)
             self.name = "GIANT DEMON LORD: KUROGANE"
             base_hp, self.speed, self.engage_dist, base_dmg, self.w, self.h = 540, 46.0 * spd_m, 165.0, 20, 130, 174
 
@@ -3616,7 +4838,7 @@ class DemonEnemy:
         return self.y - self.h * 0.5
 
     def is_finisher_ready(self) -> bool:
-        return self.kind in ("DEMON_LORD", "ARMORED_ONI") and self.hp > 0 and (self.state == "STUNNED" or (self.hp / max(1, self.max_hp)) < 0.22)
+        return (self.is_boss or self.kind == "ARMORED_ONI") and self.hp > 0 and (self.state == "STUNNED" or (self.hp / max(1, self.max_hp)) < 0.22)
 
     def update(self, dt: float, player_x: float, player_y: float):
         """Trả về sự kiện tấn công của quái vật / Boss."""
@@ -3662,7 +4884,7 @@ class DemonEnemy:
                 self.x += step if des_x > self.x else -step
             else:
                 self.state = "COOLDOWN"
-                self.state_timer = 0.28 if self.kind == "SKELETON" else 0.45
+                self.state_timer = (0.28 if self.kind == "SKELETON" else 0.45) * self.atk_cd_mult
         elif self.state == "COOLDOWN":
             self.state_timer -= dt
             if abs(dx) > self.engage_dist + 48 and self.kind != "DEMON_LORD":
@@ -3674,16 +4896,28 @@ class DemonEnemy:
                 if self.kind == "DEMON_LORD":
                     cycle = self.attack_idx % 3
                     self.telegraph_kind = "GROUND_SLAM" if cycle == 1 else ("METEOR_RAIN" if cycle == 2 else "ORB_BARRAGE")
-                    self.state_timer = 0.85 if self.hp > self.max_hp * 0.5 else 0.65
+                    self.state_timer = (0.85 if self.hp > self.max_hp * 0.5 else 0.65) * self.atk_cd_mult
+                elif self.kind == "BOSS_BAMBOO":
+                    self.telegraph_kind = "BAMBOO_DASH" if (self.attack_idx % 2 == 1) else "BAMBOO_FAN"
+                    self.state_timer = 0.62 * self.atk_cd_mult
+                elif self.kind == "BOSS_MIST":
+                    self.telegraph_kind = "MIST_ORBS" if (self.attack_idx % 2 == 1) else "MIST_LIGHTNING"
+                    self.state_timer = 0.72 * self.atk_cd_mult
+                elif self.kind == "BOSS_FLAME":
+                    self.telegraph_kind = "FLAME_WAVE" if (self.attack_idx % 2 == 1) else "FLAME_STOMP"
+                    self.state_timer = 0.75 * self.atk_cd_mult
+                elif self.kind == "BOSS_ABYSS":
+                    self.telegraph_kind = "ABYSS_THUNDER" if (self.attack_idx % 2 == 1) else "ABYSS_BLADES"
+                    self.state_timer = 0.78 * self.atk_cd_mult
                 elif self.kind == "WARLOCK":
                     self.telegraph_kind = "ORB"
-                    self.state_timer = 0.72
+                    self.state_timer = 0.72 * self.atk_cd_mult
                 elif self.kind == "ARMORED_ONI":
                     self.telegraph_kind = "SMASH"
-                    self.state_timer = 0.78
+                    self.state_timer = 0.78 * self.atk_cd_mult
                 else:
                     self.telegraph_kind = "MELEE"
-                    self.state_timer = 0.52
+                    self.state_timer = 0.52 * self.atk_cd_mult
         elif self.state == "TELEGRAPH":
             self.state_timer -= dt
             if self.state_timer <= 0:
@@ -3691,6 +4925,8 @@ class DemonEnemy:
                 self.state_timer = 0.28
                 if self.kind == "DEMON_LORD":
                     return f"BOSS_{self.telegraph_kind}"
+                if self.kind in ("BOSS_BAMBOO", "BOSS_MIST", "BOSS_FLAME", "BOSS_ABYSS"):
+                    return self.telegraph_kind
                 if self.kind == "WARLOCK":
                     return "WARLOCK_ORB"
                 if self.kind == "ARMORED_ONI":
@@ -3700,7 +4936,7 @@ class DemonEnemy:
             self.state_timer -= dt
             if self.state_timer <= 0:
                 self.state = "COOLDOWN"
-                self.state_timer = 0.95 if self.kind == "DEMON_LORD" else (0.58 if self.kind == "SKELETON" else 0.88)
+                self.state_timer = (0.85 if self.is_boss else (0.58 if self.kind == "SKELETON" else 0.88)) * self.atk_cd_mult
         return None
 
     def draw(self, surface: pygame.Surface, sprites: PixelSpriteBank, camera_x: float):
@@ -3739,8 +4975,8 @@ class DemonEnemy:
             pygame.draw.rect(surface, COL_GOLD, (sx - 2, rect.top - 12, 4, 8))
             pygame.draw.rect(surface, COL_WHITE, (sx - 2, rect.top - 3, 4, 2))
 
-        # Thanh máu mini cho quái thường + biểu tượng giáp sắt Oni
-        if self.kind != "DEMON_LORD":
+        # Thanh máu mini cho quái thường + biểu tượng giáp sắt Oni (Boss dùng Cinema Boss Bar đáy màn hình)
+        if not self.is_boss:
             bw = max(24, self.w)
             bx, by = sx - bw // 2, rect.top - 7
             pygame.draw.rect(surface, (16, 10, 22), (bx - 1, by - 1, bw + 2, 5))
@@ -4014,11 +5250,20 @@ class CinematicIntroPlayer:
 
 class RageboundCutsceneManager:
     """
-    Quản lý Cắt Cảnh Khởi Chiêu 0.45s (Cut-in Persona/Ragebound) & Cắt Cảnh Kết Liễu Boss 3.5s:
+    Quản lý Cắt Cảnh Khởi Chiêu 0.45s (Cut-in Persona/Ragebound) & Cắt Cảnh Kết Liễu Boss bằng Video ketlieu.mp4:
     - Cut-in 0.45s: Dải băng chéo vàng-cyan/tím lao ngang màn hình kèm mắt phát sáng & tên chiêu.
-    - Boss Finisher 3.5s Hybrid: Ưu tiên phát assets/videos/finisher_boss.mp4; không có tự động chạy
-      chuỗi 4 Hồi Huyết Nguyệt Hi-Bit (Tụ Lực -> 12 Nhát Ngôi Sao -> CẠCH! Impact Đen Trắng -> Hoa Anh Đào).
+    - Boss Finisher Hybrid: Ưu tiên phát video kết liễu riêng của từng Boss từng màn
+      (ketlieu_1.mp4..ketlieu_5.mp4, ketlieu_bamboo.mp4/mist/flame/abyss/demon_lord.mp4, hoặc ketlieu.mp4);
+      nếu chưa có file .mp4 sẽ tự động chạy chuỗi 4 Hồi Huyết Nguyệt Hi-Bit.
     """
+
+    BOSS_VIDEO_SLUGS = {
+        "BOSS_BAMBOO": ("bamboo", 1),
+        "BOSS_MIST": ("mist", 2),
+        "BOSS_FLAME": ("flame", 3),
+        "BOSS_ABYSS": ("abyss", 4),
+        "DEMON_LORD": ("demon_lord", 5),
+    }
 
     def __init__(self, sprites: PixelSpriteBank, font_calli, font_title, font_ui):
         self.sprites = sprites
@@ -4035,6 +5280,9 @@ class RageboundCutsceneManager:
         self.finisher_elapsed = 0.0
         self.finisher_target = None
         self.finisher_using_video = False
+        self.finisher_video_path = ""
+        self.finisher_boss_label = ""
+        self.finisher_skip_requested = False
         self.video = _OpenCVVideoPlayer(preserve_aspect=True)
         self._slashes_done = 0
         self._slashes = []
@@ -4047,7 +5295,42 @@ class RageboundCutsceneManager:
         self.cutin_timer = 0.0
         self.cutin_payload = None
         self.finisher_active = False
+        self.finisher_skip_requested = False
         self.video.stop()
+
+    def skip_finisher(self):
+        if self.finisher_active and self.finisher_elapsed >= 0.45:
+            self.finisher_skip_requested = True
+
+    def _resolve_finisher_video(self, target=None, stage_num=None) -> str:
+        """Tìm video kết liễu theo thứ tự ưu tiên: riêng từng Boss/màn -> ketlieu.mp4 -> finisher_boss.mp4."""
+        kind = target.kind if target is not None else ""
+        slug, default_stage = self.BOSS_VIDEO_SLUGS.get(kind, (kind.lower() if kind else "boss", 0))
+        s_num = int(stage_num) if (stage_num is not None and int(stage_num) > 0) else default_stage
+        candidates = []
+        if s_num > 0:
+            candidates.extend([
+                f"ketlieu_{s_num}.mp4",
+                f"ketlieu_stage{s_num}.mp4",
+                f"ketlieu_man{s_num}.mp4",
+                f"finisher_stage{s_num}.mp4",
+            ])
+        if slug:
+            candidates.extend([
+                f"ketlieu_{slug}.mp4",
+                f"finisher_{slug}.mp4",
+            ])
+        candidates.extend([
+            "ketlieu.mp4",
+            "finisher_boss.mp4",
+        ])
+        search_dirs = (VIDEO_DIR, BASE_DIR, os.path.join(BASE_DIR, "assets"))
+        for fname in candidates:
+            for d in search_dirs:
+                p = os.path.join(d, fname)
+                if os.path.isfile(p):
+                    return p
+        return ""
 
     def trigger_cutin(self, title: str, sub: str, color: tuple, payload: dict, sound_mgr=None):
         self.cutin_timer = TFT_CUTIN_DURATION
@@ -4058,16 +5341,19 @@ class RageboundCutsceneManager:
         if sound_mgr:
             sound_mgr.play("cutin_flash", 0.95)
 
-    def start_finisher(self, target: DemonEnemy, sound_mgr=None):
+    def start_finisher(self, target: DemonEnemy, sound_mgr=None, stage_num=None):
         self.finisher_active = True
         self.finisher_elapsed = 0.0
         self.finisher_target = target
+        self.finisher_skip_requested = False
+        self.finisher_boss_label = getattr(target, "boss_title", "") or (target.kind if target else "BOSS")
         self._slashes_done = 0
         self._slashes.clear()
         self._petals.clear()
         self._sheathe_s = self._boom_s = False
-        vid = os.path.join(VIDEO_DIR, "finisher_boss.mp4")
-        self.finisher_using_video = os.path.exists(vid) and self.video.start(vid)
+        vid = self._resolve_finisher_video(target, stage_num=stage_num)
+        self.finisher_video_path = vid
+        self.finisher_using_video = bool(vid) and self.video.start(vid)
         if sound_mgr:
             sound_mgr.play("finisher_riser", 0.95)
 
@@ -4083,9 +5369,20 @@ class RageboundCutsceneManager:
         fin_done = False
         if self.finisher_active:
             self.finisher_elapsed += dt
+            if self.finisher_skip_requested:
+                self.video.stop()
+                self.finisher_active = False
+                self.finisher_skip_requested = False
+                return ready_payload, True
             if self.finisher_using_video:
                 self.video.update(self.finisher_elapsed)
-                if self.video.finished or self.finisher_elapsed >= 7.5:
+                vid_dur = self.video.duration if self.video.duration > 0.5 else 8.0
+                if not self._boom_s and self.finisher_elapsed >= max(1.6, vid_dur * 0.72):
+                    self._boom_s = True
+                    if sound_mgr:
+                        sound_mgr.play("finisher_boom", 0.95)
+                max_cap = min(24.0, max(9.0, vid_dur + 0.8))
+                if self.video.finished or self.finisher_elapsed >= max_cap:
                     self.video.stop()
                     self.finisher_active = False
                     fin_done = True
@@ -4153,12 +5450,20 @@ class RageboundCutsceneManager:
         if not self.finisher_active:
             return
         if self.finisher_using_video:
+            screen.fill((0, 0, 0))
             self.video.draw(screen)
-            if self.finisher_elapsed >= 2.5:
-                _draw_text_shadow(screen, "KẾT LIỄU HOÀN MỸ", self.font_calli, COL_GOLD, SCREEN_WIDTH // 2, 310, center=True)
+            vid_dur = self.video.duration if self.video.duration > 0.5 else 7.5
+            # Thanh tiêu đề Boss nhỏ gọn ở mép trên & chữ Kết Liễu Hoàn Mỹ ở đoạn cuối video
+            if self.finisher_boss_label:
+                _draw_text_shadow(screen, f"KẾT LIỄU  •  {self.finisher_boss_label}", self.font_ui, COL_GOLD, SCREEN_WIDTH // 2, 22, center=True)
+            if self.finisher_elapsed >= max(2.2, vid_dur - 2.1):
+                _draw_text_shadow(screen, "KẾT LIỄU HOÀN MỸ", self.font_calli, COL_GOLD, SCREEN_WIDTH // 2, SCREEN_HEIGHT - 115, center=True)
+            if self.finisher_elapsed >= 0.45:
+                _draw_text_shadow(screen, "Nhấn SPACE hoặc Click để bỏ qua", self.font_ui, (215, 220, 232), SCREEN_WIDTH - 210, SCREEN_HEIGHT - 34, center=True)
             return
         t = self.finisher_elapsed
         p = self.px_buf
+        boss_kind = (self.finisher_target.kind if (self.finisher_target is not None and self.finisher_target.kind in self.sprites.enemies) else "DEMON_LORD")
         if t < 0.80:  # Hồi 1: Huyết Nguyệt & Vòng tròn ma pháp
             p.fill((16, 6, 22))
             pygame.draw.circle(p, (185, 24, 42), (320, 145), 95)
@@ -4172,14 +5477,14 @@ class RageboundCutsceneManager:
             for i in range(28):
                 a = i * (math.tau / 28.0) + t * 2.0
                 pygame.draw.line(p, (58, 36, 98), (320 + math.cos(a) * 90, 190 + math.sin(a) * 90), (320 + math.cos(a) * 380, 190 + math.sin(a) * 380), 2)
-            bs = self.sprites.enemies["DEMON_LORD"]["F0"]
+            bs = self.sprites.enemies[boss_kind]["F0"]
             p.blit(bs, bs.get_rect(midbottom=(320 + int(math.sin(t * 90) * 4), 285)))
             for p1, p2, col in self._slashes:
                 _PixelGlow.line(p, p1, p2, col, width=3, intensity=1.15)
         elif t < 2.60:  # Hồi 3: Tra kiếm "CẠCH!" & 0.18s Impact Frame Đen-Trắng
             bw = (2.18 <= t <= 2.36)
             p.fill((252, 252, 255) if bw else (14, 8, 20))
-            bs = self.sprites.enemies["DEMON_LORD"]["F0"].copy()
+            bs = self.sprites.enemies[boss_kind]["F0"].copy()
             ks = pygame.transform.scale(self.sprites.kenji["IDLE"], (64, 70))
             if bw:
                 bs.fill((8, 8, 12, 255), special_flags=pygame.BLEND_RGBA_MULT)
@@ -4248,7 +5553,7 @@ class ShadowOfTheLastClanGame:
 
         # Tấm kính mờ tối giản & mặt nạ bát giác cho Gương Thần Nhẫn Thuật (220x135)
         self.dark_overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        self.cv_panel = self._build_panel(224, 124, COL_BRASS, 185)
+        self.cv_panel = self._build_panel(WEBCAM_BOX_W + 4, 124, COL_BRASS, 185)
         self.dojo_panel = self._build_panel(276, 232, COL_BRASS, 185)
         self.showcase_panel = self._build_panel(346, 276, COL_BRASS, 198)
         self.lb_panel = self._build_panel(370, 224, COL_BRASS, 180)
@@ -4654,16 +5959,30 @@ class ShadowOfTheLastClanGame:
         self.checkpoint_x = 96.0
         self.checkpoint_used_respawn = False
 
-        # Trạng thái nhân vật chính Kenji / Kage (tọa độ pixel 640x360)
-        self.player_max_hp = 160
-        self.player_hp = 160
-        self.player_hp_trail = 160.0
+        # Trạng thái nhân vật chính Kenji / Kage (áp dụng đúng HP theo Độ Khó: DỄ 220 / CHUẨN 160 / ÁC MỘNG 115)
+        dcfg = DIFFICULTY_CONFIGS.get(self.difficulty, DIFFICULTY_CONFIGS["NORMAL"])
+        self.player_max_hp = int(dcfg.get("player_hp", 160))
+        self.player_hp = self.player_max_hp
+        self.player_hp_trail = float(self.player_max_hp)
         self.chakra = 100.0
         self.max_chakra = 100.0
         self.rage = 0.0
         self.hypercharge_ready = False
         self.kumori_timer = 0.0
         self.kumori_fire_cd = 0.0
+        self.transform_timer = 0.0
+        self.transform_max = 1.4
+        self.transform_rocks = []
+        self.transform_rock_cd = 0.0
+        self.ssj_spark_t = 0.0
+        self.ssj_bolts = []
+        self.sword_array_state = "NONE"
+        self.sword_summon_t = 0.0
+        self.sword_ready_t = 0.0
+        self.floating_swords = []
+        self.launched_swords = []
+        self.planted_swords = []
+        self.sword_volley_active = False
         self.vortex_barrier_timer = 0.0
 
         self.px = 96.0
@@ -4672,6 +5991,7 @@ class ShadowOfTheLastClanGame:
         self.pvy = 0.0
         self.facing = 1
         self.on_ground = True
+        self.air_jumps_left = 1
         self.wall_cling_dir = 0   # -1 bám tường trái, +1 bám tường phải, 0 không bám
         self.wall_jump_lock = 0.0
         self.crouching = False
@@ -4943,8 +6263,23 @@ class ShadowOfTheLastClanGame:
             return
         w = self.wave_triggers[idx]
         bx = float(w["x"])
-        for i, (ekind, hyp) in enumerate(w["enemies"]):
-            self.enemies.append(DemonEnemy(ekind, bx + i * 56.0, self.difficulty, hypercharged=hyp))
+        dcfg = DIFFICULTY_CONFIGS.get(self.difficulty, DIFFICULTY_CONFIGS["NORMAL"])
+        extra = int(dcfg.get("extra_enemies", 0))
+        en_list = list(w["enemies"])
+        has_boss = any(ek in BOSS_KINDS for ek, _h in en_list)
+        if not has_boss:
+            if extra < 0 and len(en_list) > 2:
+                en_list = en_list[: max(2, len(en_list) + extra)]
+            elif extra > 0:
+                bonus_pool = [("ARMORED_ONI", False), ("TENGU", True), ("WARLOCK", False), ("SKELETON", True)]
+                for bi in range(extra):
+                    en_list.append(bonus_pool[(idx + bi) % len(bonus_pool)])
+        elif extra > 0:
+            # Ở chế độ ÁC MỘNG, phòng Boss có thêm cận vệ Quỷ Bay & Pháp Sư quấy rối!
+            en_list.append(("TENGU", True))
+            en_list.append(("WARLOCK", False))
+        for i, (ekind, hyp) in enumerate(en_list):
+            self.enemies.append(DemonEnemy(ekind, bx + i * 52.0, self.difficulty, hypercharged=hyp))
 
     def _shake(self, dur: float = 0.22, amp: float = 5.0):
         self.shake_t = max(self.shake_t, dur)
@@ -4955,7 +6290,7 @@ class ShadowOfTheLastClanGame:
             prev = self.rage
             self.rage = min(100.0, self.rage + amt)
             if prev < 100.0 and self.rage >= 100.0:
-                self.vfx.add_float("NỘ ĐẦY! CHẮP 2 TAY HỢP THỂ KUMORI!", self.px, self.py - 68, COL_PURPLE, big=True)
+                self.vfx.add_float("NỘ ĐẦY! NẮM 2 BÀN TAY GỒNG KI BIẾN HÌNH!", self.px, self.py - 68, COL_PURPLE, big=True)
 
     def _register_combo(self):
         self.combo_count += 1
@@ -4991,10 +6326,10 @@ class ShadowOfTheLastClanGame:
             dmg = e.hp + 999  # 1-Shot phá giáp chuẩn Ragebound!
             self.vfx.add_float("PHÁ GIÁP 1 NHÁT! HYPER SLASH!", e.x, e.y - 68, COL_GOLD, big=True)
 
-        # Hạ gục Giant Demon Lord -> tự động bật Cắt Cảnh Kết Liễu 3.5 giây!
-        if (not from_finisher) and (not self.cutscene.finisher_active) and e.kind == "DEMON_LORD" and (e.hp - dmg) <= 0:
+        # Hạ gục Boss của từng màn (Stage 1..5) -> tự động phát Video Kết Liễu ketlieu.mp4!
+        if (not from_finisher) and (not self.cutscene.finisher_active) and e.is_boss and (e.hp - dmg) <= 0:
             e.hp = 1
-            self.cutscene.start_finisher(e, sound_mgr=self.sound)
+            self.cutscene.start_finisher(e, sound_mgr=self.sound, stage_num=self.stage)
             return
 
         e.hp = max(0, e.hp - dmg)
@@ -5005,14 +6340,14 @@ class ShadowOfTheLastClanGame:
         # Kẻ địch bị tiêu diệt -> Nổ Pixel 16-bit, Ragdoll bay văng theo đúng góc chém & Hấp thụ Hypercharge!
         self.kills += 1
         _l, _t, _c, smult = self._style_info()
-        base_pts = 1500 if e.kind == "DEMON_LORD" else (450 if e.kind == "ARMORED_ONI" else 220)
+        base_pts = 1500 if e.kind == "DEMON_LORD" else (1000 if e.is_boss else (450 if e.kind == "ARMORED_ONI" else 220))
         self.score += int(round(base_pts * smult * DIFFICULTY_CONFIGS[self.difficulty]["score_mult"]))
-        self.sound.play("explosion", 0.95 if e.kind == "DEMON_LORD" else 0.78)
-        self.vfx.add_pixel_explosion(e.x, e.center_y(), (COL_DEMON_RED, COL_ORANGE, COL_GOLD, COL_WHITE), 28 if e.kind == "DEMON_LORD" else 16)
-        self.vfx.add_shockwave(e.x, e.center_y(), 58 if e.kind == "DEMON_LORD" else 34, COL_DEMON_RED)
-        self._shake(0.28 if e.kind == "DEMON_LORD" else 0.14, 7.0 if e.kind == "DEMON_LORD" else 3.5)
+        self.sound.play("explosion", 0.95 if e.is_boss else 0.78)
+        self.vfx.add_pixel_explosion(e.x, e.center_y(), (COL_DEMON_RED, COL_ORANGE, COL_GOLD, COL_WHITE), 28 if e.is_boss else 16)
+        self.vfx.add_shockwave(e.x, e.center_y(), 58 if e.is_boss else 34, COL_DEMON_RED)
+        self._shake(0.28 if e.is_boss else 0.14, 7.0 if e.is_boss else 3.5)
 
-        if e.kind != "DEMON_LORD":
+        if not e.is_boss:
             kvx = knock_vx if knock_vx is not None else ((1 if e.x >= self.px else -1) * random.uniform(180.0, 270.0))
             kvy = knock_vy if knock_vy is not None else (-260.0 if (hyper or e.y < GROUND_Y - 10) else -115.0)
             s_key = "F0_L" if e.facing > 0 else "F0"
@@ -5248,6 +6583,82 @@ class ShadowOfTheLastClanGame:
                     self._damage_enemy(e, 98, hyper=False, weapon_breaks_armor=True, knock_vx=d * 260.0, knock_vy=-180.0)
             return
 
+        # 0b. VẠN KIẾM QUY TÔNG (Ten Thousand Swords — 3 ngón Trỏ+Giữa+Áp út giơ lên 0.45s -> 20 kiếm giáng từ TRÊN TRỜI XUỐNG!)
+        if skill == "SWORD_SUMMON":
+            if self.sword_array_state in ("SUMMONING", "READY"):
+                return
+            self.sword_array_state = "SUMMONING"
+            self.sword_summon_t = 1.0
+            self.sword_ready_t = 2.2
+            self.floating_swords.clear()
+            # Sinh 20 thanh kiếm ánh sáng trải rộng trên BẦU TRỜI (2 lớp 3D) mũi kiếm chĩa thẳng xuống sàn đấu!
+            for idx_sw in range(20):
+                layer = 0 if idx_sw < 10 else 1
+                sub_i = idx_sw % 10
+                sky_dx = lerp(-150.0, 150.0, sub_i / 9.0) + (14.0 if layer == 1 else -14.0)
+                sky_y = (32.0 + (sub_i % 3) * 14.0) if layer == 0 else (56.0 + (sub_i % 2) * 18.0)
+                self.floating_swords.append({
+                    "layer": layer,
+                    "sky_dx": sky_dx,
+                    "sky_y": sky_y,
+                    "length": 22.0 if layer == 0 else 30.0,
+                    "phase": idx_sw * 0.65,
+                    "x": self.px + self.facing * 90.0 + sky_dx,
+                    "y": sky_y,
+                    "aim_ang": math.pi * 0.5,
+                    "spawn_delay": idx_sw * 0.032,
+                    "alpha": 0.0,
+                })
+            self.pstate = "GUARD"
+            self.ptimer = 0.45
+            self.sound.play("hypercharge", 1.0)
+            self.sound.play("finisher_whoosh", 0.90)
+            self.vfx.add_shockwave(self.px + self.facing * 90.0, 56.0, 96, COL_CYAN, dur=0.40)
+            self.vfx.add_shockwave(self.px + self.facing * 90.0, 56.0, 68, COL_GOLD, dur=0.34)
+            self._shake(0.24, 4.2)
+            self._add_callout("VẠN KIẾM QUY TÔNG", "THIÊN KIẾM GIÁNG TRẦN • VUNG TAY HOẶC [K] ĐỂ PHÓNG!", COL_CYAN, dur=1.85)
+            return
+
+        if skill == "SWORD_LAUNCH":
+            if self.sword_array_state not in ("SUMMONING", "READY") or not self.floating_swords:
+                return
+            self.sword_array_state = "NONE"
+            self.sword_summon_t = 0.0
+            self.sword_ready_t = 0.0
+            self.sword_volley_active = True
+            self.pstate = "SLASH_3"
+            self.ptimer = 0.32
+            self.sound.play("hyperslash", 0.95)
+            self.vfx.add_shockwave(self.px + self.facing * 90.0, 56.0, 112, COL_CYAN, dur=0.34)
+            self._shake(0.28, 6.0)
+            living_t = [e for e in self.enemies if e.hp > 0]
+            boss_t = next((e for e in living_t if e.kind == "DEMON_LORD"), None)
+            for idx_sw, sw in enumerate(self.floating_swords):
+                tgt = boss_t if (boss_t is not None and idx_sw % 2 == 0) else (living_t[idx_sw % len(living_t)] if living_t else None)
+                spd = 520.0 if sw["layer"] == 1 else 465.0
+                ground_x = max(36.0, min(WORLD_WIDTH - 36.0, sw["x"] + self.facing * 35.0))
+                init_ang = sw["aim_ang"]
+                self.launched_swords.append({
+                    "x": sw["x"],
+                    "y": sw["y"],
+                    "vx": math.cos(init_ang) * spd * 0.75,
+                    "vy": max(260.0, math.sin(init_ang) * spd),
+                    "spd": spd,
+                    "ang": init_ang,
+                    "length": sw["length"],
+                    "layer": sw["layer"],
+                    "delay": idx_sw * 0.035,
+                    "launched": False,
+                    "life": 2.2,
+                    "tgt": tgt,
+                    "fallback_x": ground_x,
+                    "hit_ids": set(),
+                    "trail": deque(maxlen=8),
+                })
+            self.floating_swords.clear()
+            self._add_callout("VẠN KIẾM TỀ PHÁT!", "20 LINH KIẾM GIÁNG TỪ TRÊN TRỜI XUỐNG • PHÁT NỔ ĐỒNG LOẠT!", COL_GOLD, dur=1.65)
+            return
+
         # 1. Đổi 3 Vũ Khí Chiến Thuật (Thumbs Up / [Q])
         if skill == "WEAPON_SWITCH":
             self.weapon_idx = (self.weapon_idx + 1) % len(WEAPONS)
@@ -5298,31 +6709,43 @@ class ShadowOfTheLastClanGame:
 
         # 3. Kết Liễu Điện Ảnh (EXECUTION / Pinch / [C])
         if skill in ("EXECUTION", "EXECUTION_PINCH"):
-            cands = [e for e in self.enemies if e.is_finisher_ready() and abs(e.x - self.px) <= (360 if e.kind == "DEMON_LORD" else 280)]
+            cands = [e for e in self.enemies if e.is_finisher_ready() and abs(e.x - self.px) <= (360 if e.is_boss else 280)]
             if cands:
-                self.cutscene.start_finisher(min(cands, key=lambda e: abs(e.x - self.px)), sound_mgr=self.sound)
+                self.cutscene.start_finisher(min(cands, key=lambda e: abs(e.x - self.px)), sound_mgr=self.sound, stage_num=self.stage)
                 return
             if skill == "EXECUTION_PINCH":
                 return
             skill = "NORMAL_SLASH"
 
-        # 2. Hợp Thể Nhẫn Thuật: Spider Clan / Kumori Assist (Chắp 2 tay / [E])
+        # 2. Hợp Thể Nhẫn Thuật Super Saiyan Ki-Charge (Nắm chặt 2 bàn tay giữ 1.2s / [E]) -> Gồng biến hình 1.4s!
         if skill == "AWAKENING":
-            if self.kumori_timer > 0 or self.rage < 100.0:
-                if self.rage < 100.0:
+            if self.transform_timer > 0 or self.kumori_timer > 0 or self.rage < 100.0:
+                if self.rage < 100.0 and self.transform_timer <= 0 and self.kumori_timer <= 0:
                     self.vfx.add_float(f"CẦN NỘ 100% ({int(self.rage)}%)", self.px, self.py - 56, COL_PURPLE)
                 return
-            self.rage = 0.0
-            self.kumori_timer = 12.0
-            self.invuln_timer = 0.6
-            self.sound.play("kumori", 1.0)
-            self.vfx.screen_flash(COL_PURPLE, 0.22)
-            self.vfx.add_shockwave(self.px, self.py - 22, 95, COL_PURPLE)
-            self.vfx.add_curved_sparks(self.px, self.py - 22, COL_PURPLE, 20, 220.0)
-            self._shake(0.32, 6.5)
-            self._mark_dojo("KUMORI")
-            self._add_callout("HỢP THỂ KUMORI!", "TỘC NHỆN PHẢN CÔNG • LIÊN THANH PHI TIÊU", COL_RAGE_PURPLE, dur=1.65)
-            self.vfx.add_float("HỢP THỂ TỘC NHỆN: KUMORI ASSIST!", self.px, self.py - 68, COL_PURPLE, big=True)
+            self.transform_timer = self.transform_max
+            self.invuln_timer = max(self.invuln_timer, 2.0)
+            self.pvx = 0.0
+            self.shield_active = False
+            self.pstate = "GUARD"
+            self.ptimer = self.transform_max
+            self.transform_rocks.clear()
+            self.transform_rock_cd = 0.0
+            for _ in range(14):
+                self.transform_rocks.append({
+                    "x": self.px + random.uniform(-68.0, 68.0),
+                    "y": float(GROUND_Y - random.uniform(2.0, 12.0)),
+                    "vx": random.uniform(-14.0, 14.0),
+                    "vy": -random.uniform(26.0, 68.0),
+                    "size": random.choice((3, 4, 5, 6)),
+                    "phase": random.uniform(0.0, math.tau),
+                    "col": random.choice(((74, 62, 86), (96, 82, 110), (120, 96, 126))),
+                })
+            self.sound.play("finisher_riser", 0.95)
+            self.sound.play("hypercharge", 0.90)
+            self._shake(0.25, 2.5)
+            self._add_callout("SUPER RAGE • GIẢI PHÓNG NỘ KHÍ!", "ĐANG GỒNG KI TỤ LỰC • BÙNG NỔ SAU 1.4s", COL_GOLD, dur=1.40)
+            self.vfx.add_float("ĐANG GỒNG KI...", self.px, self.py - 68, COL_GOLD, big=True)
             return
 
         # 3. Nhảy Lộn Nhào / Nhảy Bật Tường (Somersault Flip & Wall Jump!)
@@ -5344,12 +6767,22 @@ class ShadowOfTheLastClanGame:
             elif self.on_ground:
                 self.pvy = KENJI_JUMP_VEL
                 self.on_ground = False
+                self.air_jumps_left = 1
                 self.crouching = False
                 self.pstate = "JUMP"
                 self.shield_active = False
                 self.sound.play("jump", 0.85)
                 self.vfx.add_pixel_explosion(self.px, self.py, (COL_CYAN, COL_WHITE), 6)
                 self._mark_dojo("MOVE")
+            elif self.air_jumps_left > 0:
+                # Nhảy 2 bước trên không (Ninja Double Jump) giúp vượt mọi cột đá & mái đền cực dễ!
+                self.pvy = KENJI_JUMP_VEL * 0.94
+                self.air_jumps_left -= 1
+                self.pstate = "JUMP"
+                self.shield_active = False
+                self.sound.play("jump", 0.9)
+                self.vfx.add_shockwave(self.px, self.py - 8, 22, COL_CYAN, dur=0.20)
+                self.vfx.add_pixel_explosion(self.px, self.py, (COL_CYAN, COL_GOLD), 6)
             return
 
         # 4. Khiên Đỡ / Perfect Parry
@@ -5533,8 +6966,11 @@ class ShadowOfTheLastClanGame:
                         self.vfx.add_curved_sparks(e.x, e.center_y(), COL_CYAN, 8, 160.0)
                         self.vfx.add_float("LÔI ĐIỆN CHOÁNG!", e.x, e.y - 54, COL_GOLD)
 
-            # Kumori Assist bắn liên thanh phi tiêu tím hỗ trợ mỗi nhát chém!
+            # Kumori Assist bắn liên thanh phi tiêu tím & vệt chém Vàng-Tím kèm sóng xung kích đất khi biến hình!
             if self.kumori_timer > 0:
+                self.vfx.add_slash(self.px + d * 24, self.py - 24, d, COL_GOLD, r=44 if is_air else 46, spin=is_air)
+                self.vfx.add_slash(self.px + d * 20, self.py - 20, d, COL_PURPLE, r=36 if is_air else 38, spin=is_air)
+                self.vfx.add_shockwave(self.px + d * 22, GROUND_Y, 38, COL_GOLD, style="GROUND", dur=0.26)
                 self.projectiles.append(Projectile(self.px - d * 14, self.py - 32, d * 460.0, 0.0, "KUMORI_KUNAI", 20))
 
             # Kiểm tra chém phản cầu năng lượng tím (DEFLECT) hoặc Guillotine Boost lên đạn địch!
@@ -5577,7 +7013,7 @@ class ShadowOfTheLastClanGame:
             if is_heavy_flame:
                 base_dmg = int(round(base_dmg * 1.80))
             if self.kumori_timer > 0:
-                base_dmg = int(round(base_dmg * 1.35))
+                base_dmg = int(round(base_dmg * 1.50))
 
             for e in list(self.enemies):
                 if e.hp <= 0:
@@ -5663,13 +7099,99 @@ class ShadowOfTheLastClanGame:
                 self.projectiles.append(Projectile(e.x - 48, e.center_y(), -210.0, vy_o, "DEMON_ORB", e.damage))
             self.projectiles.append(Projectile(e.x - 52, GROUND_Y - 26, -260.0, 0.0, "BOSS_BLADE", e.damage))
             return
+        if ev == "BAMBOO_DASH":
+            # Stage 1 Boss (THỢ SĂN HUYẾT TRÚC): Lao chém song đao tốc độ cao!
+            d_b = 1 if self.px >= e.x else -1
+            e.facing = d_b
+            e.knockback_vx = d_b * 380.0
+            self.sound.play("finisher_whoosh", 0.95)
+            self.vfx.add_slash(e.x + d_b * 28, e.center_y(), d_b, COL_DEMON_RED, r=42)
+            self.vfx.add_curved_sparks(e.x, e.center_y(), COL_DEMON_RED, 10, 180.0)
+            if abs(e.x - self.px) <= 135.0 and abs(self.py - GROUND_Y) <= 44.0:
+                if self.shield_active:
+                    self.parries += 1
+                    self.sound.play("deflect", 1.0)
+                    e.state = "STUNNED"
+                    e.state_timer = 1.4
+                    self.vfx.add_float("PARRY HUYẾT TRÚC!", self.px, self.py - 56, COL_GOLD, big=True)
+                else:
+                    self._damage_player(e.damage, "TRÚNG LAO CHÉM HUYẾT TRÚC!")
+            return
+        if ev == "BAMBOO_FAN":
+            # Stage 1 Boss: Bắn 3 phi tiêu tỏa quạt!
+            d_b = 1 if self.px >= e.x else -1
+            self.sound.play("shuriken", 0.95)
+            for ang_d in (-18.0, 0.0, 18.0):
+                rad = math.radians(ang_d if d_b > 0 else (180.0 - ang_d))
+                self.projectiles.append(Projectile(e.x + d_b * 18, e.center_y(), math.cos(rad) * 265.0, math.sin(rad) * 265.0, "BOSS_BLADE", e.damage))
+            return
+        if ev == "MIST_ORBS":
+            # Stage 2 Boss (QUỶ SƯ HUYỀN MỘNG): Bắn 3 cầu tím DEMON_ORB để người chơi Deflect!
+            self.sound.play("shuriken", 0.90)
+            dx, dy = self.px - e.x, (self.py - 22) - e.center_y()
+            base_a = math.atan2(dy, dx)
+            for off_a in (-0.20, 0.0, 0.20):
+                a = base_a + off_a
+                self.projectiles.append(Projectile(e.x + e.facing * 18, e.center_y(), math.cos(a) * 195.0, math.sin(a) * 195.0, "DEMON_ORB", e.damage))
+            return
+        if ev == "MIST_LIGHTNING":
+            # Stage 2 Boss: Gọi 2 tia chớp sương từ trời!
+            self.sound.play("thunder_strike", 0.95)
+            self._shake(0.28, 5.5)
+            for lx_m in (self.px, max(40.0, min(WORLD_WIDTH - 40.0, self.px + self.facing * 88.0))):
+                self.vfx.add_lightning_pillar(lx_m, dur=0.55, color=COL_PURPLE)
+                self.vfx.add_shockwave(lx_m, GROUND_Y, 48, COL_CYAN, style="GROUND", dur=0.35)
+                if abs(self.px - lx_m) <= 34.0 and abs(self.py - GROUND_Y) <= 85.0:
+                    if not self.shield_active:
+                        self._damage_player(e.damage, "TRÚNG CHỚP SƯƠNG!")
+            return
+        if ev == "FLAME_WAVE":
+            # Stage 3 Boss (HỎA TƯỚNG THIẾT GIÁP): Chém phóng sóng lửa sát đất (BOSS_SHOCKWAVE)!
+            d_f = 1 if self.px >= e.x else -1
+            self.sound.play("heavy_flame", 1.0)
+            self._shake(0.30, 6.0)
+            self.vfx.add_slash(e.x + d_f * 26, e.center_y(), d_f, COL_ORANGE, r=48)
+            self.projectiles.append(Projectile(e.x + d_f * 24, GROUND_Y - 12, d_f * 255.0, 0.0, "BOSS_SHOCKWAVE", e.damage))
+            return
+        if ev == "FLAME_STOMP":
+            # Stage 3 Boss: Dậm lửa tạo 2 vết nứt dung nham (add_lava_crack)!
+            self.sound.play("boss_slam", 1.0)
+            self._shake(0.40, 7.8)
+            self.vfx.add_shockwave(e.x, GROUND_Y, 96, COL_ORANGE, style="GROUND", dur=0.45)
+            self.vfx.add_lava_crack(e.x - 42, 2.2)
+            self.vfx.add_lava_crack(e.x + 42, 2.2)
+            self.vfx.add_curved_sparks(e.x, GROUND_Y - 6, COL_ORANGE, 16, 220.0)
+            if abs(self.px - e.x) <= 92.0 and self.on_ground:
+                if not self.shield_active:
+                    self._damage_player(e.damage, "TRÚNG DẬM LỬA DUNG NHAM!")
+            return
+        if ev == "ABYSS_THUNDER":
+            # Stage 4 Boss (HỘ VỆ LÔI QUỶ): Gọi 3 cột sét (add_lightning_pillar)!
+            self.sound.play("thunder_strike", 1.0)
+            self._shake(0.36, 7.0)
+            for off_x in (-84.0, 0.0, 84.0):
+                lx_a = max(36.0, min(WORLD_WIDTH - 36.0, self.px + off_x))
+                self.vfx.add_lightning_pillar(lx_a, dur=0.58, color=COL_CYAN)
+                self.vfx.add_shockwave(lx_a, GROUND_Y, 46, COL_PURPLE, style="GROUND", dur=0.36)
+                if abs(self.px - lx_a) <= 32.0 and abs(self.py - GROUND_Y) <= 95.0:
+                    if not self.shield_active:
+                        self._damage_player(e.damage, "TRÚNG CỘT SÉT LÔI QUỶ!")
+            return
+        if ev == "ABYSS_BLADES":
+            # Stage 4 Boss: Phóng 2 đạn kiếm khí đỏ (BOSS_BLADE)!
+            d_a = 1 if self.px >= e.x else -1
+            self.sound.play("hyperslash", 0.95)
+            for by_o in (GROUND_Y - 22, GROUND_Y - 54):
+                self.projectiles.append(Projectile(e.x + d_a * 28, by_o, d_a * 285.0, 0.0, "BOSS_BLADE", e.damage))
+            return
 
         # Đòn cận chiến quái thường & Oni
         in_range = abs(e.x - self.px) <= (e.w * 0.55 + 34.0) and abs(e.center_y() - (self.py - 22)) <= 46.0
         if not in_range:
             return
         if self.shield_active:
-            perfect = self.guard_elapsed <= PERFECT_PARRY_WINDOW
+            p_win = DIFFICULTY_CONFIGS.get(self.difficulty, DIFFICULTY_CONFIGS["NORMAL"]).get("parry_window", PERFECT_PARRY_WINDOW)
+            perfect = self.guard_elapsed <= p_win
             self.parries += 1
             if perfect:
                 self.stage_perfect_parries += 1
@@ -5690,15 +7212,17 @@ class ShadowOfTheLastClanGame:
     # --- UI Rects & Universal Zero-Touch Cursor (Asymmetric Console Layout) ---
     def _get_start_rects(self) -> dict:
         return {
-            "start_btn": pygame.Rect(74, 244, 370, 56),
-            "stage_select_btn": pygame.Rect(74, 312, 370, 52),
-            "mode_dojo": pygame.Rect(74, 376, 370, 52),
-            "mode_story": pygame.Rect(74, 464, 122, 38),
-            "mode_survival": pygame.Rect(204, 464, 118, 38),
-            "mode_ai": pygame.Rect(330, 464, 144, 38),
-            "diff_EASY": pygame.Rect(74, 534, 114, 36),
-            "diff_NORMAL": pygame.Rect(198, 534, 124, 36),
-            "diff_HARD": pygame.Rect(332, 534, 128, 36),
+            "start_btn": pygame.Rect(74, 230, 390, 50),
+            "stage_select_btn": pygame.Rect(74, 288, 390, 46),
+            "mode_dojo": pygame.Rect(74, 342, 390, 46),
+            "mode_ai_btn": pygame.Rect(74, 396, 390, 46),
+            "mode_story": pygame.Rect(74, 476, 94, 36),
+            "mode_survival": pygame.Rect(174, 476, 102, 36),
+            "mode_dojo_tab": pygame.Rect(282, 476, 82, 36),
+            "mode_ai": pygame.Rect(370, 476, 108, 36),
+            "diff_EASY": pygame.Rect(74, 544, 118, 34),
+            "diff_NORMAL": pygame.Rect(202, 544, 126, 34),
+            "diff_HARD": pygame.Rect(338, 544, 126, 34),
         }
 
     def _get_stage_select_rects(self) -> dict:
@@ -5737,7 +7261,13 @@ class ShadowOfTheLastClanGame:
         elif key == "mode_survival":
             self.game_mode = "SURVIVAL"
             self.ai_autoplay = False
+        elif key == "mode_dojo_tab":
+            self.game_mode = "DOJO"
+            self.ai_autoplay = False
         elif key == "mode_ai":
+            self.game_mode = "STORY"
+            self.ai_autoplay = True
+        elif key == "mode_ai_btn":
             def _go_ai():
                 self.game_mode = "STORY"
                 self.ai_autoplay = True
@@ -5746,6 +7276,7 @@ class ShadowOfTheLastClanGame:
                 self.toast_t = 2.6
             self._begin_transition(_go_ai, "BLADE_WIPE", 0.38)
         elif key == "mode_dojo":
+            self.ai_autoplay = False
             self._begin_transition(self.start_dojo_mode, "BLADE_WIPE", 0.36)
         elif key.startswith("diff_"):
             self.difficulty = key[5:]
@@ -5957,10 +7488,16 @@ class ShadowOfTheLastClanGame:
                     self.ai_move_in = 1.0 if d_shrine > 0 else -1.0
                 return
 
-        # 6. Hết quái trên màn -> Tự động tiến tới đợt quái kế tiếp
+        # 6. Hết quái trên màn -> Tự động tiến tới đợt quái kế tiếp (và tự bật nhảy vượt cột đá!)
         if not living:
             self.ai_move_in = 1.0
             self.ai_status_txt = "TIẾN QUÂN TỐC ĐỘ CAO"
+            for w in self.walls:
+                if 0 < (w.rect.left - self.px) <= 46 and self.on_ground and self.ai_jump_cd <= 0.0:
+                    self.ai_jump_cd = 0.35
+                    self.ai_status_txt = "NHẢY VƯỢT CỘT ĐÁ!"
+                    self.activate_skill("JUMP")
+                    break
             return
 
         # 7. Chọn mục tiêu tối ưu (ưu tiên quái Hypercharge để lấy Hyper Slash, sau đó quái gần nhất)
@@ -5974,7 +7511,7 @@ class ShadowOfTheLastClanGame:
         right_near = any(e.x > self.px and (e.x - self.px) <= 74.0 for e in living)
 
         # 8. Đổi vũ khí chiến thuật tự động (Song Đao phá giáp Oni / Trọng Kiếm khi đông quái / Katana linh hoạt)
-        desired_wep = 1 if (tgt.kind == "ARMORED_ONI" and tgt.armor_intact and not self.hypercharged) else (
+        desired_wep = 1 if (tgt.kind == "ARMORED_ONI" and tgt.armor_intact and not self.hypercharge_ready) else (
             2 if (len(close_enemies) >= 2 and adx <= 95.0) else 0
         )
         if self.weapon_idx != desired_wep and self.ai_action_cd <= 0.0:
@@ -5983,40 +7520,55 @@ class ShadowOfTheLastClanGame:
             self.activate_skill("WEAPON_SWITCH")
             return
 
-        # 9. Bị kẹp 2 phía -> Tung Z-Depth Force Push đẩy văng toàn bộ!
+        # 9. Phóng ngay Vạn Kiếm Quy Tông khi đã triệu hồi xong!
+        if self.sword_array_state == "READY" and self.floating_swords:
+            self.ai_status_txt = "VẠN KIẾM TỀ PHÁT!"
+            self.activate_skill("SWORD_LAUNCH")
+            return
+
+        # 9b. Bị kẹp 2 phía -> Tung Z-Depth Force Push đẩy văng toàn bộ!
         if left_near and right_near and self.ai_action_cd <= 0.0:
             self.ai_action_cd = 0.36
             self.ai_status_txt = "Z-DEPTH FORCE PUSH!"
             self.activate_skill("FORCE_PUSH", 1.55)
             return
 
-        # 10. Tự động Vẽ Chưởng Kết Ấn (5 Ấn Chú Hình Học) theo tình huống chiến thuật
+        # 10. SPAM LIÊN HOÀN MỌI TUYỆT KỸ & KẾT ẤN (Vạn Kiếm, 5 Ấn Chú, Hỏa Long, Lôi Độn) — mượt 60 FPS không đứng hình!
         if self.ai_jutsu_cd <= 0.0:
-            if self.player_hp < self.player_max_hp * 0.65 and self.vortex_barrier_timer <= 0.0:
-                self.ai_jutsu_cd = 2.8
-                self.ai_status_txt = "○ BÁT QUÁI THẦN KHIÊN"
-                self.activate_skill("JUTSU_CIRCLE")
+            self.ai_jutsu_cd = 0.78
+            self.ai_jutsu_flip = (self.ai_jutsu_flip + 1) % 7
+            step_j = self.ai_jutsu_flip
+            if step_j == 0 and self.sword_array_state == "NONE" and not self.launched_swords:
+                self.ai_status_txt = "VẠN KIẾM QUY TÔNG!"
+                self.activate_skill("SWORD_SUMMON")
                 return
-            if len(close_enemies) >= 2 and adx <= 185.0:
-                self.ai_jutsu_cd = 2.2
-                self.ai_status_txt = "∨ LÔI THẦN GIÁNG THẾ"
+            if step_j == 1:
+                self.ai_status_txt = "★ NGŨ TINH BỘC PHÁ!"
+                self.activate_skill("JUTSU_STAR")
+                return
+            if step_j == 2:
+                self.ai_status_txt = "∨ LÔI THẦN GIÁNG THẾ!"
                 self.activate_skill("JUTSU_V_SHAPE")
                 return
-            if 145.0 <= adx <= 300.0 and tgt.kind != "TENGU":
-                self.ai_jutsu_cd = 2.0
-                self.ai_status_txt = "― THUẤN BỘ PHONG TRẢM"
+            if step_j == 3:
+                self.ai_status_txt = "✕ SONG ĐAO TUYỆT SÁT!"
+                self.activate_skill("JUTSU_CROSS")
+                return
+            if step_j == 4 and tgt.kind != "TENGU":
+                self.ai_status_txt = "― THUẤN BỘ PHONG TRẢM!"
                 self.activate_skill("JUTSU_LINE")
                 return
-            if tgt.kind in ("DEMON_LORD", "ARMORED_ONI") or len(living) >= 2:
-                self.ai_jutsu_cd = 1.95
-                self.ai_jutsu_flip = (self.ai_jutsu_flip + 1) % 2
-                if self.ai_jutsu_flip == 0:
-                    self.ai_status_txt = "★ NGŨ TINH BỘC PHÁ"
-                    self.activate_skill("JUTSU_STAR")
-                else:
-                    self.ai_status_txt = "✕ SONG ĐAO TUYỆT SÁT"
-                    self.activate_skill("JUTSU_CROSS")
+            if step_j == 5 and self.chakra >= 35.0:
+                self.ai_status_txt = "HỎA LONG / LÔI ĐỘN!"
+                self.activate_skill("FIREBALL_JUTSU" if (len(living) % 2 == 0) else "LIGHTNING_JUTSU")
                 return
+            if self.vortex_barrier_timer <= 0.0:
+                self.ai_status_txt = "○ BÁT QUÁI THẦN KHIÊN!"
+                self.activate_skill("JUTSU_CIRCLE")
+                return
+            self.ai_status_txt = "★ NGŨ TINH BỘC PHÁ!"
+            self.activate_skill("JUTSU_STAR")
+            return
 
         # 11. Săn Quỷ Bay Tengu trên không bằng chuỗi Guillotine Boost!
         if tgt.kind == "TENGU" and adx <= 120.0:
@@ -6054,6 +7606,65 @@ class ShadowOfTheLastClanGame:
                 self.ai_status_txt = "PHI TIÊU RỈA MÁU!"
                 self.activate_skill("SHURIKEN")
 
+    def _detonate_planted_swords(self):
+        """Thanh kiếm cuối cùng chạm mục tiêu: lóe màn hình vàng-trắng 0.12s & nổ đồng loạt toàn bộ kiếm cắm trên sàn!"""
+        self.sound.play("finisher_boom", 1.0)
+        self.vfx.screen_flash(COL_GOLD, 0.12)
+        self._shake(0.42, 9.5)
+        blast_xs = [ps["x"] for ps in self.planted_swords] if self.planted_swords else [self.px + self.facing * 140.0]
+        for idx_p, bx in enumerate(blast_xs):
+            if idx_p % 2 == 0:
+                self.vfx.add_shockwave(bx, GROUND_Y - 6, 78, COL_GOLD, dur=0.38)
+                self.vfx.add_shockwave(bx, GROUND_Y, 64, COL_CYAN, style="GROUND", dur=0.34)
+                self.vfx.add_curved_sparks(bx, GROUND_Y - 8, COL_GOLD, 8, 220.0)
+        for e in list(self.enemies):
+            if e.hp > 0:
+                in_blast = any(abs(e.x - bx) <= 115.0 for bx in blast_xs) or abs(e.x - self.px) <= 300.0
+                if in_blast:
+                    pdir = 1 if e.x >= self.px else -1
+                    self._register_combo()
+                    self._gain_rage(10.0)
+                    e.state = "STUNNED"
+                    e.state_timer = max(e.state_timer, 1.4)
+                    self.vfx.add_curved_sparks(e.x, e.center_y(), COL_GOLD, 12, 240.0)
+                    self._damage_enemy(e, 65, hyper=True, weapon_breaks_armor=True, knock_vx=pdir * 280.0, knock_vy=-220.0)
+        self.vfx.add_float("VẠN KIẾM BỘC PHÁ!", self.px + self.facing * 90, self.py - 76, COL_GOLD, big=True)
+        # Giữ kiếm cắm mờ nhẹ thêm 0.35s sau vụ nổ rồi tan biến
+        for ps in self.planted_swords:
+            ps["life"] = min(ps["life"], 0.35)
+
+    def _complete_awakening_transform(self):
+        """Hoàn tất 1.4s gồng Ki kiểu Songoku: phát nổ trầm, lóe vàng-tím, đẩy văng quái 240px & bật Super Rage 15s!"""
+        self.rage = 0.0
+        self.kumori_timer = 15.0
+        self.hypercharge_ready = True
+        self.chakra = self.max_chakra
+        self.invuln_timer = max(self.invuln_timer, 0.9)
+        self.transform_rocks.clear()
+        self.pstate = "IDLE" if self.on_ground else "JUMP"
+        self.sound.play("finisher_boom", 1.0)
+        self.sound.play("kumori", 1.0)
+        self.vfx.screen_flash(COL_GOLD, 0.34)
+        self.vfx.add_shockwave(self.px, self.py - 22, 175, COL_GOLD, dur=0.46)
+        self.vfx.add_shockwave(self.px, self.py - 22, 138, COL_PURPLE, dur=0.42)
+        self.vfx.add_shockwave(self.px, GROUND_Y, 150, COL_GOLD, style="GROUND", dur=0.42)
+        self.vfx.add_curved_sparks(self.px, self.py - 22, COL_GOLD, 28, 290.0)
+        self.vfx.add_curved_sparks(self.px, self.py - 22, COL_PURPLE, 22, 250.0)
+        self._shake(0.45, 10.0)
+        for e in list(self.enemies):
+            if e.hp > 0 and abs(e.x - self.px) <= 240.0:
+                pdir = 1 if e.x >= self.px else -1
+                e.knockback_vx = pdir * (240.0 if e.kind == "DEMON_LORD" else 420.0)
+                if e.kind not in ("TENGU", "DEMON_LORD"):
+                    e.vy = -210.0
+                e.state = "STUNNED"
+                e.state_timer = max(e.state_timer, 1.6)
+                self._register_combo()
+                self._damage_enemy(e, 45, hyper=True, knock_vx=pdir * 380.0, knock_vy=-195.0)
+        self._mark_dojo("KUMORI")
+        self._add_callout("SUPER RAGE • GIẢI PHÓNG NỘ KHÍ!", "15 GIÂY SIÊU BIẾN HÌNH • SÁT THƯƠNG x1.5 & SÉT KI", COL_GOLD, dur=2.0)
+        self.vfx.add_float("SUPER RAGE AWAKENED (15s)!", self.px, self.py - 72, COL_GOLD, big=True)
+
     def update(self, dt: float):
         real_dt = min(0.05, dt)
         self.anim_time += real_dt
@@ -6089,8 +7700,10 @@ class ShadowOfTheLastClanGame:
                     lf[0] = random.uniform(360, SCREEN_WIDTH + 100)
                     lf[1] = random.uniform(-45, SCREEN_HEIGHT * 0.40)
 
-        # Nhận cử chỉ từ luồng Webcam nền (bật chế độ Vẽ Chưởng trên không khi đang PLAYING)
+        # Nhận cử chỉ từ luồng Webcam nền (bật chế độ Vẽ Chưởng & Gồng Ki khi đang PLAYING)
         self.hand_ctrl.set_spellcasting_enabled(self.game_state == "PLAYING")
+        self.hand_ctrl.set_awakening_ready(self.game_state == "PLAYING" and self.rage >= 100.0 and self.kumori_timer <= 0.0 and self.transform_timer <= 0.0)
+        self.hand_ctrl.set_swords_ready(self.game_state == "PLAYING" and self.sword_array_state == "READY" and len(self.floating_swords) > 0)
         skills, self.cam_surf, self.raw_gesture, self.confirmed_gesture, self.move_state, _idx_dx, self.last_skill_time, ctrl_ult, self.streak_count = self.hand_ctrl.poll_skills()
         self.analog_move = self.hand_ctrl.get_control_status()
         self.last_ult_t = max(self.last_ult_t, ctrl_ult)
@@ -6145,7 +7758,9 @@ class ShadowOfTheLastClanGame:
         if self.cutscene.finisher_active or self.cutscene.cutin_timer > 0:
             return
 
-        sim_scale = 0.0 if self.hitstop_t > 0 else (SLOWMO_SCALE if self.slowmo_t > 0 else 1.0)
+        is_air_casting_now, air_pts_now, _air_f_now = self.hand_ctrl.get_air_draw_state()
+        focus_slow = 0.40 if (is_air_casting_now and len(air_pts_now) >= 6 and not self.ai_autoplay) else 1.0
+        sim_scale = 0.0 if self.hitstop_t > 0 else (SLOWMO_SCALE if self.slowmo_t > 0 else focus_slow)
         sim_dt = real_dt * sim_scale
         self.vfx.update(sim_dt)
 
@@ -6163,13 +7778,162 @@ class ShadowOfTheLastClanGame:
             self.player_hp = min(self.player_max_hp, self.player_hp + 15.0 * real_dt)
 
         # Âm thanh Thích Ứng 3 tầng: Sáo trúc/mưa tĩnh lặng <-> Taiko 145 BPM <-> Boss Theme 165 BPM
-        is_boss = any((e.hp > 0 and e.kind == "DEMON_LORD") for e in self.enemies)
+        is_boss = any((e.hp > 0 and e.is_boss) for e in self.enemies)
         in_combat = is_boss or any((e.hp > 0 and abs(e.x - self.px) <= 460.0) for e in self.enemies)
         self.sound.update_adaptive_bgm(real_dt, in_combat=in_combat, is_boss=is_boss)
 
-        self.chakra = min(self.max_chakra, self.chakra + 5.5 * sim_dt)
+        dcfg_u = DIFFICULTY_CONFIGS.get(self.difficulty, DIFFICULTY_CONFIGS["NORMAL"])
+        self.chakra = min(self.max_chakra, self.chakra + 5.5 * dcfg_u.get("chakra_mult", 1.0) * sim_dt)
+        if dcfg_u.get("hp_regen", 0.0) > 0.0 and self.player_hp > 0:
+            self.player_hp = min(self.player_max_hp, self.player_hp + dcfg_u["hp_regen"] * sim_dt)
+        # Cập nhật VẠN KIẾM QUY TÔNG (20 thanh kiếm ánh sáng 2 lớp 3D & kiếm đã phóng)
+        if self.sword_array_state in ("SUMMONING", "READY"):
+            if self.sword_array_state == "SUMMONING":
+                self.sword_summon_t = max(0.0, self.sword_summon_t - real_dt)
+                if self.sword_summon_t <= 0.0:
+                    self.sword_array_state = "READY"
+            else:
+                self.sword_ready_t = max(0.0, self.sword_ready_t - sim_dt)
+                if self.sword_ready_t <= 0.0:
+                    self.activate_skill("SWORD_LAUNCH")
+            living_sw = [e for e in self.enemies if e.hp > 0]
+            near_e = min(living_sw, key=lambda e: abs(e.x - self.px)) if living_sw else None
+            sky_anchor_x = max(120.0, min(WORLD_WIDTH - 120.0, self.px + self.facing * 95.0))
+            el_sum = 1.0 - self.sword_summon_t
+            for sw in self.floating_swords:
+                sw["alpha"] = max(0.0, min(1.0, (el_sum - sw["spawn_delay"]) / 0.22)) if self.sword_array_state == "SUMMONING" else 1.0
+                vib = math.sin(self.anim_time * 20.0 + sw["phase"]) * 2.4
+                sw["x"] = max(24.0, min(WORLD_WIDTH - 24.0, sky_anchor_x + sw["sky_dx"]))
+                sw["y"] = sw["sky_y"] + vib
+                if near_e is not None:
+                    sw["aim_ang"] = math.atan2(near_e.center_y() - sw["y"], near_e.x - sw["x"])
+                else:
+                    sw["aim_ang"] = math.pi * 0.5 + (0.14 if self.facing >= 0 else -0.14)
+
+        if self.launched_swords:
+            alive_ls = []
+            living_all = [e for e in self.enemies if e.hp > 0]
+            for idx_ls, ls in enumerate(self.launched_swords):
+                if ls["delay"] > 0.0:
+                    ls["delay"] -= sim_dt
+                    alive_ls.append(ls)
+                    continue
+                if not ls["launched"]:
+                    ls["launched"] = True
+                    if idx_ls % 2 == 0:
+                        self.sound.play("finisher_whoosh", 0.52)
+                ls["life"] -= sim_dt
+                if ls["life"] <= 0.0:
+                    continue
+                # Quỹ đạo cong homing mượt: lao về phía địch gần nhất / Boss, xuyên qua rồi cắm xuống GROUND_Y!
+                tgt = ls.get("tgt")
+                if (tgt is None or tgt.hp <= 0) and living_all:
+                    tgt = min(living_all, key=lambda e: abs(e.x - ls["x"]))
+                    ls["tgt"] = tgt
+                if tgt is not None and tgt.hp > 0 and id(tgt) not in ls["hit_ids"]:
+                    tx_h, ty_h = tgt.x, tgt.center_y() + 8.0
+                else:
+                    tx_h, ty_h = ls["fallback_x"], float(GROUND_Y + 6.0)
+                des_a = math.atan2(ty_h - ls["y"], tx_h - ls["x"])
+                spd = ls["spd"]
+                ls["vx"] = lerp(ls["vx"], math.cos(des_a) * spd, min(1.0, 10.5 * sim_dt))
+                ls["vy"] = lerp(ls["vy"], math.sin(des_a) * spd, min(1.0, 10.5 * sim_dt))
+                # Đảm bảo kiếm luôn chúi dần xuống mặt sàn sau khi xuyên mục tiêu
+                if ls["hit_ids"]:
+                    ls["vy"] = max(ls["vy"], 240.0)
+                ls["ang"] = math.atan2(ls["vy"], ls["vx"])
+                ls["x"] += ls["vx"] * sim_dt
+                ls["y"] += ls["vy"] * sim_dt
+                ls["trail"].append((ls["x"], ls["y"]))
+
+                # Xuyên qua kẻ địch (không biến mất mà tiếp tục lao xuống cắm mặt đất!)
+                for e in list(self.enemies):
+                    if e.hp > 0 and id(e) not in ls["hit_ids"]:
+                        if abs(e.x - ls["x"]) <= (e.w * 0.55 + 14) and abs(e.center_y() - ls["y"]) <= (e.h * 0.55 + 14):
+                            ls["hit_ids"].add(id(e))
+                            self._register_combo()
+                            self._gain_rage(4.0)
+                            self.vfx.add_curved_sparks(ls["x"], ls["y"], COL_CYAN if ls["layer"] == 0 else COL_GOLD, 6, 165.0)
+                            self._damage_enemy(e, 22 if ls["layer"] == 1 else 18, hyper=False, weapon_breaks_armor=True, knock_vx=(1 if ls["vx"] >= 0 else -1) * 90.0, knock_vy=-45.0)
+
+                # Chạm mặt đất (GROUND_Y) -> Cắm nghiêng lại trên sàn trong 1.2 giây kèm tia lửa cong!
+                if ls["y"] >= GROUND_Y:
+                    plant_x = max(24.0, min(WORLD_WIDTH - 24.0, ls["x"]))
+                    plant_ang = max(0.35, min(math.pi - 0.35, ls["ang"]))
+                    self.planted_swords.append({
+                        "x": plant_x,
+                        "y": float(GROUND_Y),
+                        "ang": plant_ang,
+                        "length": ls["length"],
+                        "layer": ls["layer"],
+                        "life": 1.2,
+                        "phase": random.uniform(0.0, math.tau),
+                    })
+                    self.vfx.add_curved_sparks(plant_x, GROUND_Y - 2, COL_GOLD if ls["layer"] == 1 else COL_CYAN, 6, 155.0)
+                    self.vfx.add_shockwave(plant_x, GROUND_Y, 20, COL_CYAN, style="GROUND", dur=0.18)
+                elif -60 <= ls["x"] <= WORLD_WIDTH + 60 and ls["y"] >= -120:
+                    alive_ls.append(ls)
+            self.launched_swords = alive_ls
+
+            # Thanh kiếm cuối cùng vừa chạm mục tiêu / cắm đất -> ĐỒNG LOẠT PHÁT NỔ TOÀN BỘ 20 KIẾM!
+            if self.sword_volley_active and len(self.launched_swords) == 0:
+                self.sword_volley_active = False
+                self._detonate_planted_swords()
+
+        if self.planted_swords:
+            for ps in self.planted_swords:
+                ps["life"] -= real_dt
+            self.planted_swords = [ps for ps in self.planted_swords if ps["life"] > 0.0]
+
+        # Cập nhật tia sét Super Saiyan giật lách tách mỗi 0.08s khi đang gồng Ki hoặc đang biến hình!
+        if self.transform_timer > 0 or self.kumori_timer > 0:
+            self.ssj_spark_t -= real_dt
+            if self.ssj_spark_t <= 0.0:
+                self.ssj_spark_t = 0.08
+                self.ssj_bolts = []
+                n_bolts = 3 if self.transform_timer > 0 else 2
+                for bi in range(n_bolts):
+                    a1 = random.uniform(0.0, math.tau)
+                    a2 = a1 + random.uniform(0.8, 2.2)
+                    r1 = random.uniform(12.0, 26.0)
+                    r2 = random.uniform(18.0, 34.0)
+                    p1 = (math.cos(a1) * r1, -22.0 + math.sin(a1) * r1 * 1.15)
+                    p2 = (math.cos(a2) * r2, -22.0 + math.sin(a2) * r2 * 1.15)
+                    bcol = COL_GOLD if (bi % 2 == 0) else COL_CYAN
+                    self.ssj_bolts.append((_gen_lightning(p1, p2, segs=5, jitter=5.5), bcol))
+        else:
+            self.ssj_bolts = []
         if self.kumori_timer > 0:
             self.kumori_timer = max(0.0, self.kumori_timer - real_dt)
+        if self.transform_timer > 0:
+            self.transform_timer = max(0.0, self.transform_timer - real_dt)
+            u_tr = 1.0 - (self.transform_timer / max(0.1, self.transform_max))
+            self._shake(0.10, lerp(2.0, 9.0, u_tr))
+            self.invuln_timer = max(self.invuln_timer, 0.7)
+            self.pvx = 0.0
+            self.transform_rock_cd -= real_dt
+            if self.transform_rock_cd <= 0.0:
+                self.transform_rock_cd = 0.065
+                self.transform_rocks.append({
+                    "x": self.px + random.uniform(-78.0, 78.0),
+                    "y": float(GROUND_Y - random.uniform(1.0, 8.0)),
+                    "vx": random.uniform(-16.0, 16.0),
+                    "vy": -random.uniform(32.0, 82.0),
+                    "size": random.choice((3, 4, 5, 6)),
+                    "phase": random.uniform(0.0, math.tau),
+                    "col": random.choice(((74, 62, 86), (105, 86, 118), (145, 118, 72))),
+                })
+                self.vfx.add_curved_sparks(self.px + random.uniform(-24, 24), self.py - random.uniform(6, 36), COL_GOLD if random.random() < 0.6 else COL_PURPLE, 4, 140.0 + 110.0 * u_tr)
+                if random.random() < 0.45:
+                    self.vfx.add_shockwave(self.px, GROUND_Y, int(45 + 65 * u_tr), COL_GOLD if u_tr > 0.5 else COL_PURPLE, style="GROUND", dur=0.22)
+            for rk in self.transform_rocks:
+                rk["x"] += (rk["vx"] + math.sin(self.anim_time * 10.0 + rk["phase"]) * 18.0) * real_dt
+                rk["y"] += rk["vy"] * real_dt
+                rk["vy"] -= 28.0 * real_dt
+            self.transform_rocks = [rk for rk in self.transform_rocks if rk["y"] > (GROUND_Y - 190)]
+            if self.transform_timer <= 0.0:
+                self._complete_awakening_transform()
+            return
         if self.vortex_barrier_timer > 0:
             self.vortex_barrier_timer = max(0.0, self.vortex_barrier_timer - real_dt)
             # Bát Quái Thần Khiên: Đẩy lùi quái áp sát & phản 100% đạn địch!
@@ -6199,9 +7963,18 @@ class ShadowOfTheLastClanGame:
             if self.game_state != "PLAYING" or self.cutscene.finisher_active or self.cutscene.cutin_timer > 0:
                 return
 
-        # Chế độ AI Tự Chơi Như Hack (Godlike Bot [F4])
+        # Chế độ AI Tự Chơi Như Hack (Godlike Bot [F4]): chống đứng hình hitstop & giới hạn pool đạn giữ 60 FPS tuyệt đối!
         if self.ai_autoplay:
+            self.chakra = min(self.max_chakra, self.chakra + 18.0 * real_dt)
             self._update_ai_autoplay(sim_dt)
+            if self.hitstop_t > 0.02:
+                self.hitstop_t = 0.0
+            if len(self.projectiles) > 42:
+                self.projectiles = self.projectiles[-32:]
+            if len(self.vfx.floats) > 10:
+                self.vfx.floats = self.vfx.floats[-8:]
+            if len(self.vfx.pixels) > 95:
+                self.vfx.pixels = self.vfx.pixels[-65:]
             if self.game_state != "PLAYING" or self.cutscene.finisher_active or self.cutscene.cutin_timer > 0:
                 return
 
@@ -6254,11 +8027,11 @@ class ShadowOfTheLastClanGame:
 
         self.px = max(18.0, min(WORLD_WIDTH - 24.0, self.px))
 
-        # Kiểm tra va chạm ngang với Cột Đền -> kích hoạt Bám Tường (Wall Cling) khi đang trên không!
+        # Kiểm tra va chạm ngang với Cột Đền (chỉ chặn ngang khi Kage thấp hơn đỉnh cột; cho phép nhảy đậu lên đỉnh cột!)
         self.wall_cling_dir = 0
         kenji_r = pygame.Rect(int(self.px - 9), int(self.py - 38), 18, 36)
         for w in self.walls:
-            if kenji_r.colliderect(w.rect):
+            if kenji_r.colliderect(w.rect) and self.py > (w.rect.top + 8):
                 if prev_x <= w.rect.left:
                     self.px = float(w.rect.left - 9)
                     if not self.on_ground and self.pvy > -40:
@@ -6277,20 +8050,32 @@ class ShadowOfTheLastClanGame:
                     self.vfx.add_pixel_explosion(self.px + self.wall_cling_dir * 8, self.py - 18, (COL_CYAN, COL_WHITE), 1)
             self.py += self.pvy * sim_dt
 
-        # Đứng trên Mái Ngói Tầng Trên (Roof Platforms)
+        # Đứng trên Đỉnh Cột Đền & Mái Ngói Tầng Trên (Roof Platforms)
         landed = False
         if self.pvy >= 0 and not keys[pygame.K_DOWN] and self.move_state != "CROUCH":
-            for pl in self.platforms:
-                if (pl.x - 6) <= self.px <= (pl.x + pl.w + 6) and prev_y <= (pl.y + 8) and self.py >= pl.y:
-                    self.py = float(pl.y)
+            for w in self.walls:
+                if (w.rect.left - 8) <= self.px <= (w.rect.right + 8) and prev_y <= (w.rect.top + 10) and self.py >= w.rect.top:
+                    self.py = float(w.rect.top)
                     self.pvy = 0.0
                     self.on_ground = True
+                    self.air_jumps_left = 1
                     landed = True
-                    if self.pstate in ("JUMP", "AIR_SLASH"):
-                        self.pstate = "IDLE"
                     break
+            if not landed:
+                for pl in self.platforms:
+                    if (pl.x - 6) <= self.px <= (pl.x + pl.w + 6) and prev_y <= (pl.y + 8) and self.py >= pl.y:
+                        self.py = float(pl.y)
+                        self.pvy = 0.0
+                        self.on_ground = True
+                        self.air_jumps_left = 1
+                        landed = True
+                        break
+            if landed and self.pstate in ("JUMP", "AIR_SLASH"):
+                self.pstate = "IDLE"
         if not landed and self.on_ground and self.py < GROUND_Y - 2:
-            if not any((pl.x - 6) <= self.px <= (pl.x + pl.w + 6) and abs(self.py - pl.y) < 8 for pl in self.platforms):
+            on_plat = any((pl.x - 6) <= self.px <= (pl.x + pl.w + 6) and abs(self.py - pl.y) < 8 for pl in self.platforms)
+            on_wall_top = any((w.rect.left - 8) <= self.px <= (w.rect.right + 8) and abs(self.py - w.rect.top) < 8 for w in self.walls)
+            if not (on_plat or on_wall_top):
                 self.on_ground = False
         if self.py >= GROUND_Y:
             if not self.on_ground:
@@ -6299,6 +8084,7 @@ class ShadowOfTheLastClanGame:
             self.py = float(GROUND_Y)
             self.pvy = 0.0
             self.on_ground = True
+            self.air_jumps_left = 1
             if self.pstate in ("JUMP", "AIR_SLASH"):
                 self.pstate = "IDLE"
 
@@ -6329,8 +8115,9 @@ class ShadowOfTheLastClanGame:
             if self.px >= nxt_x - 360.0:
                 self.wave_idx += 1
                 self._spawn_wave(self.wave_idx)
-                if any(e.kind == "DEMON_LORD" for e in self.enemies):
-                    self._add_callout("BOSS XUẤT HIỆN!", "GIANT DEMON LORD: KUROGANE", COL_CRIMSON_HP, dur=2.1)
+                boss_sp = next((e for e in self.enemies if e.is_boss), None)
+                if boss_sp is not None:
+                    self._add_callout("BOSS XUẤT HIỆN!", boss_sp.name.upper(), COL_CRIMSON_HP, dur=2.1)
                 else:
                     self._add_callout(f"WAVE {self.wave_idx + 1}", self.stage_title, COL_CYAN, dur=1.45)
 
@@ -6474,24 +8261,174 @@ class ShadowOfTheLastClanGame:
         if self.on_ground:
             pygame.draw.ellipse(surf, (10, 6, 16), (sx - 12, sy - 3, 24, 6))
 
+        # Hào quang Gồng Ki Super Saiyan (trong 1.4s biến hình) & Mảnh đá bay ngược lên trời!
+        if self.sword_array_state in ("SUMMONING", "READY") and self.floating_swords:
+            # Giai đoạn triệu hồi 1.0s: làm tối nhẹ hậu cảnh 45% + mở vòng tròn kiếm trận cổ đại TRÊN BẦU TRỜI!
+            if self.sword_array_state == "SUMMONING":
+                dim_sw = pygame.Surface((PIXEL_W, PIXEL_H), pygame.SRCALPHA)
+                dim_sw.fill((6, 10, 22, 115))
+                surf.blit(dim_sw, (0, 0))
+            sky_sx = int(max(60.0, min(PIXEL_W - 60.0, (self.px + self.facing * 95.0) - self.camera_x)))
+            sky_sy = 54
+            _PixelGlow.circle(surf, sky_sx, sky_sy, 64, COL_CYAN, 0.75)
+            _PixelGlow.circle(surf, sky_sx, sky_sy, 42, COL_GOLD, 0.68)
+            mc_r = 50
+            mc_s = pygame.Surface((mc_r * 2 + 12, mc_r * 2 + 12), pygame.SRCALPHA)
+            mc0 = mc_r + 6
+            pygame.draw.circle(mc_s, (*COL_CYAN, 175), (mc0, mc0), mc_r, 2)
+            pygame.draw.circle(mc_s, (*COL_GOLD, 200), (mc0, mc0), mc_r - 8, 1)
+            for k in range(8):
+                a = self.anim_time * 2.4 + k * (math.tau / 8.0)
+                p1 = (mc0 + int(math.cos(a) * (mc_r - 8)), mc0 + int(math.sin(a) * (mc_r - 8)))
+                p2 = (mc0 + int(math.cos(a) * (mc_r + 4)), mc0 + int(math.sin(a) * (mc_r + 4)))
+                pygame.draw.line(mc_s, (*COL_GOLD, 210), p1, p2, 2)
+            for sgn in (1.0, -1.0):
+                t_pts = [
+                    (mc0 + int(math.cos(self.anim_time * 1.8 * sgn + k * (math.tau / 3.0)) * (mc_r - 10)),
+                     mc0 + int(math.sin(self.anim_time * 1.8 * sgn + k * (math.tau / 3.0)) * (mc_r - 10)))
+                    for k in range(3)
+                ]
+                pygame.draw.polygon(mc_s, (*COL_CYAN, 145), t_pts, 1)
+            surf.blit(mc_s, (sky_sx - mc0, sky_sy - mc0), special_flags=pygame.BLEND_ADD)
+
+            # Vẽ lớp kiếm phía SAU trên bầu trời (layer 0 — nhỏ/sẫm hơn tạo chiều sâu 3D)
+            for sw in self.floating_swords:
+                if sw["layer"] != 0 or sw["alpha"] <= 0.05:
+                    continue
+                self._draw_spirit_sword_pixel(surf, sw["x"] - self.camera_x, sw["y"], sw["aim_ang"], sw["length"], False)
+
+        if self.transform_timer > 0:
+            u_tr = 1.0 - (self.transform_timer / max(0.1, self.transform_max))
+            dim_s = pygame.Surface((PIXEL_W, PIXEL_H), pygame.SRCALPHA)
+            dim_s.fill((10, 6, 22, int(115 * (0.35 + 0.65 * u_tr))))
+            surf.blit(dim_s, (0, 0))
+            aura_r = int(28 + 38 * u_tr + math.sin(self.anim_time * 28.0) * 6)
+            _PixelGlow.circle(surf, sx, sy - 22, aura_r, COL_GOLD, 0.95)
+            _PixelGlow.circle(surf, sx, sy - 22, int(aura_r * 0.72), COL_PURPLE, 0.85)
+            # Cột năng lượng Ki bốc cháy thẳng lên trời (chặn sy <= 0 gây lỗi Surface)
+            col_w = max(4, int(14 + 26 * u_tr))
+            beam_h = max(4, int(sy))
+            beam = pygame.Surface((col_w * 2, beam_h), pygame.SRCALPHA)
+            pygame.draw.rect(beam, (*COL_GOLD, int(75 + 90 * u_tr)), (0, 0, col_w * 2, beam_h))
+            pygame.draw.rect(beam, (*COL_WHITE, int(110 + 110 * u_tr)), (col_w // 2, 0, col_w, beam_h))
+            surf.blit(beam, (sx - col_w, 0), special_flags=pygame.BLEND_ADD)
+            # Các mảnh đá pixel dưới mặt đất bay lơ lửng ngược lên trời quanh Kage
+            for rk in self.transform_rocks:
+                rx_i, ry_i = int(rk["x"] - self.camera_x), int(rk["y"])
+                sz = rk["size"]
+                if -12 <= rx_i <= PIXEL_W + 12:
+                    pygame.draw.rect(surf, rk["col"], (rx_i - sz // 2, ry_i - sz // 2, sz, sz))
+                    pygame.draw.rect(surf, COL_GOLD, (rx_i - sz // 2, ry_i - sz // 2, sz, 1))
+
+        # Vòng tụ lực "ĐANG GỒNG KI..." quanh Kage khi đang nắm chặt 2 bàn tay trên Webcam (1.2s)
+        ki_chg, ki_prog = self.hand_ctrl.get_awakening_charge()
+        if ki_chg and self.transform_timer <= 0:
+            _PixelGlow.circle(surf, sx, sy - 22, int(20 + 18 * ki_prog), COL_GOLD, 0.75)
+            ring_r = 26
+            pygame.draw.arc(surf, COL_GOLD, (sx - ring_r, sy - 22 - ring_r, ring_r * 2, ring_r * 2), math.pi * 0.5, math.pi * 0.5 + math.tau * ki_prog, 3)
+
+        # 1. Hào quang lửa Ki Super Saiyan nhiều lớp (BLEND_ADD) khi đang gồng biến hình HOẶC đang biến hình!
+        if self.transform_timer > 0 or self.kumori_timer > 0:
+            u_tr = (1.0 - (self.transform_timer / max(0.1, self.transform_max))) if self.transform_timer > 0 else 0.72
+            pwr = 1.0 + 0.35 * u_tr if self.transform_timer > 0 else 0.92
+            # Lớp hào quang nền đa lớp (_PixelGlow BLEND_ADD)
+            aura_r = int((26 + 24 * u_tr) + math.sin(self.anim_time * 24.0) * 5)
+            _PixelGlow.circle(surf, sx, sy - 24, aura_r, COL_GOLD, 0.85 * pwr)
+            _PixelGlow.circle(surf, sx, sy - 24, int(aura_r * 0.70), COL_PURPLE if int(self.anim_time * 12) % 2 == 0 else COL_CYAN, 0.72 * pwr)
+
+            # Các dải ngọn lửa Ki bốc thẳng từ chân Kage lên quá đầu, uốn lượn liên tục theo hàm sin & anim_time
+            flame_w, flame_h = 80, 96
+            fl_s = pygame.Surface((flame_w, flame_h), pygame.SRCALPHA)
+            fcx, fbot = flame_w // 2, flame_h - 4
+            for fi, (x_off, h_mul, spd_f, ph_f, f_col) in enumerate((
+                (-16, 0.78, 16.0, 0.0, (255, 215, 0, 145)),
+                (16, 0.78, 15.0, 2.1, (255, 215, 0, 145)),
+                (-9, 0.94, 19.0, 1.1, (255, 215, 0, 185)),
+                (9, 0.94, 18.0, 3.4, (188, 72, 255, 165)),
+                (0, 1.08, 22.0, 0.5, (0, 245, 212, 155)),
+                (0, 0.86, 25.0, 1.8, (255, 255, 240, 200)),
+            )):
+                fh_i = int((56 + 18 * u_tr) * h_mul + math.sin(self.anim_time * spd_f + ph_f) * 7.0)
+                w_base = 11 if fi < 4 else 8
+                sway_mid = math.sin(self.anim_time * spd_f + ph_f) * 5.0
+                sway_tip = math.sin(self.anim_time * (spd_f + 4.0) + ph_f + 1.2) * 7.0
+                pts_f = [
+                    (fcx + x_off - w_base, fbot),
+                    (fcx + x_off - w_base // 2 + sway_mid, fbot - fh_i * 0.55),
+                    (fcx + x_off + sway_tip, max(2, fbot - fh_i)),
+                    (fcx + x_off + w_base // 2 + sway_mid, fbot - fh_i * 0.55),
+                    (fcx + x_off + w_base, fbot),
+                ]
+                pygame.draw.polygon(fl_s, f_col, pts_f)
+            surf.blit(fl_s, (sx - fcx, sy - fbot), special_flags=pygame.BLEND_ADD)
+
         # Hào quang Kumori (Tộc Nhện) bay lơ lửng hỗ trợ sau lưng Kenji!
         if self.kumori_timer > 0:
-            kx = sx - self.facing * 24
+            kx = sx - self.facing * 26
             ky = sy - 16 + int(math.sin(self.anim_time * 7.0) * 5)
             _PixelGlow.circle(surf, kx, ky - 18, 22, COL_PURPLE, 0.85)
             kspr = self.sprites.kumori["R" if self.facing >= 0 else "L"]
             surf.blit(kspr, kspr.get_rect(midbottom=(kx, ky)))
 
-        # Băng trán đỏ vật lý 8 đốt bay phấp phới
+        # Băng trán vật lý 8 đốt: đổi sang màu VÀNG KIM RỰC LỬA (COL_GOLD) khi biến hình Super Saiyan!
         s_pts = [(int(nx - self.camera_x), int(ny)) for nx, ny in self.scarf_nodes]
         if len(s_pts) >= 2:
-            pygame.draw.lines(surf, (175, 22, 42), False, s_pts, 4)
-            pygame.draw.lines(surf, COL_DEMON_RED, False, s_pts, 2)
+            if self.kumori_timer > 0 or self.transform_timer > 0:
+                pygame.draw.lines(surf, (235, 160, 20), False, s_pts, 5)
+                pygame.draw.lines(surf, COL_GOLD, False, s_pts, 3)
+                pygame.draw.lines(surf, COL_WHITE, False, s_pts, 1)
+            else:
+                pygame.draw.lines(surf, (175, 22, 42), False, s_pts, 4)
+                pygame.draw.lines(surf, COL_DEMON_RED, False, s_pts, 2)
 
         spr = self._get_kenji_sprite()
         if self.invuln_timer > 0 and int(self.anim_time * 24.0) % 2 == 0 and self.pstate == "HURT":
             return
-        surf.blit(spr, spr.get_rect(midbottom=(sx, sy)))
+        if self.kumori_timer > 0:
+            # Phóng to sprite nhân vật lên 1.18x (nearest-neighbor giữ pixel sắc nét) + hào quang viền vàng sáng quanh cơ thể!
+            nw = max(4, int(round(spr.get_width() * 1.18)))
+            nh = max(4, int(round(spr.get_height() * 1.18)))
+            spr_big = pygame.transform.scale(spr, (nw, nh))
+            rect_big = spr_big.get_rect(midbottom=(sx, sy))
+            try:
+                outline_pts = pygame.mask.from_surface(spr_big).outline()
+                if len(outline_pts) >= 3:
+                    shifted = [(rect_big.x + ox, rect_big.y + oy) for ox, oy in outline_pts]
+                    pygame.draw.polygon(surf, COL_GOLD, shifted, 2)
+            except Exception:
+                pass
+            surf.blit(spr_big, rect_big)
+        else:
+            surf.blit(spr, spr.get_rect(midbottom=(sx, sy)))
+
+        # Các tia sét Vàng/Cyan nhỏ (_gen_lightning) giật lách tách quanh cơ thể Kage mỗi 0.08 giây!
+        if self.ssj_bolts:
+            for b_pts, b_col in self.ssj_bolts:
+                w_pts = [(sx + int(bx), sy + int(by)) for bx, by in b_pts]
+                if len(w_pts) >= 2:
+                    pygame.draw.lines(surf, b_col, False, w_pts, 2)
+                    pygame.draw.lines(surf, COL_WHITE, False, w_pts, 1)
+
+        # Vẽ lớp kiếm phía TRƯỚC (layer 1 — to & sáng rực hơn tạo chiều sâu 3D) + kiếm đang phóng!
+        if self.sword_array_state in ("SUMMONING", "READY") and self.floating_swords:
+            for sw in self.floating_swords:
+                if sw["layer"] != 1 or sw["alpha"] <= 0.05:
+                    continue
+                self._draw_spirit_sword_pixel(surf, sw["x"] - self.camera_x, sw["y"], sw["aim_ang"], sw["length"], True)
+        # Vẽ kiếm đang cắm nghiêng trên mặt sàn (1.2s phát hào quang nhấp nháy) + dải đuôi ánh sáng trắng-cyan-vàng của kiếm đang bay!
+        for ps in self.planted_swords:
+            psx, psy = ps["x"] - self.camera_x, ps["y"]
+            blink_p = 0.55 + 0.45 * math.sin(self.anim_time * 18.0 + ps["phase"])
+            _PixelGlow.circle(surf, int(psx), int(psy - 8), int(12 + 6 * blink_p), COL_GOLD if ps["layer"] == 1 else COL_CYAN, 0.72 * blink_p)
+            self._draw_spirit_sword_pixel(surf, psx, psy - 6, ps["ang"], ps["length"], ps["layer"] == 1)
+        for ls in self.launched_swords:
+            if ls["delay"] <= 0.0:
+                tr_pts = [(int(tx - self.camera_x), int(ty)) for tx, ty in ls["trail"]]
+                if len(tr_pts) >= 2:
+                    pygame.draw.lines(surf, COL_GOLD if ls["layer"] == 1 else COL_CYAN, False, tr_pts, 4)
+                    pygame.draw.lines(surf, COL_CYAN, False, tr_pts, 2)
+                    pygame.draw.lines(surf, COL_WHITE, False, tr_pts, 1)
+                self._draw_spirit_sword_pixel(surf, ls["x"] - self.camera_x, ls["y"], ls["ang"], ls["length"] + 6, ls["layer"] == 1)
 
         # Hiệu ứng thanh kiếm bùng sáng Tím-Vàng khi HYPERCHARGE READY!
         if self.hypercharge_ready:
@@ -6511,6 +8448,32 @@ class ShadowOfTheLastClanGame:
                 pygame.draw.rect(surf, COL_CYAN if k % 2 == 0 else COL_GOLD, (rx - 1, ry - 1, 3, 3))
         if self.god_mode:
             _PixelGlow.circle(surf, sx, sy - 22, 24, COL_GOLD, 0.35)
+
+    def _draw_spirit_sword_pixel(self, surf: pygame.Surface, sx: float, sy: float, ang: float, length: float, is_front: bool):
+        """Vẽ thanh linh kiếm sử dụng ảnh assets/kiếm.webp (xoay đúng hướng mũi kiếm, 2 lớp chiều sâu 3D)."""
+        base_spr = self.sprites.spirit_sword_front if is_front else self.sprites.spirit_sword_back
+        if base_spr is not None:
+            if is_front:
+                _PixelGlow.circle(surf, int(sx), int(sy), 12, COL_CYAN, 0.55)
+            rot = pygame.transform.rotate(base_spr, -math.degrees(ang))
+            surf.blit(rot, rot.get_rect(center=(int(sx), int(sy))))
+            return
+        # Dự phòng nếu thiếu file ảnh assets/kiếm.webp
+        ca, sa = math.cos(ang), math.sin(ang)
+        px_n, py_n = -sa, ca
+        tip = (int(sx + ca * (length * 0.65)), int(sy + sa * (length * 0.65)))
+        hilt = (int(sx - ca * (length * 0.35)), int(sy - sa * (length * 0.35)))
+        guard1 = (int(sx - ca * (length * 0.16) + px_n * (5 if is_front else 3)), int(sy - sa * (length * 0.16) + py_n * (5 if is_front else 3)))
+        guard2 = (int(sx - ca * (length * 0.16) - px_n * (5 if is_front else 3)), int(sy - sa * (length * 0.16) - py_n * (5 if is_front else 3)))
+        if is_front:
+            _PixelGlow.circle(surf, int(sx), int(sy), 10, COL_CYAN, 0.55)
+            pygame.draw.line(surf, COL_CYAN, hilt, tip, 4)
+            pygame.draw.line(surf, COL_GOLD, guard1, guard2, 2)
+            pygame.draw.line(surf, COL_WHITE, hilt, tip, 2)
+        else:
+            pygame.draw.line(surf, (18, 128, 152), hilt, tip, 3)
+            pygame.draw.line(surf, (150, 120, 48), guard1, guard2, 1)
+            pygame.draw.line(surf, (140, 235, 245), hilt, tip, 1)
 
     # --- Vẽ HUD Đàn Hồi Tối Giản (Fluid In-Game HUD — 1280x720) ---
     def _draw_callouts(self):
@@ -6591,7 +8554,7 @@ class ShadowOfTheLastClanGame:
             _draw_text_shadow(self.screen, f"KUMORI {self.kumori_timer:.1f}s", self.font_label, COL_RAGE_PURPLE, bx + 178, 51)
         elif self.rage >= 100.0:
             blink = (int(self.anim_time * 5.0) % 2 == 0)
-            _draw_text_shadow(self.screen, "[CHẮP 2 TAY: BIẾN HÌNH]", self.font_label, COL_GOLD if blink else COL_RAGE_PURPLE, bx + 178, 51)
+            _draw_text_shadow(self.screen, "[NẮM 2 TAY: BIẾN HÌNH]", self.font_label, COL_GOLD if blink else COL_RAGE_PURPLE, bx + 178, 51)
 
         # Dải vũ khí hiện tại / trạng thái Hypercharge tinh gọn dưới cụm thông số
         wep = self._current_weapon()
@@ -6625,9 +8588,10 @@ class ShadowOfTheLastClanGame:
             self.screen.blit(pill_ai, (ax_ai, ay_ai))
             _draw_text_shadow(self.screen, ai_txt, self.font_label, COL_CYAN, ax_ai + tw_ai // 2, ay_ai + 5, center=True)
 
-        # 2. BỘ ĐẾM ĐIỂM, CHƯƠNG & COMBO (Góc trên chính giữa)
+        # 2. BỘ ĐẾM ĐIỂM, CHƯƠNG, ĐỘ KHÓ & COMBO (Góc trên chính giữa)
         cx = SCREEN_WIDTH // 2
-        _draw_spaced_text(self.screen, f"{self.stage_act}   •   {self.stage_title}", self.font_label, COL_BRASS, cx, 14, spacing=2, center=True)
+        dcfg_h = DIFFICULTY_CONFIGS.get(self.difficulty, DIFFICULTY_CONFIGS["NORMAL"])
+        _draw_spaced_text(self.screen, f"{self.stage_act}   •   {self.stage_title}   •   [{dcfg_h['label']}]", self.font_label, dcfg_h["color"] if self.difficulty != "NORMAL" else COL_BRASS, cx, 14, spacing=2, center=True)
         pygame.draw.line(self.screen, (145, 118, 66), (cx - 110, 33), (cx + 110, 33), 1)
         _draw_text_shadow(self.screen, f"{self.score:06d}   |   {int(math.ceil(self.stage_timer)):03d}s", self.font_ui, COL_IVORY, cx, 38, center=True)
 
@@ -6649,8 +8613,8 @@ class ShadowOfTheLastClanGame:
             pygame.draw.rect(self.screen, (20, 18, 28), (cx - bar_w // 2, 125, bar_w, 3))
             pygame.draw.rect(self.screen, rc, (cx - bar_w // 2, 125, int(bar_w * max(0.0, self.combo_decay / 3.8)), 3))
 
-        # 3. THANH MÁU BOSS ĐIỆN ẢNH (Góc dưới màn hình - Cinema Boss Bar, tránh che không trung!)
-        boss = next((e for e in self.enemies if e.kind == "DEMON_LORD"), None)
+        # 3. THANH MÁU BOSS ĐIỆN ẢNH (Góc dưới màn hình - Cinema Boss Bar cho cả 5 Boss từng màn!)
+        boss = next((e for e in self.enemies if e.is_boss), None)
         if boss:
             bw = 720
             bx_b = (SCREEN_WIDTH - bw) // 2
@@ -6699,7 +8663,7 @@ class ShadowOfTheLastClanGame:
             demo_rows = [
                 ("[1 - 5]", "Nhảy thẳng Stage 1 -> Stage 5", COL_TEAL_CHAKRA),
                 ("[B]", "Nhảy thẳng Phòng Boss Cuối", COL_CRIMSON_HP),
-                ("[R]", "Nạp đầy 100% Nộ (Kumori)", COL_RAGE_PURPLE),
+                ("[R]", "Nạp 100% Nộ -> Nắm 2 bàn tay Gồng Ki", COL_RAGE_PURPLE),
                 ("[F]", "Đưa Boss Vỡ Thế -> Demo Kết Liễu", COL_GOLD),
                 ("[H]", f"Bất Tử God Mode: {'BẬT' if self.god_mode else 'TẮT'}", COL_TEAL_CHAKRA if self.god_mode else COL_GRAY),
                 ("[F4]", f"AI Tự Chơi (Hack): {'BẬT' if self.ai_autoplay else 'TẮT'}", COL_CYAN if self.ai_autoplay else COL_GRAY),
@@ -6725,11 +8689,11 @@ class ShadowOfTheLastClanGame:
         self.screen.blit(leg, (0, SCREEN_HEIGHT - bar_h))
 
         legend_items = [
-            ("MOVE", "Chỉ Trỏ: Trái/Phải/Lên", COL_TEAL_CHAKRA),
-            ("SLASH", "2 Ngón: Trảm kiếm", COL_CYAN),
-            ("GUARD", "Nắm tay: Phòng thủ", COL_BRASS),
+            ("MOVE", "Trái 2 ngón: Trái/Phải/Giơ lên nhảy", COL_TEAL_CHAKRA),
+            ("SLASH", "Phải 2 ngón: Chém", COL_CYAN),
+            ("GUARD", "Nắm tay: Đỡ", COL_BRASS),
             ("SHURIKEN", "Ngón cái: Phi tiêu", COL_GOLD),
-            ("DASH", "Vẩy 5 ngón: Lướt né", COL_IVORY),
+            ("DASH", "3 ngón: Vạn Kiếm | 5 ngón: Lướt", COL_IVORY),
         ]
         lx = 32
         ly = SCREEN_HEIGHT - bar_h // 2
@@ -6819,6 +8783,7 @@ class ShadowOfTheLastClanGame:
             self.screen.blit(rib, (0, 0))
 
         if is_cast and pts:
+            prev_sh, hold_p, _fsh = self.hand_ctrl.get_air_draw_meta()
             tx = int(pts[-1][0] * SCREEN_WIDTH)
             ty = int(pts[-1][1] * SCREEN_HEIGHT)
             # Vòng tròn ma pháp cổ đại xoay nhẹ quanh đầu bút phép thuật
@@ -6831,17 +8796,36 @@ class ShadowOfTheLastClanGame:
                 x1, y1 = c0 + int(math.cos(a) * 32), c0 + int(math.sin(a) * 32)
                 x2, y2 = c0 + int(math.cos(a) * 44), c0 + int(math.sin(a) * 44)
                 pygame.draw.line(mc, (*COL_GOLD, 185), (x1, y1), (x2, y2), 2)
+            if hold_p > 0.04:
+                pygame.draw.arc(mc, (*COL_GOLD, 245), (c0 - 46, c0 - 46, 92, 92), math.pi * 0.5, math.pi * 0.5 + math.tau * hold_p, 4)
             pygame.draw.circle(mc, (255, 255, 255, 240), (c0, c0), 5)
             self.screen.blit(mc, (tx - c0, ty - c0))
-            _draw_spaced_text(self.screen, "KẾT ẤN...", self.font_label, COL_GOLD, tx, ty - 56, spacing=2, center=True)
+            sh_vn = {
+                "STAR": "★ NGŨ TINH — GIỮ YÊN!",
+                "CIRCLE": "○ BÁT QUÁI — GIỮ YÊN!",
+                "V_SHAPE": "∨ LÔI THẦN — GIỮ YÊN!",
+                "CROSS": "✕ SONG TRẢM — GIỮ YÊN!",
+                "LINE": "― PHONG TRẢM — GIỮ YÊN!",
+            }.get(prev_sh, "VẼ HÌNH & GIỮ YÊN...")
+            _draw_spaced_text(self.screen, sh_vn, self.font_label, COL_GOLD, tx, ty - 56, spacing=2, center=True)
 
     def _gesture_pill_info(self) -> tuple:
         """Ánh xạ cử chỉ nhận diện sang (icon_kind, tên tiếng Việt gọn, màu nhấn) cho Gesture Pill."""
         if self.hand_ctrl.is_gesture_locked():
             return "GUARD", "ĐÃ KHÓA CỬ CHỈ [L]", COL_CRIMSON_HP
+        ki_chg, ki_prog = self.hand_ctrl.get_awakening_charge()
+        if ki_chg or self.transform_timer > 0:
+            pct = int(round((1.0 - self.transform_timer / max(0.1, self.transform_max)) * 100)) if self.transform_timer > 0 else int(round(ki_prog * 100))
+            return "ULTIMATE", f"ĐANG GỒNG KI... ({pct}%)", COL_GOLD
         is_cast, _p, _f = self.hand_ctrl.get_air_draw_state()
+        prev_sh, _hp, fade_sh = self.hand_ctrl.get_air_draw_meta()
+        sh_lbls = {"STAR": "★ NGŨ TINH", "CIRCLE": "○ BÁT QUÁI", "V_SHAPE": "∨ LÔI THẦN", "CROSS": "✕ SONG TRẢM", "LINE": "― PHONG TRẢM"}
+        if fade_sh != "NONE":
+            return "JUTSU", f"XUẤT CHIÊU: {sh_lbls.get(fade_sh, fade_sh)}", COL_GOLD
         if is_cast:
-            return "JUTSU", "KẾT ẤN VẼ CHƯỞNG...", COL_GOLD
+            if prev_sh != "NONE":
+                return "JUTSU", f"GIỮ YÊN -> {sh_lbls.get(prev_sh, prev_sh)}", COL_GOLD
+            return "JUTSU", "VẼ HÌNH & GIỮ YÊN...", COL_GOLD
         g = self.confirmed_gesture
         if "ULTIMATE" in g:
             return "ULTIMATE", "HỢP NHẤT TUYỆT KỸ", COL_GOLD
@@ -6852,23 +8836,26 @@ class ShadowOfTheLastClanGame:
         if "LIGHTNING" in g:
             return "JUTSU", "LÔI ĐỘN THIÊN ĐIỂU", COL_CYAN
         if "NORMAL_SLASH" in g:
-            return "SLASH", "TRẢM KIẾM", COL_CYAN
+            tel = self.hand_ctrl.get_cv_telemetry()
+            if tel.get("speed", 0.0) > HEAVY_SLASH_SPEED:
+                return "SLASH", "TRỌNG TRẢM HỎA DIỄM!", COL_ORANGE
+            return "SLASH", "TRẢM KIẾM (2 NGÓN)", COL_CYAN
         if "GUARD" in g:
-            return "GUARD", "PHÒNG THỦ", COL_BRASS
+            return "GUARD", "PHÒNG THỦ (NẮM TAY)", COL_BRASS
         if "SHURIKEN" in g:
-            return "SHURIKEN", "PHI TIÊU", COL_GOLD
+            return "SHURIKEN", "PHI TIÊU (NGÓN CÁI)", COL_GOLD
         if "SHADOW_DASH" in g:
-            return "DASH", "LƯỚT BÓNG", COL_TEAL_CHAKRA
+            return "DASH", "LƯỚT NÉ (VẨY 5 NGÓN)", COL_TEAL_CHAKRA
         if "WEAPON_SWITCH" in g:
-            return "SLASH", "ĐỔI VŨ KHÍ", COL_RAGE_PURPLE
+            return "SLASH", "ĐỔI VŨ KHÍ (NGÓN ÚT)", COL_RAGE_PURPLE
         if self.move_state == "JUMP":
-            return "JUMP", "BẬT NHẢY", COL_CYAN
+            return "JUMP", "BẬT NHẢY (CHỈ LÊN)", COL_CYAN
         if self.move_state == "MOVE_LEFT":
-            return "MOVE", "DI CHUYỂN TRÁI", COL_TEAL_CHAKRA
+            return "MOVE", "CHẠY TRÁI (CHỈ TRÁI)", COL_TEAL_CHAKRA
         if self.move_state == "MOVE_RIGHT":
-            return "MOVE", "DI CHUYỂN PHẢI", COL_TEAL_CHAKRA
+            return "MOVE", "CHẠY PHẢI (CHỈ PHẢI)", COL_TEAL_CHAKRA
         if self.move_state == "CROUCH":
-            return "IDLE", "HẠ THẤP NGƯỜI", COL_BRASS
+            return "IDLE", "HẠ THẤP (CHỈ XUỐNG)", COL_BRASS
         if self.raw_gesture == "NO HAND":
             return "IDLE", "CHỜ TÍN HIỆU TAY", COL_GRAY
         return "IDLE", "SẴN SÀNG", COL_BRASS
@@ -6877,6 +8864,9 @@ class ShadowOfTheLastClanGame:
         """Màu viền phát sáng linh hoạt cho Lăng Kính Nhẫn Thuật theo trạng thái bàn tay."""
         if self.hand_ctrl.is_gesture_locked():
             return COL_CRIMSON_HP
+        ki_chg, _kp = self.hand_ctrl.get_awakening_charge()
+        if ki_chg or self.transform_timer > 0:
+            return COL_GOLD
         is_cast, _p, _f = self.hand_ctrl.get_air_draw_state()
         if is_cast:
             return COL_GOLD
@@ -6921,12 +8911,24 @@ class ShadowOfTheLastClanGame:
             msg = self.hand_ctrl.error_message or "Đang kết nối Webcam..."
             _draw_text_shadow(self.screen, msg[:26], self.font_label, COL_GRAY, wx + ww // 2, wy + wh // 2 + 4, center=True)
 
-        # Viền phát sáng bo góc mềm mại border_radius=14
+        # Viền phát sáng bo góc mềm mại border_radius=14 + Thanh đèn 5 ngón tay trực quan (C T G A U)
         pygame.draw.rect(self.screen, glow_col, (wx, wy, ww, wh), 2, border_radius=rad)
         pygame.draw.rect(self.screen, (255, 250, 238), (wx + 2, wy + 2, ww - 4, wh - 4), 1, border_radius=rad - 2)
+        tel_hud = self.hand_ctrl.get_cv_telemetry()
+        act_f = tel_hud.get("active_fingers", (False, False, False, False, False))
+        f_labels = ("C", "T", "G", "A", "U")
+        for fi, flbl in enumerate(f_labels):
+            is_u = bool(act_f[fi]) if fi < len(act_f) else False
+            fx = wx + 8 + fi * 22
+            fy = wy + 7
+            fp = pygame.Surface((19, 17), pygame.SRCALPHA)
+            pygame.draw.rect(fp, (16, 48, 44, 220) if is_u else (12, 12, 18, 175), (0, 0, 19, 17), border_radius=4)
+            pygame.draw.rect(fp, (*COL_CYAN, 240) if is_u else (90, 92, 108, 160), (0, 0, 19, 17), 1, border_radius=4)
+            self.screen.blit(fp, (fx, fy))
+            _draw_text_shadow(self.screen, flbl, self.font_label, COL_CYAN if is_u else COL_GRAY, fx + 9, fy + 1, center=True)
         _draw_text_shadow(self.screen, f"{int(round(self.current_fps)):02d} FPS", self.font_label, (205, 200, 190), wx + ww - 10, wy + 6, right=True)
 
-        # Thanh nhãn trạng thái trượt mượt bên dưới (Smooth Sliding Gesture Pill)
+        # Thanh nhãn trạng thái trượt mượt bên dưới (Smooth Sliding Gesture Pill + Thanh độ ổn định)
         ikind, itext, icol = self._gesture_pill_info()
         if itext != self.pill_prev_text:
             self.pill_prev_text = itext
@@ -6934,10 +8936,13 @@ class ShadowOfTheLastClanGame:
         slide_off = int(round((1.0 - ease_out_cubic(self.pill_slide_t)) * 10.0))
 
         pill_y = wy + wh + 8
-        pill_h = 28
+        pill_h = 30
         pill_s = pygame.Surface((ww, pill_h), pygame.SRCALPHA)
-        pygame.draw.rect(pill_s, (12, 11, 17, 198), (0, 0, ww, pill_h), border_radius=10)
-        pygame.draw.rect(pill_s, (*glow_col, 220), (0, 0, ww, pill_h), 1, border_radius=10)
+        pygame.draw.rect(pill_s, (12, 11, 17, 208), (0, 0, ww, pill_h), border_radius=10)
+        pygame.draw.rect(pill_s, (*glow_col, 225), (0, 0, ww, pill_h), 1, border_radius=10)
+        conf_v = max(0.0, min(1.0, float(tel_hud.get("gesture_conf", 0.0))))
+        if conf_v > 0.05:
+            pygame.draw.rect(pill_s, (*icol, 210), (8, pill_h - 4, int((ww - 16) * conf_v), 2), border_radius=1)
         self.screen.blit(pill_s, (wx, pill_y))
         self._draw_gesture_icon(self.screen, ikind, wx + 20, pill_y + pill_h // 2 + slide_off // 2, icol)
         _draw_text_shadow(self.screen, itext, self.font_label, icol, wx + 36, pill_y + 6 + slide_off // 2)
@@ -7098,22 +9103,25 @@ class ShadowOfTheLastClanGame:
 
         # Cụm Nút Thẻ Đao Mượt Mà (Staggered 0.06s mỗi nút + Hover 1.05x + Slide 16px + Light Sweep)
         rects = self._get_start_rects()
-        self._draw_katana_button(rects["start_btn"], "start_btn", "BẮT ĐẦU CHIẾN DỊCH", "Nhấn SPACE hoặc giữ ngón trỏ 0.75s", active=True, accent=COL_CRIMSON_HP, cut=20, order_idx=0)
-        self._draw_katana_button(rects["stage_select_btn"], "stage_select_btn", "CHỌN CHƯƠNG (5 ACT)", "Rừng Trúc • Làng Cổ • Mái Đền • Ma Giới • Ma Vương", accent=COL_BRASS, cut=18, order_idx=1)
-        self._draw_katana_button(rects["mode_dojo"], "mode_dojo", "VÕ ĐƯỜNG HUẤN LUYỆN (DOJO)", "Thử cử chỉ 2 tay, 3 vũ khí & kết liễu Boss bất tử", active=(self.game_mode == "DOJO"), accent=COL_TEAL_CHAKRA, cut=18, order_idx=2)
+        cur_mode_lbl = "AI TỰ CHƠI (GODLIKE BOT)" if self.ai_autoplay else self.game_mode
+        self._draw_katana_button(rects["start_btn"], "start_btn", "BẮT ĐẦU CHIẾN DỊCH", f"Chế độ: {cur_mode_lbl} • SPACE hoặc giữ tay 1.5s", active=True, accent=COL_CYAN if self.ai_autoplay else COL_CRIMSON_HP, cut=18, order_idx=0)
+        self._draw_katana_button(rects["stage_select_btn"], "stage_select_btn", "CHỌN CHƯƠNG (5 ACT)", "Rừng Trúc • Làng Cổ • Mái Đền • Ma Giới • Ma Vương", accent=COL_BRASS, cut=16, order_idx=1)
+        self._draw_katana_button(rects["mode_dojo"], "mode_dojo", "VÕ ĐƯỜNG HUẤN LUYỆN (DOJO)", "Thử cử chỉ 2 tay, 3 vũ khí & kết liễu Boss bất tử", active=(self.game_mode == "DOJO"), accent=COL_TEAL_CHAKRA, cut=16, order_idx=2)
+        self._draw_katana_button(rects["mode_ai_btn"], "mode_ai_btn", "AI TỰ CHƠI NHƯ HACK (AUTO BOT)", "Tự Perfect Parry, Deflect, Kết Ấn & Kết Liễu Boss [F4]", active=self.ai_autoplay, accent=COL_CYAN, cut=16, order_idx=3)
 
-        _draw_spaced_text(self.screen, "CHẾ ĐỘ CHƠI", self.font_label, COL_BRASS, tx, 442 + ty_off, spacing=2)
-        self._draw_katana_button(rects["mode_story"], "mode_story", "STORY", active=(self.game_mode == "STORY" and not self.ai_autoplay), accent=COL_TEAL_CHAKRA, cut=12, order_idx=3)
-        self._draw_katana_button(rects["mode_survival"], "mode_survival", "SURVIVAL", active=(self.game_mode == "SURVIVAL" and not self.ai_autoplay), accent=COL_RAGE_PURPLE, cut=12, order_idx=4)
-        self._draw_katana_button(rects["mode_ai"], "mode_ai", "AI TỰ CHƠI", active=self.ai_autoplay, accent=COL_CYAN, cut=12, order_idx=5)
+        _draw_spaced_text(self.screen, "CHẾ ĐỘ CHƠI", self.font_label, COL_BRASS, tx, 456 + ty_off, spacing=2)
+        self._draw_katana_button(rects["mode_story"], "mode_story", "STORY", active=(self.game_mode == "STORY" and not self.ai_autoplay), accent=COL_TEAL_CHAKRA, cut=10, order_idx=4)
+        self._draw_katana_button(rects["mode_survival"], "mode_survival", "SURVIVAL", active=(self.game_mode == "SURVIVAL" and not self.ai_autoplay), accent=COL_RAGE_PURPLE, cut=10, order_idx=5)
+        self._draw_katana_button(rects["mode_dojo_tab"], "mode_dojo_tab", "DOJO", active=(self.game_mode == "DOJO" and not self.ai_autoplay), accent=COL_BRASS, cut=10, order_idx=6)
+        self._draw_katana_button(rects["mode_ai"], "mode_ai", "AI HACK", active=self.ai_autoplay, accent=COL_CYAN, cut=10, order_idx=7)
 
-        _draw_spaced_text(self.screen, "ĐỘ KHÓ", self.font_label, COL_BRASS, tx, 512 + ty_off, spacing=2)
+        _draw_spaced_text(self.screen, "ĐỘ KHÓ", self.font_label, COL_BRASS, tx, 524 + ty_off, spacing=2)
         for i_d, dk in enumerate(DIFFICULTY_ORDER):
             cfg = DIFFICULTY_CONFIGS[dk]
-            self._draw_katana_button(rects[f"diff_{dk}"], f"diff_{dk}", cfg["label"], active=(self.difficulty == dk), accent=cfg["color"], cut=11, order_idx=5 + i_d)
+            self._draw_katana_button(rects[f"diff_{dk}"], f"diff_{dk}", cfg["label"], active=(self.difficulty == dk), accent=cfg["color"], cut=10, order_idx=8 + i_d)
 
-        pygame.draw.line(self.screen, (110, 88, 52), (tx, 594 + ty_off), (tx + 390, 594 + ty_off), 1)
-        _draw_spaced_text(self.screen, "BẢNG VINH DANH MASTER NINJA", self.font_label, COL_BRASS, tx, 602 + ty_off, spacing=2)
+        pygame.draw.line(self.screen, (110, 88, 52), (tx, 592 + ty_off), (tx + 390, 592 + ty_off), 1)
+        _draw_spaced_text(self.screen, "BẢNG VINH DANH MASTER NINJA", self.font_label, COL_BRASS, tx, 600 + ty_off, spacing=2)
         if self.high_scores:
             for i, en in enumerate(self.high_scores[:3]):
                 row_s = f"#{i+1}  {en.get('score', 0):06d}  •  {en.get('progress', '')}  ({en.get('rank', 'B')})"
@@ -7247,6 +9255,8 @@ class ShadowOfTheLastClanGame:
         for pr in self.projectiles:
             pr.draw(p, self.camera_x)
         self.vfx.draw_pixel_layer(p, self.camera_x)
+        # Lớp tiền cảnh mềm mại (bokeh chiều sâu 1.25x parallax + viền sáng tối điện ảnh theo từng bản đồ)
+        self.bg_world.draw_foreground(p, self.stage_sky, self.camera_x, self.anim_time)
 
         # Rung camera trực tiếp trên pixel canvas
         if self.shake_t > 0:
@@ -7286,6 +9296,48 @@ class ShadowOfTheLastClanGame:
                 cfg = STAGE_CONFIGS[st]
                 self._draw_katana_button(rects[rk], rk, f"[{st}]  {cfg['act_code']}  —  {cfg['title']}", stage_subs[st], accent=stage_cols[st], cut=18, order_idx=st - 1)
             self._draw_katana_button(rects["stage_back"], "stage_back", "<-  QUAY LẠI MENU", accent=COL_CRIMSON_HP, cut=14, order_idx=5)
+
+            # KHUNG XEM TRƯỚC BẢN ĐỒ SỐNG ĐỘNG (LIVE ANIMATED MAP PREVIEW CARD)
+            sel_st = self.stage if 1 <= self.stage <= TOTAL_STAGES else 1
+            for st_i in range(1, TOTAL_STAGES + 1):
+                if self.btn_hover_anim.get(f"stage_{st_i}", 0.0) > 0.25 or rects[f"stage_{st_i}"].collidepoint(int(self.pointer_x), int(self.pointer_y)):
+                    sel_st = st_i
+                    break
+            p_cfg = STAGE_CONFIGS[sel_st]
+            p_theme = p_cfg["sky_theme"]
+            p_acc = stage_cols[sel_st]
+            p_boss_map = {
+                1: ("BOSS_BAMBOO", "BOSS: THỢ SĂN HUYẾT TRÚC", "Mưa đêm • Đom đóm • Lá trúc • Phản chiếu mặt nước"),
+                2: ("BOSS_MIST", "BOSS: QUỶ SƯ HUYỀN MỘNG", "Sương mù cuộn • Đèn trời • Hoa anh đào bay"),
+                3: ("BOSS_FLAME", "BOSS: HỎA TƯỚNG THIẾT GIÁP", "Ánh lửa rực • Khói mờ • Tàn tro nóng bỏng"),
+                4: ("BOSS_ABYSS", "BOSS: HỘ VỆ LÔI QUỶ", "Cực quang tím • Tinh linh Ma Giới • Sét chân trời"),
+                5: ("DEMON_LORD", "BOSS CUỐI: GIANT DEMON LORD", "Trăng Máu khổng lồ • Hoa anh đào đỏ • Đại sảnh"),
+            }
+            b_kind, b_name, b_atmo = p_boss_map[sel_st]
+            card_r = pygame.Rect(536, 266, 694, 392)
+            card_s = pygame.Surface((card_r.w, card_r.h), pygame.SRCALPHA)
+            pygame.draw.rect(card_s, (10, 10, 18, 220), (0, 0, card_r.w, card_r.h), border_radius=14)
+            pygame.draw.rect(card_s, (*p_acc, 185), (0, 0, card_r.w, card_r.h), 2, border_radius=14)
+            self.screen.blit(card_s, card_r.topleft)
+
+            # Vẽ trực tiếp thế giới bản đồ đang xem trước lên pixel_canvas rồi thu gọn mượt
+            prev_cam = (self.anim_time * 36.0) % 2400.0
+            self.bg_world.draw(p, p_theme, prev_cam, self.anim_time)
+            self.bg_world.draw_foreground(p, p_theme, prev_cam, self.anim_time)
+            if b_kind in self.sprites.enemies:
+                bspr = self.sprites.enemies[b_kind].get("F0_L", self.sprites.enemies[b_kind]["F0"])
+                p.blit(bspr, bspr.get_rect(midbottom=(495, GROUND_Y)))
+            kspr_p = self.sprites.kenji["IDLE"]
+            p.blit(kspr_p, kspr_p.get_rect(midbottom=(155, GROUND_Y)))
+            prev_img = pygame.transform.smoothscale(p, (card_r.w - 28, 262))
+            self.screen.blit(prev_img, (card_r.x + 14, card_r.y + 14))
+            pygame.draw.rect(self.screen, (*p_acc, 140), (card_r.x + 14, card_r.y + 14, card_r.w - 28, 262), 1)
+
+            # Thông tin chi tiết bản đồ & Boss bên dưới khung xem trước
+            _draw_spaced_text(self.screen, f"{p_cfg['act_code']}  •  {p_cfg['title'].upper()}", self.font_ui, COL_IVORY, card_r.x + 20, card_r.y + 286, spacing=1)
+            _draw_text_shadow(self.screen, b_name, self.font_sm, p_acc, card_r.x + 20, card_r.y + 322)
+            _draw_text_shadow(self.screen, f"Hiệu ứng map: {b_atmo}", self.font_sm, (198, 206, 220), card_r.x + 20, card_r.y + 350)
+
             self.draw_webcam_overlay()
             self._draw_cursor()
             self._draw_transition_overlay()
@@ -7382,6 +9434,9 @@ class ShadowOfTheLastClanGame:
                     if self.game_state == STATE_INTRO:
                         self.intro_player.request_skip(self.sound)
                         continue
+                    if self.game_state == "PLAYING" and self.cutscene.finisher_active:
+                        self.cutscene.skip_finisher()
+                        continue
                     if self.game_state == "STAGE_INTRO":
                         self.intro_banner_t = 0.0
                         self.sound.play("step", 0.7)
@@ -7399,6 +9454,14 @@ class ShadowOfTheLastClanGame:
                     if self.game_state == STATE_INTRO:
                         if event.key in (pygame.K_SPACE, pygame.K_ESCAPE, pygame.K_RETURN):
                             self.intro_player.request_skip(self.sound)
+                        elif event.key == pygame.K_m:
+                            self.sound.toggle_mute()
+                        elif event.key == pygame.K_F12:
+                            self.capture_screenshot()
+                        continue
+                    if self.game_state == "PLAYING" and self.cutscene.finisher_active:
+                        if event.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_ESCAPE):
+                            self.cutscene.skip_finisher()
                         elif event.key == pygame.K_m:
                             self.sound.toggle_mute()
                         elif event.key == pygame.K_F12:
@@ -7427,7 +9490,12 @@ class ShadowOfTheLastClanGame:
                     elif event.key == pygame.K_p and self.game_state in ("PLAYING", "PAUSE"):
                         self.activate_skill("PAUSE_TOGGLE")
                     elif event.key == pygame.K_ESCAPE:
-                        if self.game_state == "STAGE_SELECT":
+                        if self.game_state == "STAGE_INTRO":
+                            self.intro_banner_t = 0.0
+                            self.sound.play("step", 0.7)
+                        elif self.game_state == "STAGE_CLEAR":
+                            self.clear_timer = 0.0
+                        elif self.game_state in ("STAGE_SELECT", "GAME_OVER", "VICTORY"):
                             self._begin_transition(lambda: setattr(self, "game_state", "START"), "BLADE_WIPE", 0.34)
                         elif self.game_state == "PAUSE":
                             self.game_state = "PLAYING"
@@ -7444,10 +9512,18 @@ class ShadowOfTheLastClanGame:
                     elif self.game_state == "START":
                         if event.key == pygame.K_1:
                             self.game_mode = "STORY"
+                            self.ai_autoplay = False
                         elif event.key == pygame.K_2:
                             self.game_mode = "SURVIVAL"
+                            self.ai_autoplay = False
                         elif event.key == pygame.K_3:
+                            self.game_mode = "SURVIVAL"
+                            self.ai_autoplay = False
+                        elif event.key == pygame.K_3:
+                            self.ai_autoplay = False
                             self.start_dojo_mode()
+                        elif event.key == pygame.K_4:
+                            self._trigger_ui("mode_ai_btn")
                         elif event.key == pygame.K_TAB:
                             self.difficulty = DIFFICULTY_ORDER[(DIFFICULTY_ORDER.index(self.difficulty) + 1) % 3]
                         elif event.key in (pygame.K_SPACE, pygame.K_RETURN):
@@ -7469,9 +9545,11 @@ class ShadowOfTheLastClanGame:
                             self._jump_to_boss_room()
                         elif event.key == pygame.K_r:
                             self.rage = 100.0
-                            self.sound.play("hypercharge", 0.9)
-                            self.vfx.add_shockwave(self.px, self.py - 22, 56, COL_PURPLE)
-                            self.vfx.add_float("FULL 100% NỘ! NHẤN [E] HỢP THỂ KUMORI!", self.px, self.py - 68, COL_PURPLE, big=True)
+                            self.sound.play("hypercharge", 0.95)
+                            self.vfx.add_shockwave(self.px, self.py - 22, 56, COL_GOLD)
+                            self.vfx.add_float("FULL 100% NỘ! NẮM 2 BÀN TAY GỒNG KI HOẶC NHẤN [E]!", self.px, self.py - 68, COL_GOLD, big=True)
+                            self.toast_txt = "FULL 100% NỘ [R] — NẮM 2 BÀN TAY TRƯỚC WEBCAM 1.2s ĐỂ BIẾN HÌNH!"
+                            self.toast_t = 2.6
                         elif event.key == pygame.K_h:
                             self.god_mode = not self.god_mode
                             self.toast_txt = f"CHẾ ĐỘ BẤT TỬ (GOD MODE): {'BẬT' if self.god_mode else 'TẮT'}"
@@ -7483,7 +9561,7 @@ class ShadowOfTheLastClanGame:
                         elif event.key == pygame.K_g:
                             self.activate_skill("FORCE_PUSH", 1.50)
                         elif event.key == pygame.K_f:
-                            boss = next((e for e in self.enemies if e.kind == "DEMON_LORD"), None)
+                            boss = next((e for e in self.enemies if e.is_boss), None)
                             if self.showcase_mode and boss is not None:
                                 boss.state = "STUNNED"
                                 boss.state_timer = 5.0
@@ -7513,6 +9591,11 @@ class ShadowOfTheLastClanGame:
                             self.activate_skill("LIGHTNING_JUTSU")
                         elif event.key == pygame.K_e:
                             self.activate_skill("AWAKENING")
+                        elif event.key == pygame.K_k:
+                            if self.sword_array_state in ("SUMMONING", "READY") and self.floating_swords:
+                                self.activate_skill("SWORD_LAUNCH")
+                            else:
+                                self.activate_skill("SWORD_SUMMON")
                         elif event.key == pygame.K_u and (now - self.last_ult_t) >= ULTIMATE_COOLDOWN:
                             self.activate_skill("ULTIMATE_STORM")
                         elif event.key == pygame.K_c:
@@ -7528,8 +9611,20 @@ class ShadowOfTheLastClanGame:
                         elif event.key == pygame.K_F9:
                             self.activate_skill("JUTSU_LINE")
 
-            self.update(dt)
-            self.draw()
+            try:
+                self.update(dt)
+                self.draw()
+            except Exception as exc:
+                import traceback
+                err_txt = traceback.format_exc()
+                try:
+                    with open(os.path.join(BASE_DIR, "crash_log.txt"), "a", encoding="utf-8") as cf:
+                        cf.write(f"\n[{datetime.now().isoformat()}] FRAME ERROR:\n{err_txt}\n")
+                except Exception:
+                    pass
+                print(err_txt)
+                self.toast_txt = f"ĐÃ BẮT LỖI KHUNG HÌNH (xem crash_log.txt): {type(exc).__name__}"
+                self.toast_t = 3.0
 
         self.print_fps_stats("Thoát game")
         self.intro_player.stop()
@@ -7539,5 +9634,16 @@ class ShadowOfTheLastClanGame:
 
 
 if __name__ == "__main__":
-    game = ShadowOfTheLastClanGame()
-    game.run()
+    try:
+        game = ShadowOfTheLastClanGame()
+        game.run()
+    except Exception:
+        import traceback
+        err_txt = traceback.format_exc()
+        try:
+            with open(os.path.join(BASE_DIR, "crash_log.txt"), "a", encoding="utf-8") as cf:
+                cf.write(f"\n[{datetime.now().isoformat()}] FATAL ERROR:\n{err_txt}\n")
+        except Exception:
+            pass
+        print(err_txt)
+        raise

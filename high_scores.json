@@ -1,5 +1,13 @@
 [
   {
+    "score": 95445,
+    "mode": "STORY",
+    "progress": "Thắng 5/5",
+    "difficulty": "HARD",
+    "rank": "SSS",
+    "date": "20/12 09:14"
+  },
+  {
     "score": 8160,
     "mode": "STORY",
     "progress": "Thắng 5/5",
@@ -16,27 +24,19 @@
     "date": "09/12 08:44"
   },
   {
+    "score": 7544,
+    "mode": "STORY",
+    "progress": "ACT 1-2",
+    "difficulty": "NORMAL",
+    "rank": "S",
+    "date": "20/12 08:58"
+  },
+  {
     "score": 7160,
     "mode": "STORY",
     "progress": "Màn 5/5",
     "difficulty": "NORMAL",
     "rank": "S",
     "date": "09/12 10:20"
-  },
-  {
-    "score": 5815,
-    "mode": "STORY",
-    "progress": "Màn 5/5",
-    "difficulty": "NORMAL",
-    "rank": "S",
-    "date": "09/12 08:37"
-  },
-  {
-    "score": 4545,
-    "mode": "STORY",
-    "progress": "Màn 4/5",
-    "difficulty": "NORMAL",
-    "rank": "S",
-    "date": "09/12 08:52"
   }
 ]
